@@ -53,7 +53,11 @@ const links = [
         </ul>
       </nav>
       <div class="header-tools">
-        <a class="tool-link" href={routes.search[lang]}>{t.search}</a>
+        <a class="icon-button search-open" href={routes.search[lang]} id="search-open" aria-label={t.search} aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 6a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm4.5 8.5L20 19" />
+          </svg>
+        </a>
         <nav class="lang-switch" aria-label={t.language}>
           <a
             href={enHref}
@@ -99,6 +103,127 @@ const links = [
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") setOpen(false);
+    });
+  }
+</script>
+
+<dialog id="search-dialog" class="search-dialog" aria-label={t.search}>
+  <form class="search-form" role="search" data-search-modal method="get" action={routes.search[lang]}
+    data-one={t.resultOne} data-many={t.resultMany} data-none={t.noResults} data-empty={t.emptyQuery} data-unavailable={t.searchUnavailable}>
+    <input name="q" type="search" placeholder={t.searchPlaceholder} autocomplete="off" enterkeyhint="search" aria-label={t.searchLabel} />
+  </form>
+  <p id="search-modal-status" class="search-status" aria-live="polite"></p>
+  <ol id="search-modal-results" class="search-results"></ol>
+  <p class="search-fallback"><a href={routes.search[lang]}>{t.search}</a></p>
+</dialog>
+
+<script>
+  const open = document.getElementById("search-open");
+  const dialog = document.getElementById("search-dialog");
+  const form = document.querySelector("[data-search-modal]");
+  if (open instanceof HTMLAnchorElement && dialog instanceof HTMLDialogElement && form instanceof HTMLFormElement) {
+    const input = form.querySelector("input[name='q']");
+    const status = document.getElementById("search-modal-status");
+    const list = document.getElementById("search-modal-results");
+    const data = form.dataset;
+
+    const show = () => {
+      if (!dialog.open) dialog.showModal();
+      if (input instanceof HTMLInputElement) input.focus();
+    };
+
+    open.addEventListener("click", (event) => {
+      event.preventDefault();
+      show();
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const key = event.key.toLowerCase();
+      const meta = event.metaKey || event.ctrlKey;
+      const typing = event.target instanceof HTMLElement && (event.target.closest("input, textarea, [contenteditable='true']") || event.target.isContentEditable);
+      if ((meta && key === "k") || (key === "/" && !typing && !dialog.open)) {
+        event.preventDefault();
+        show();
+      }
+    });
+
+    type PagefindModule = {
+      init?: () => Promise<void>;
+      search: (query: string) => Promise<{
+        results: Array<{ data: () => Promise<{ url: string; excerpt?: string; meta?: { title?: unknown; section?: unknown } }> }>;
+      }>;
+    };
+    let pagefind: PagefindModule | null = null;
+    let ready: Promise<void> | null = null;
+    const load = () => {
+      if (ready) return ready;
+      const importer = new Function("return import('/pagefind/pagefind.js')") as () => Promise<PagefindModule>;
+      ready = importer()
+        .then(async (mod) => {
+          pagefind = mod;
+          if (typeof mod.init === "function") await mod.init();
+        })
+        .catch(() => {
+          pagefind = null;
+        });
+      return ready;
+    };
+    const metaText = (value: unknown) => {
+      if (Array.isArray(value)) return value.filter((part) => typeof part === "string").join(", ");
+      return typeof value === "string" ? value : "";
+    };
+    const sanitize = (html: string) => html.replace(/<mark\b[^>]*>/gi, "<mark>").replace(/<(?!\/?mark>)[^>]*>/gi, "");
+    const labelFor = (count: number) => (count === 1 ? data.one ?? "1" : (data.many ?? "{n}").replace("{n}", String(count)));
+
+    const render = async (query: string) => {
+      if (!status || !list) return;
+      const trimmed = query.trim();
+      list.replaceChildren();
+      if (!trimmed) {
+        status.textContent = "";
+        return;
+      }
+      status.textContent = "";
+      await load();
+      if (!pagefind) {
+        status.textContent = data.unavailable ?? "";
+        return;
+      }
+      const search = await pagefind.search(trimmed);
+      const results = search.results.slice(0, 8);
+      status.textContent = results.length === 0 ? (data.none ?? "") : labelFor(results.length);
+      for (const result of results) {
+        const item = await result.data();
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = item.url;
+        const title = document.createElement("strong");
+        title.textContent = metaText(item.meta?.title) || item.url;
+        link.append(title);
+        if (item.excerpt) {
+          const excerpt = document.createElement("p");
+          excerpt.innerHTML = sanitize(item.excerpt);
+          link.append(excerpt);
+        }
+        li.append(link);
+        list.append(li);
+      }
+    };
+
+    let timer = 0;
+    input?.addEventListener("input", () => {
+      if (!(input instanceof HTMLInputElement)) return;
+      window.clearTimeout(timer);
+      const value = input.value;
+      timer = window.setTimeout(() => void render(value), 120);
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (input instanceof HTMLInputElement) void render(input.value);
     });
   }
 </script>

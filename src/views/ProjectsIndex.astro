@@ -48,7 +48,7 @@ const description =
     <section aria-labelledby="featured-heading">
       <h2 id="featured-heading" class="section-title">{t.featured}</h2>
       <div class="app-grid">
-        {projects.map((project) => <AppCard project={project} t={t} />)}
+        {projects.map((project) => <AppCard project={project} t={t} lang={lang} />)}
       </div>
     </section>
   </main>

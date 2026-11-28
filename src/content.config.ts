@@ -28,6 +28,8 @@ const projects = defineCollection({
     liveLabel: z.object({ en: z.string(), fr: z.string() }).optional(),
     /** One short line for the catalogue card. The longer summary stays on the project page. */
     tagline: z.object({ en: z.string(), fr: z.string() }).optional(),
+    /** Where it actually runs. Omit a platform you cannot confirm. */
+    platforms: z.array(z.enum(["desktop", "phone", "watch", "pdf"])).optional(),
     socials: z
       .array(
         z.object({
@@ -78,6 +80,8 @@ const projects = defineCollection({
           src: z.string(),
           alt: z.object({ en: z.string(), fr: z.string() }),
           caption: z.object({ en: z.string(), fr: z.string() }).optional(),
+          /** Phone captures render in a smaller row. */
+          frame: z.enum(["desktop", "phone"]).default("desktop"),
         }),
       )
       .optional(),

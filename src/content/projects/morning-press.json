@@ -7,13 +7,14 @@
   "repo": "https://github.com/alwaysbeshels/morning-press",
   "live": "https://alwaysbeshels.github.io/morning-press/",
   "liveLabel": {
-    "en": "Live demo",
-    "fr": "Démo en direct"
+    "en": "Demo site",
+    "fr": "Site démo"
   },
   "tagline": {
     "en": "Your morning paper, as a PDF",
     "fr": "Ton journal du matin, en PDF"
   },
+  "platforms": ["desktop", "phone", "pdf"],
   "image": "/projects/morning-press.png",
   "imageAlt": {
     "en": "Morning Press app icon: a purple angular mark.",
@@ -29,14 +30,14 @@
       "Read-only mail and calendars for Google, Outlook, and Apple",
       "Weather, an optional watchlist, and keyword news",
       "French and English, for the app and for the paper, independently",
-      "MIT license, self-hosted, no paid hosted product"
+      "Self-hosted, with no paid product"
     ],
     "fr": [
       "Éditions à l’heure choisie, et génération immédiate",
       "Courriels et calendriers en lecture seule, pour Google, Outlook et Apple",
       "Météo, liste de titres au choix, et nouvelles par mots-clés",
       "Français et anglais, pour l’appli et pour le journal, séparément",
-      "Licence MIT, hébergé chez soi, aucun produit payant"
+      "Hébergé chez soi, aucun produit payant"
     ]
   },
   "stack": {
@@ -59,36 +60,49 @@
   },
   "screenshots": [
     {
-      "src": "/projects/morning-press-demo.jpeg",
+      "src": "/projects/morning-dashboard-desktop.png",
+      "frame": "desktop",
       "alt": {
-        "en": "The Morning Press demo dashboard, with a ready edition and links to read it or download the PDF.",
-        "fr": "Le tableau de bord de la démo Morning Press, avec une édition prête et les liens pour la lire ou télécharger le PDF."
+        "en": "Morning Press dashboard, from the project README.",
+        "fr": "Tableau de bord de Morning Press, tiré du README du projet."
       },
-      "caption": { "en": "Demo dashboard", "fr": "Tableau de bord de la démo" }
+      "caption": { "en": "Dashboard", "fr": "Tableau de bord" }
     },
     {
-      "src": "/projects/morning-press-reader.jpeg",
+      "src": "/projects/morning-reader-desktop.png",
+      "frame": "desktop",
       "alt": {
-        "en": "A generated edition open in the reader.",
-        "fr": "Une édition générée, ouverte dans le lecteur."
+        "en": "An edition open in the Morning Press reader, from the project README.",
+        "fr": "Une édition ouverte dans le lecteur Morning Press, tirée du README du projet."
       },
-      "caption": { "en": "Read an edition", "fr": "Lire une édition" }
+      "caption": { "en": "Edition page", "fr": "Page d'édition" }
     },
     {
-      "src": "/projects/morning-press-pdf.jpeg",
+      "src": "/projects/morning-preferences-desktop.png",
+      "frame": "desktop",
       "alt": {
-        "en": "A generated Morning Press PDF, the French edition of 26 November 2026.",
-        "fr": "Un PDF généré de Morning Press, l’édition française du 26 novembre 2026."
-      },
-      "caption": { "en": "The PDF", "fr": "Le PDF" }
-    },
-    {
-      "src": "/projects/morning-press-preferences.jpeg",
-      "alt": {
-        "en": "Preferences for the paper language, page count, and visual style. The demo says settings cannot be saved there.",
-        "fr": "Les préférences pour la langue du journal, le nombre de pages et le style. La démo indique que les réglages ne s’y enregistrent pas."
+        "en": "Morning Press preferences, from the project README.",
+        "fr": "Les préférences de Morning Press, tirées du README du projet."
       },
       "caption": { "en": "Preferences", "fr": "Préférences" }
+    },
+    {
+      "src": "/projects/morning-pdf-page-1.png",
+      "frame": "desktop",
+      "alt": {
+        "en": "Page 1 of a sample Morning Press PDF, from the project README.",
+        "fr": "Page 1 d'un PDF d'exemple de Morning Press, tirée du README du projet."
+      },
+      "caption": { "en": "PDF, page 1", "fr": "PDF, page 1" }
+    },
+    {
+      "src": "/projects/morning-pdf-page-2.png",
+      "frame": "desktop",
+      "alt": {
+        "en": "Page 2 of a sample Morning Press PDF, from the project README.",
+        "fr": "Page 2 d'un PDF d'exemple de Morning Press, tirée du README du projet."
+      },
+      "caption": { "en": "PDF, page 2", "fr": "PDF, page 2" }
     }
   ],
   "theme": {
@@ -137,7 +151,7 @@
       "Read-only mail and calendars for Google, Outlook, and Apple",
       "Weather, an optional watchlist, and keyword news",
       "French and English, for the app and for the paper, independently",
-      "MIT license, self-hosted, no paid hosted product"
+      "Self-hosted, with no paid product"
     ]
   },
   "fr": {
@@ -156,7 +170,7 @@
       "Courriels et calendriers en lecture seule, pour Google, Outlook et Apple",
       "Météo, liste de titres au choix, et nouvelles par mots-clés",
       "Français et anglais, pour l’appli et pour le journal, séparément",
-      "Licence MIT, hébergé chez soi, aucun produit payant"
+      "Hébergé chez soi, aucun produit payant"
     ]
   }
 }

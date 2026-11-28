@@ -1,12 +1,12 @@
 ---
 title: Welcome to Shelsea's Lab
-description: What this site is for — live work, open source, and notes from a data engineer in Greater Montréal.
+description: What this site is for — live work and open source from a B. Data Engineer in Greater Montréal.
 date: 2026-11-26
 lang: en
 translationKey: welcome
 ---
 
-Shelsea's Lab is the shelf I keep my public work on. I'm Shelsea Saint-Fleur, a data engineer in Greater Montréal, with a B.Eng. in computer engineering.
+Shelsea's Lab is the shelf I keep my public work on. I'm Shelsea Saint-Fleur, a B. Data Engineer in Greater Montréal, with a B.Eng. in computer engineering.
 
 Two things are up so far.
 

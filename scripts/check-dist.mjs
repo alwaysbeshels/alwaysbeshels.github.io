@@ -97,7 +97,7 @@ for (const file of walk(dist)) {
 }
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-for (const token of ['content="#AC152B"', "assets/brand/og-image.png"]) {
+for (const token of ['content="#AC152B"', "assets/brand/og-image.png", "B. Data Engineer"]) {
   if (!home.includes(token)) problems.push(`home is missing ${token}`);
 }
 if (home.includes('href="/blog/"') || home.includes('href="/timeline/"')) {
@@ -122,9 +122,13 @@ const press = fs.readFileSync(path.join(dist, "projects/morning-press/index.html
 if (!press.includes("https://github.com/alwaysbeshels/morning-press")) {
   problems.push("Morning Press does not link its public repository");
 }
-if (!press.includes("Live demo") || !press.includes("https://alwaysbeshels.github.io/morning-press/")) {
-  problems.push("Morning Press does not link its live demo");
+if (!press.includes("Demo site") || !press.includes("https://alwaysbeshels.github.io/morning-press/")) {
+  problems.push("Morning Press does not link its demo site");
 }
+const pressFacts = press.match(/class="app-hero-facts">([\s\S]*?)<\/p>/)?.[1] ?? "";
+if (pressFacts.includes(">MIT<")) problems.push("Morning Press still shows MIT in the facts line");
+const pressFr = fs.readFileSync(path.join(dist, "fr/projets/morning-press/index.html"), "utf8");
+if (!pressFr.includes("Site démo")) problems.push("French Morning Press does not say Site démo");
 
 const timeline = fs.readFileSync(path.join(dist, "timeline/index.html"), "utf8");
 if (!timeline.includes("/about/#timeline")) problems.push("English timeline does not redirect to About");
@@ -133,13 +137,18 @@ const parcours = fs.readFileSync(path.join(dist, "fr/parcours/index.html"), "utf
 if (!parcours.includes("/fr/a-propos/#timeline")) problems.push("French timeline does not redirect to About");
 
 const about = fs.readFileSync(path.join(dist, "about/index.html"), "utf8");
-for (const token of ["iA Groupe financier", "École de technologie supérieure", "SnowPro", "150520706", "Festival International Bach", "ETSClass"]) {
+for (const token of ["B. Data Engineer", "iA Financial Group", "INGTECH", "Otomi AI", "Heyday", "Collège Montmorency", "École de technologie supérieure", "SnowPro", "150520706", "Festival International Bach"]) {
   if (!about.includes(token)) problems.push(`About is missing ${token}`);
 }
-if (about.includes("TODO: company")) problems.push("About renders a hidden work placeholder");
+if (about.includes("ETSClass") || about.includes("TODO: company")) {
+  problems.push("About still shows a removed mention or a hidden placeholder");
+}
+if (/>Data engineer</.test(about) || about.includes(">Data engineer<")) {
+  problems.push("About still uses Data engineer as a title");
+}
 
 const aPropos = fs.readFileSync(path.join(dist, "fr/a-propos/index.html"), "utf8");
-for (const token of ["iA Groupe financier", "École de technologie supérieure", "SnowPro", "Bach"]) {
+for (const token of ["B. Data Engineer", "iA Groupe financier", "Collège Montmorency", "École de technologie supérieure", "SnowPro", "Bach"]) {
   if (!aPropos.includes(token)) problems.push(`French About is missing ${token}`);
 }
 

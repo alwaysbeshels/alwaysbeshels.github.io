@@ -1,6 +1,6 @@
 # Shelsea's Lab
 
-Personal site of Shelsea Saint-Fleur, data engineer in Greater Montréal. English is the default at `/`. French (Québec) lives under `/fr/`.
+Personal site of Shelsea Saint-Fleur, B. Data Engineer in Greater Montréal. English is the default at `/`. French (Québec) lives under `/fr/`.
 
 The site is a static [Astro](https://astro.build) build, published on GitHub Pages from the workflow in `.github/workflows/deploy.yml`.
 
@@ -37,7 +37,8 @@ Create one JSON file in `src/content/projects/`. Copy `morning-press.json` for a
 | `draft` | `true` to hide it. |
 | `live` | Public URL. Omit if there is no public site. |
 | `liveLabel` | Optional `{ en, fr }` for the primary button. Morning Press uses "Live demo" / "Démo en direct". Omit it and the button says "Visit site". |
-| `tagline` | Optional `{ en, fr }`. One short line for the projects card. The longer `summary` stays on the project page. |
+| `tagline` | Optional `{ en, fr }`. One short line for the projects card. It has to fit on one line. The longer `summary` stays on the project page. |
+| `platforms` | Optional list: `desktop`, `phone`, `watch`, `pdf`. Only include a platform the project actually runs on. |
 | `repo` | Public GitHub URL. **Omit this for a private repository.** Never paste a private URL. |
 | `license` | SPDX id, when the project is public. |
 | `tags`, `metrics` | Short labels, with `en` and `fr`. Metric values sit on the project page, under the buttons. |
@@ -89,7 +90,11 @@ Edit `src/data/timeline.ts`. The file comments are the full instructions. Short 
 
 Three work entries (`work-unpublished-1`, `work-unpublished-2`, `work-unpublished-3`) stay hidden. The public LinkedIn profile masks those employers, titles, and dates. Fill one only when the fact is real, then set `hidden` to `false`.
 
-The current role at iA Groupe financier is shown as "Data engineer". The dates are not public, so the card says the dates are still to be completed.
+The public timeline is filled from the LinkedIn profile: iA Financial Group, INGTECH, Otomi AI, Heyday by Hootsuite, ÉTS, and Collège Montmorency, plus the SnowPro credential, the McGill certificate, the Bach Montréal volunteer role, and C’est déjà l’enfer. Her title on the site is **B. Data Engineer** in both languages. Do not write “engineer” alone as her title. She has a bachelor’s in engineering and is not a member of the Ordre des ingénieurs du Québec.
+
+## How to say Shelsea
+
+A speaker button next to her name plays `public/audio/shelsea.mp3`. The recording says “Shell-Sea” (shell, then sea), not “Chelsea”. To replace it, put your own file at that same path. If the file cannot play, the button falls back to the browser speech API saying “Shell. Sea.”
 
 ## Brand files
 

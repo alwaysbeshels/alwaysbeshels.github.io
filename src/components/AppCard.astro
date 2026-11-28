@@ -1,13 +1,16 @@
 ---
+import Platforms from "./Platforms.astro";
 import type { ProjectView } from "../lib/content";
 import type { UI } from "../i18n/ui";
+import type { Lang } from "../i18n/paths";
 
 interface Props {
   project: ProjectView;
   t: UI;
+  lang: Lang;
 }
 
-const { project, t } = Astro.props;
+const { project, t, lang } = Astro.props;
 ---
 
 <a class="app-card" href={project.href} data-kind={project.kind}>
@@ -25,8 +28,7 @@ const { project, t } = Astro.props;
     <p class="app-card-subtitle">{project.tagline}</p>
     <span class="app-card-details">
       <span class="app-badge">{project.kind === "product" ? t.live : t.openSource}</span>
-      {project.liveLabel && <span class="app-badge">{t.demo}</span>}
-      {project.license && <span class="app-badge">{project.license}</span>}
+      <Platforms platforms={project.platforms} lang={lang} />
     </span>
   </span>
 </a>

@@ -1,5 +1,5 @@
 ---
-import { mentions, timelineCopy, visibleTimeline, type TimelineKind } from "../data/timeline";
+import { timelineCopy, visibleTimeline, type TimelineKind } from "../data/timeline";
 import { formatWhen } from "../lib/dates";
 import { useUI } from "../i18n/ui";
 import type { Lang } from "../i18n/paths";
@@ -49,22 +49,11 @@ function datesFor(entry: (typeof visibleTimeline)[number]): string {
                   </>
                 )}
               </p>
-              <p>{copy.summary}</p>
+              {copy.summary && <p>{copy.summary}</p>}
             </article>
           </li>
         );
       })
     }
   </ol>
-  <h3 class="life-also">{t.also}</h3>
-  <ul class="mention-list">
-    {
-      mentions.map((mention) => (
-        <li>
-          <strong>{mention[lang].title}</strong>
-          <span>{mention[lang].summary}</span>
-        </li>
-      ))
-    }
-  </ul>
 </section>

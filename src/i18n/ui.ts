@@ -25,7 +25,7 @@ export const ui = {
     source: "Source",
     rights: "© 2026 Shelsea Saint-Fleur",
     noTrackers: "No analytics, no cookies, no trackers.",
-    role: "Data engineer",
+    role: "B. Data Engineer",
     place: "Greater Montréal",
     degree: "B.Eng. in computer engineering",
     degreeShort: "B.Eng., computer engineering",
@@ -79,7 +79,7 @@ export const ui = {
     ogAlt:
       "Shelsea's Lab logo: an S-shaped laboratory flask, raspberry liquid and turquoise bubbles.",
     heroLede:
-      "Data engineer in Greater Montréal. Live work and open source.",
+      "B. Data Engineer in Greater Montréal. Live work and open source.",
     seeWork: "See the work",
     liveIntro: "Shipped, and on the public internet.",
     ossIntro: "Public code. Clone it, host it, read it.",
@@ -115,11 +115,11 @@ export const ui = {
     timelineIntro:
       "A career timeline. Employers, dates, and the school are not invented: the cards below are blanks until the real facts are filled in. What is already known sits above them.",
     aboutLede:
-      "Shelsea Saint-Fleur is a data engineer in Greater Montréal. She holds a B.Eng. in computer engineering.",
-    aboutBody:
-      "Shelsea's Lab is the public shelf for that work: a live map and open-source software. The timeline below uses only what is already public.",
-    aboutContact:
-      "There is no form on this site. The profiles below are the way to find me.",
+      "I’m Shelsea, a B. Data Engineer in Greater Montréal. I have a bachelor’s in computer engineering from ÉTS, and I work in data at iA Financial Group. On the side I build C’est déjà l’enfer and Morning Press.",
+    aboutBody: "",
+    aboutContact: "",
+    phonetic: "Shelsea (SHELL-see) — like shell + sea",
+    sayName: "Play how to say Shelsea",
     notFoundTitle: "Page not found",
     notFoundEn: "That address is not on this site.",
     notFoundFr: "Cette adresse n'est pas sur le site.",
@@ -150,7 +150,7 @@ export const ui = {
     source: "Code source",
     rights: "© 2026 Shelsea Saint-Fleur",
     noTrackers: "Aucun analytique, aucun cookie, aucun traceur.",
-    role: "Ingénieure de données",
+    role: "B. Data Engineer",
     place: "Grand Montréal",
     degree: "B.Ing. en génie informatique",
     degreeShort: "B.Ing., génie informatique",
@@ -205,7 +205,7 @@ export const ui = {
     ogAlt:
       "Logo de Shelsea's Lab\u202F: une fiole en forme de S, liquide framboise et bulles turquoise.",
     heroLede:
-      "Ingénieure de données dans le Grand Montréal. Du travail en ligne, et du code ouvert.",
+      "B. Data Engineer dans le Grand Montréal. Du travail en ligne, et du code ouvert.",
     seeWork: "Voir les projets",
     liveIntro: "En ligne, sur le web public.",
     ossIntro: "Code public. On peut le cloner, l'héberger, le lire.",
@@ -241,11 +241,11 @@ export const ui = {
     timelineIntro:
       "Une ligne du temps. Les employeurs, les dates et l'établissement ne sont pas inventés\u202F: les cartes plus bas sont des blancs, en attendant les vrais faits. Ce qui est déjà connu est au-dessus.",
     aboutLede:
-      "Shelsea Saint-Fleur est ingénieure de données dans le Grand Montréal. Elle détient un baccalauréat en génie informatique (B.Ing.).",
-    aboutBody:
-      "Le Shelsea's Lab est l'étagère publique de ce travail\u202F: une carte en ligne et du code ouvert. La ligne du temps plus bas ne retient que ce qui est déjà public.",
-    aboutContact:
-      "Il n'y a pas de formulaire sur ce site. Les profils ci-dessous sont le moyen de me trouver.",
+      "Je suis Shelsea, B. Data Engineer dans le Grand Montréal. J’ai un baccalauréat en génie informatique de l’ÉTS, et je travaille en données chez iA Groupe financier. À côté, je bâtis C’est déjà l’enfer et Morning Press.",
+    aboutBody: "",
+    aboutContact: "",
+    phonetic: "Shelsea (SHELL-see) — se prononce Shell-Sea, pas « Chelsea »",
+    sayName: "Écouter la prononciation de Shelsea",
     notFoundTitle: "Page introuvable",
     notFoundEn: "That address is not on this site.",
     notFoundFr: "Cette adresse n'est pas sur le site.",

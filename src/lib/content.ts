@@ -25,8 +25,9 @@ export type ProjectView = {
   features: string[];
   stack: string[];
   longDescription?: string;
-  screenshots: { src: string; alt: string; caption?: string }[];
+  screenshots: { src: string; alt: string; caption?: string; frame: "desktop" | "phone" }[];
   socials: { network: "instagram" | "facebook"; href: string }[];
+  platforms: Array<"desktop" | "phone" | "watch" | "pdf">;
 };
 
 export type ThemeGroup = {
@@ -86,8 +87,10 @@ export function toProjectView(entry: ProjectEntry, lang: Lang): ProjectView {
       src: shot.src,
       alt: shot.alt[lang],
       caption: shot.caption?.[lang],
+      frame: shot.frame,
     })),
     socials: entry.data.socials ?? [],
+    platforms: entry.data.platforms ?? [],
   };
 }
 

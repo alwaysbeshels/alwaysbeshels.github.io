@@ -8,6 +8,7 @@
     "en": "Live map of Montréal road closures",
     "fr": "Carte en direct des entraves à Montréal"
   },
+  "platforms": ["desktop", "phone"],
   "socials": [
     { "network": "instagram", "href": "https://www.instagram.com/cestdejalenfer.ca/" },
     { "network": "facebook", "href": "https://www.facebook.com/share/19VNe7RUkS/" }
@@ -38,43 +39,57 @@
   "screenshots": [
     {
       "src": "/projects/cest-deja-lenfer-map.jpeg",
+      "frame": "desktop",
       "alt": {
-        "en": "The C’est déjà l’enfer driving map of Greater Montréal, with worksite filters beside the map.",
-        "fr": "La carte de conduite de C’est déjà l’enfer pour le Grand Montréal, avec les filtres de chantiers à côté de la carte."
+        "en": "The driving map of road restrictions in Greater Montréal.",
+        "fr": "La carte de conduite des entraves dans le Grand Montréal."
       },
       "caption": { "en": "Driving map", "fr": "Carte de conduite" }
     },
     {
-      "src": "/projects/cest-deja-lenfer-list.jpeg",
-      "alt": {
-        "en": "A closure popup on the map, for a full closure on 6e Avenue in Villeray, with the list of active worksites.",
-        "fr": "Une fiche d’entrave sur la carte, pour une fermeture complète sur la 6e Avenue à Villeray, avec la liste des chantiers actifs."
-      },
-      "caption": { "en": "A closure, and the list", "fr": "Une entrave, et la liste" }
-    },
-    {
       "src": "/projects/cest-deja-lenfer-potholes.jpeg",
+      "frame": "desktop",
       "alt": {
-        "en": "The pothole section, separate from the driving map.",
-        "fr": "La section des nids-de-poule, à part de la carte de conduite."
+        "en": "The pothole map for Montréal.",
+        "fr": "La carte des nids-de-poule à Montréal."
       },
       "caption": { "en": "Potholes", "fr": "Nids-de-poule" }
     },
     {
-      "src": "/projects/cest-deja-lenfer-faq.jpeg",
+      "src": "/projects/cest-deja-lenfer-repairs.jpeg",
+      "frame": "desktop",
       "alt": {
-        "en": "The frequently asked questions for the road-restriction map.",
-        "fr": "La foire aux questions de la carte des entraves."
+        "en": "The patching map, mechanical repairs by year.",
+        "fr": "La carte des colmatages, les réparations mécanisées par année."
       },
-      "caption": { "en": "FAQ", "fr": "FAQ" }
+      "caption": { "en": "Patching", "fr": "Colmatages" }
     },
     {
-      "src": "/projects/cest-deja-lenfer-mobile.jpeg",
+      "src": "/projects/cest-deja-lenfer-map-mobile.jpeg",
+      "frame": "phone",
       "alt": {
-        "en": "The driving map on a phone, with the impact legend.",
-        "fr": "La carte de conduite sur un téléphone, avec la légende des impacts."
+        "en": "The driving map on a phone.",
+        "fr": "La carte de conduite sur un téléphone."
       },
-      "caption": { "en": "On a phone", "fr": "Sur un téléphone" }
+      "caption": { "en": "Driving map", "fr": "Carte de conduite" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-potholes-mobile.jpeg",
+      "frame": "phone",
+      "alt": {
+        "en": "The pothole map on a phone.",
+        "fr": "La carte des nids-de-poule sur un téléphone."
+      },
+      "caption": { "en": "Potholes", "fr": "Nids-de-poule" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-repairs-mobile.jpeg",
+      "frame": "phone",
+      "alt": {
+        "en": "The patching map on a phone.",
+        "fr": "La carte des colmatages sur un téléphone."
+      },
+      "caption": { "en": "Patching", "fr": "Colmatages" }
     }
   ],
   "tags": {

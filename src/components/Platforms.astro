@@ -1,0 +1,48 @@
+---
+import type { Lang } from "../i18n/paths";
+
+interface Props {
+  platforms: Array<"desktop" | "phone" | "watch" | "pdf">;
+  lang: Lang;
+}
+
+const { platforms, lang } = Astro.props;
+
+const label: Record<Props["platforms"][number], { en: string; fr: string }> = {
+  desktop: { en: "Desktop", fr: "Ordinateur" },
+  phone: { en: "Phone", fr: "Téléphone" },
+  watch: { en: "Watch", fr: "Montre" },
+  pdf: { en: "PDF", fr: "PDF" },
+};
+---
+
+{
+  platforms.length > 0 && (
+    <span class="platforms">
+      {platforms.map((id) => (
+        <span class="platform" title={label[id][lang]} aria-label={label[id][lang]}>
+          {id === "desktop" && (
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path fill="currentColor" d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm4 14h8v1H8z" />
+            </svg>
+          )}
+          {id === "phone" && (
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path fill="currentColor" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4 17.2a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z" />
+            </svg>
+          )}
+          {id === "watch" && (
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path fill="currentColor" d="M9 2h6l1 4h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1l-1 4H9l-1-4H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1zm3 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" />
+            </svg>
+          )}
+          {id === "pdf" && (
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path fill="currentColor" d="M6 2h8l6 6v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm7 1.5V9h5.5z" />
+            </svg>
+          )}
+        </span>
+      ))}
+    </span>
+  )
+}
