@@ -3,6 +3,8 @@ export const site = {
   url: "https://alwaysbeshels.github.io",
   author: "Shelsea Saint-Fleur",
   themeColor: "#AC152B",
+  /** Flip to true to show the blog in the nav, footer, sitemap, and search. */
+  showBlog: false,
   ogImage: "/assets/brand/og-image.png",
   ogWidth: 1200,
   ogHeight: 630,

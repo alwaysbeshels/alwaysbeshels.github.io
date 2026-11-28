@@ -69,7 +69,8 @@ for (const file of walk(dist)) {
       problems.push(`${rel} is missing lang="${expected}"`);
     }
   }
-  if (rel.endsWith(".html") && rel !== "404.html" && !rel.endsWith(`${path.sep}search${path.sep}index.html`) && rel !== "search/index.html" && !rel.endsWith(`${path.sep}recherche${path.sep}index.html`.replaceAll("/", path.sep)) && !rel.includes(`${path.sep}recherche${path.sep}`) && !html.includes('data-pagefind-ignore="all"')) {
+  const isRedirect = html.includes('http-equiv="refresh"');
+  if (rel.endsWith(".html") && rel !== "404.html" && !isRedirect && !rel.endsWith(`${path.sep}search${path.sep}index.html`) && rel !== "search/index.html" && !rel.endsWith(`${path.sep}recherche${path.sep}index.html`.replaceAll("/", path.sep)) && !rel.includes(`${path.sep}recherche${path.sep}`) && !html.includes('data-pagefind-ignore="all"')) {
     for (const token of ['hreflang="en-CA"', 'hreflang="fr-CA"', 'hreflang="x-default"']) {
       if (!html.includes(token)) problems.push(`${rel} is missing ${token}`);
     }
@@ -96,8 +97,11 @@ for (const file of walk(dist)) {
 }
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-for (const token of ['content="#AC152B"', "assets/brand/og-image.png", "cestdejalenfer.ca"]) {
+for (const token of ['content="#AC152B"', "assets/brand/og-image.png"]) {
   if (!home.includes(token)) problems.push(`home is missing ${token}`);
+}
+if (home.includes('href="/blog/"') || home.includes('href="/timeline/"')) {
+  problems.push("home still links the blog or the standalone timeline");
 }
 
 const closures = fs.readFileSync(path.join(dist, "projects/cest-deja-lenfer/index.html"), "utf8");
@@ -107,20 +111,36 @@ if (!closures.includes("https://cestdejalenfer.ca/")) {
 if (/github\.com\/alwaysbeshels\/(?!morning-press|alwaysbeshels\.github\.io)/.test(closures)) {
   problems.push("the closures page links a GitHub repo other than the public site or Morning Press");
 }
+if (!closures.includes("https://www.instagram.com/cestdejalenfer.ca/")) {
+  problems.push("the closures page does not link its Instagram");
+}
+if (!closures.includes("https://www.facebook.com/share/19VNe7RUkS/")) {
+  problems.push("the closures page does not link its Facebook");
+}
 
 const press = fs.readFileSync(path.join(dist, "projects/morning-press/index.html"), "utf8");
 if (!press.includes("https://github.com/alwaysbeshels/morning-press")) {
   problems.push("Morning Press does not link its public repository");
 }
-
-const timeline = fs.readFileSync(path.join(dist, "timeline/index.html"), "utf8");
-for (const token of ["TODO: role", "TODO: company", "TODO: university"]) {
-  if (!timeline.includes(token)) problems.push(`English timeline is missing ${token}`);
+if (!press.includes("Live demo") || !press.includes("https://alwaysbeshels.github.io/morning-press/")) {
+  problems.push("Morning Press does not link its live demo");
 }
 
+const timeline = fs.readFileSync(path.join(dist, "timeline/index.html"), "utf8");
+if (!timeline.includes("/about/#timeline")) problems.push("English timeline does not redirect to About");
+
 const parcours = fs.readFileSync(path.join(dist, "fr/parcours/index.html"), "utf8");
-for (const token of ["poste", "employeur", "université"]) {
-  if (!parcours.includes(token)) problems.push(`French timeline is missing ${token}`);
+if (!parcours.includes("/fr/a-propos/#timeline")) problems.push("French timeline does not redirect to About");
+
+const about = fs.readFileSync(path.join(dist, "about/index.html"), "utf8");
+for (const token of ["iA Groupe financier", "École de technologie supérieure", "SnowPro", "150520706", "Festival International Bach", "ETSClass"]) {
+  if (!about.includes(token)) problems.push(`About is missing ${token}`);
+}
+if (about.includes("TODO: company")) problems.push("About renders a hidden work placeholder");
+
+const aPropos = fs.readFileSync(path.join(dist, "fr/a-propos/index.html"), "utf8");
+for (const token of ["iA Groupe financier", "École de technologie supérieure", "SnowPro", "Bach"]) {
+  if (!aPropos.includes(token)) problems.push(`French About is missing ${token}`);
 }
 
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, "site.webmanifest"), "utf8"));

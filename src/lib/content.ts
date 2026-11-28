@@ -9,6 +9,8 @@ export type ProjectView = {
   kind: "product" | "opensource";
   title: string;
   summary: string;
+  tagline: string;
+  liveLabel?: string;
   body: string[];
   points: string[];
   tags: string[];
@@ -23,7 +25,8 @@ export type ProjectView = {
   features: string[];
   stack: string[];
   longDescription?: string;
-  screenshots: { src: string; alt: string }[];
+  screenshots: { src: string; alt: string; caption?: string }[];
+  socials: { network: "instagram" | "facebook"; href: string }[];
 };
 
 export type ThemeGroup = {
@@ -60,6 +63,8 @@ export function toProjectView(entry: ProjectEntry, lang: Lang): ProjectView {
     kind: entry.data.kind,
     title: copy.title,
     summary: copy.summary,
+    tagline: entry.data.tagline?.[lang] ?? copy.summary,
+    liveLabel: entry.data.liveLabel?.[lang],
     body: copy.body,
     points: copy.points ?? [],
     tags: entry.data.tags[lang],
@@ -80,7 +85,9 @@ export function toProjectView(entry: ProjectEntry, lang: Lang): ProjectView {
     screenshots: (entry.data.screenshots ?? []).map((shot) => ({
       src: shot.src,
       alt: shot.alt[lang],
+      caption: shot.caption?.[lang],
     })),
+    socials: entry.data.socials ?? [],
   };
 }
 

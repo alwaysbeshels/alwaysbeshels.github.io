@@ -13,8 +13,7 @@ const t = useUI(lang);
 
 const pages = [
   { href: routes.projects[lang], label: t.projects },
-  { href: routes.blog[lang], label: t.blog },
-  { href: routes.timeline[lang], label: t.timeline },
+  ...(site.showBlog ? [{ href: routes.blog[lang], label: t.blog }] : []),
   { href: routes.about[lang], label: t.about },
   { href: routes.search[lang], label: t.search },
 ];
@@ -22,7 +21,7 @@ const pages = [
 const legal = [
   { href: routes.privacy[lang], label: t.privacy },
   { href: routes.terms[lang], label: t.terms },
-  { href: routes.rss[lang], label: t.rss },
+  ...(site.showBlog ? [{ href: routes.rss[lang], label: t.rss }] : []),
 ];
 ---
 

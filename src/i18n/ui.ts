@@ -43,6 +43,12 @@ export const ui = {
     todoDates: "TODO: dates",
     kindWork: "Work",
     kindEducation: "Education",
+    kindCertification: "Certification",
+    kindVolunteer: "Volunteer",
+    kindProject: "Project",
+    datesUnknown: "Dates to be completed",
+    also: "Also",
+    demo: "Demo",
     present: "Present",
     rss: "RSS",
     rssTitle: "Shelsea's Lab",
@@ -73,7 +79,7 @@ export const ui = {
     ogAlt:
       "Shelsea's Lab logo: an S-shaped laboratory flask, raspberry liquid and turquoise bubbles.",
     heroLede:
-      "Data engineer in Greater Montréal. This is the shelf: things that are live, things that are open source, and notes when there is something to say.",
+      "Data engineer in Greater Montréal. Live work and open source.",
     seeWork: "See the work",
     liveIntro: "Shipped, and on the public internet.",
     ossIntro: "Public code. Clone it, host it, read it.",
@@ -111,7 +117,7 @@ export const ui = {
     aboutLede:
       "Shelsea Saint-Fleur is a data engineer in Greater Montréal. She holds a B.Eng. in computer engineering.",
     aboutBody:
-      "Shelsea's Lab is the public shelf for that work: a live map, open-source software, and the occasional note. The experience page is a timeline with the blanks left blank.",
+      "Shelsea's Lab is the public shelf for that work: a live map and open-source software. The timeline below uses only what is already public.",
     aboutContact:
       "There is no form on this site. The profiles below are the way to find me.",
     notFoundTitle: "Page not found",
@@ -162,6 +168,12 @@ export const ui = {
     todoDates: "TODO\u202F: dates",
     kindWork: "Emploi",
     kindEducation: "Formation",
+    kindCertification: "Certification",
+    kindVolunteer: "Bénévolat",
+    kindProject: "Projet",
+    datesUnknown: "Dates à compléter",
+    also: "Aussi",
+    demo: "Démo",
     present: "Aujourd’hui",
     rss: "RSS",
     rssTitle: "Shelsea's Lab (français)",
@@ -193,7 +205,7 @@ export const ui = {
     ogAlt:
       "Logo de Shelsea's Lab\u202F: une fiole en forme de S, liquide framboise et bulles turquoise.",
     heroLede:
-      "Ingénieure de données dans le Grand Montréal. L'étagère\u202F: ce qui est en ligne, ce qui est en code ouvert, et des notes quand il y a quelque chose à dire.",
+      "Ingénieure de données dans le Grand Montréal. Du travail en ligne, et du code ouvert.",
     seeWork: "Voir les projets",
     liveIntro: "En ligne, sur le web public.",
     ossIntro: "Code public. On peut le cloner, l'héberger, le lire.",
@@ -231,7 +243,7 @@ export const ui = {
     aboutLede:
       "Shelsea Saint-Fleur est ingénieure de données dans le Grand Montréal. Elle détient un baccalauréat en génie informatique (B.Ing.).",
     aboutBody:
-      "Le Shelsea's Lab est l'étagère publique de ce travail\u202F: une carte en ligne, du code ouvert, et parfois une note. La page Parcours est une ligne du temps dont les blancs restent des blancs.",
+      "Le Shelsea's Lab est l'étagère publique de ce travail\u202F: une carte en ligne et du code ouvert. La ligne du temps plus bas ne retient que ce qui est déjà public.",
     aboutContact:
       "Il n'y a pas de formulaire sur ce site. Les profils ci-dessous sont le moyen de me trouver.",
     notFoundTitle: "Page introuvable",

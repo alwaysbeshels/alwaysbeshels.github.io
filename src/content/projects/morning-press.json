@@ -6,6 +6,14 @@
   "license": "MIT",
   "repo": "https://github.com/alwaysbeshels/morning-press",
   "live": "https://alwaysbeshels.github.io/morning-press/",
+  "liveLabel": {
+    "en": "Live demo",
+    "fr": "Démo en direct"
+  },
+  "tagline": {
+    "en": "Your morning paper, as a PDF",
+    "fr": "Ton journal du matin, en PDF"
+  },
   "image": "/projects/morning-press.png",
   "imageAlt": {
     "en": "Morning Press app icon: a purple angular mark.",
@@ -55,7 +63,32 @@
       "alt": {
         "en": "The Morning Press demo dashboard, with a ready edition and links to read it or download the PDF.",
         "fr": "Le tableau de bord de la démo Morning Press, avec une édition prête et les liens pour la lire ou télécharger le PDF."
-      }
+      },
+      "caption": { "en": "Demo dashboard", "fr": "Tableau de bord de la démo" }
+    },
+    {
+      "src": "/projects/morning-press-reader.jpeg",
+      "alt": {
+        "en": "A generated edition open in the reader.",
+        "fr": "Une édition générée, ouverte dans le lecteur."
+      },
+      "caption": { "en": "Read an edition", "fr": "Lire une édition" }
+    },
+    {
+      "src": "/projects/morning-press-pdf.jpeg",
+      "alt": {
+        "en": "A generated Morning Press PDF, the French edition of 26 November 2026.",
+        "fr": "Un PDF généré de Morning Press, l’édition française du 26 novembre 2026."
+      },
+      "caption": { "en": "The PDF", "fr": "Le PDF" }
+    },
+    {
+      "src": "/projects/morning-press-preferences.jpeg",
+      "alt": {
+        "en": "Preferences for the paper language, page count, and visual style. The demo says settings cannot be saved there.",
+        "fr": "Les préférences pour la langue du journal, le nombre de pages et le style. La démo indique que les réglages ne s’y enregistrent pas."
+      },
+      "caption": { "en": "Preferences", "fr": "Préférences" }
     }
   ],
   "theme": {

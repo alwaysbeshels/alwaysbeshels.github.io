@@ -22,9 +22,10 @@ const { project, t } = Astro.props;
   </span>
   <span class="app-card-text">
     <h3 class="app-card-title" translate="no">{project.title}</h3>
-    <p class="app-card-subtitle">{project.summary}</p>
+    <p class="app-card-subtitle">{project.tagline}</p>
     <span class="app-card-details">
       <span class="app-badge">{project.kind === "product" ? t.live : t.openSource}</span>
+      {project.liveLabel && <span class="app-badge">{t.demo}</span>}
       {project.license && <span class="app-badge">{project.license}</span>}
     </span>
   </span>

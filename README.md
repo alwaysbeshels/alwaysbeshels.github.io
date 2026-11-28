@@ -36,6 +36,8 @@ Create one JSON file in `src/content/projects/`. Copy `morning-press.json` for a
 | `featured` | `true` to show it on the home page. |
 | `draft` | `true` to hide it. |
 | `live` | Public URL. Omit if there is no public site. |
+| `liveLabel` | Optional `{ en, fr }` for the primary button. Morning Press uses "Live demo" / "Démo en direct". Omit it and the button says "Visit site". |
+| `tagline` | Optional `{ en, fr }`. One short line for the projects card. The longer `summary` stays on the project page. |
 | `repo` | Public GitHub URL. **Omit this for a private repository.** Never paste a private URL. |
 | `license` | SPDX id, when the project is public. |
 | `tags`, `metrics` | Short labels, with `en` and `fr`. Metric values sit on the project page, under the buttons. |
@@ -44,7 +46,8 @@ Create one JSON file in `src/content/projects/`. Copy `morning-press.json` for a
 | `longDescription` | Optional. One lead paragraph per language, shown under the tagline. Omit it and the first `body` paragraph is used. |
 | `features` | Optional. `en` and `fr` lists of real capabilities. Omit the field rather than invent a line. |
 | `stack` | Optional. `en` and `fr` lists of technologies the project actually publishes. Leave it out otherwise. |
-| `screenshots` | Optional. `{ src, alt: { en, fr } }`. `src` is a file on this site, such as `/projects/your-slug-screen.jpeg`. Omit the list when there is no real capture. **Never use the Shelsea's Lab flask.** |
+| `screenshots` | Optional. `{ src, alt: { en, fr }, caption?: { en, fr } }`. `src` is a file on this site. Omit the list when there is no real capture. **Never use the Shelsea's Lab flask.** |
+| `socials` | Optional. `{ network: "instagram" \| "facebook", href }` for a project's own profiles. Never a private repository. |
 | `theme` | Open source only. Projects that share `theme.id` are listed together. `theme.order` sorts the groups. Each language has a `title` and a `summary`. |
 | `en`, `fr` | `title`, `summary`, `body` (paragraphs), optional `points`. |
 
@@ -53,6 +56,8 @@ The filename, without `.json`, is the URL slug in both languages: `/projects/you
 `scripts/check-dist.mjs` fails the build if a page links a GitHub repo other than your profile, `morning-press`, or this site repo. When you publish another public repo, add its name to `allowedRepos` in that script.
 
 ## Add a post
+
+The blog is built, and it is hidden. `showBlog` in `src/data/site.ts` is `false`, so the nav, the footer, the sitemap, and Pagefind leave it out, and the pages send `noindex`. Set `showBlog` to `true` to put it back.
 
 Add a pair of Markdown files with the same `translationKey`.
 
@@ -73,14 +78,18 @@ translationKey: shared-id
 
 ## Fill in the timeline
 
+The timeline is a section of About (`/about/#timeline`, `/fr/a-propos/#timeline`). `/timeline/` and `/fr/parcours/` redirect there.
+
 Edit `src/data/timeline.ts`. The file comments are the full instructions. Short version:
 
 1. Replace each `TODO` with the real fact. Do not guess an employer, a title, or a date.
-2. Set `start` to `YYYY-MM-DD`. Use `end: null` and `current: true` when the role is ongoing.
-3. Set `placeholder` to `false` once the title, the organization, and the dates are real. Until then the card stays dashed and labelled as incomplete.
+2. Set `start` to `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`. Use `end: null` and `current: true` when the role is ongoing.
+3. Set `hidden` to `false` and `placeholder` to `false` once the title, the organization, and the dates are real. A `hidden` entry is not rendered.
 4. Write both `en` and `fr`. The array order is the page order, newest first.
 
-What is already known, and already shown above the cards: data engineer, Greater Montréal, B.Eng. in computer engineering. The school and the years are still blank.
+Three work entries (`work-unpublished-1`, `work-unpublished-2`, `work-unpublished-3`) stay hidden. The public LinkedIn profile masks those employers, titles, and dates. Fill one only when the fact is real, then set `hidden` to `false`.
+
+The current role at iA Groupe financier is shown as "Data engineer". The dates are not public, so the card says the dates are still to be completed.
 
 ## Brand files
 

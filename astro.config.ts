@@ -1,5 +1,6 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import { site as siteMeta } from "./src/data/site";
 import { loadAlternateMap } from "./src/i18n/alternates";
 
 const site = "https://alwaysbeshels.github.io";
@@ -10,7 +11,12 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/404"),
+      filter: (page) => {
+        if (page.includes("/404")) return false;
+        if (/\/timeline\/|\/parcours\//.test(page)) return false;
+        if (!siteMeta.showBlog && /\/(blog|blogue)(\/|$)|rss\.xml$/.test(page)) return false;
+        return true;
+      },
       serialize(item) {
         const pathname = new URL(item.url).pathname;
         const pair = alternates.get(pathname);

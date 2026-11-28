@@ -4,6 +4,14 @@
   "featured": true,
   "draft": false,
   "live": "https://cestdejalenfer.ca/",
+  "tagline": {
+    "en": "Live map of Montréal road closures",
+    "fr": "Carte en direct des entraves à Montréal"
+  },
+  "socials": [
+    { "network": "instagram", "href": "https://www.instagram.com/cestdejalenfer.ca/" },
+    { "network": "facebook", "href": "https://www.facebook.com/share/19VNe7RUkS/" }
+  ],
   "image": "/projects/cest-deja-lenfer.svg",
   "imageAlt": {
     "en": "C’est déjà l’enfer icon: an orange traffic cone.",
@@ -33,7 +41,40 @@
       "alt": {
         "en": "The C’est déjà l’enfer driving map of Greater Montréal, with worksite filters beside the map.",
         "fr": "La carte de conduite de C’est déjà l’enfer pour le Grand Montréal, avec les filtres de chantiers à côté de la carte."
-      }
+      },
+      "caption": { "en": "Driving map", "fr": "Carte de conduite" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-list.jpeg",
+      "alt": {
+        "en": "A closure popup on the map, for a full closure on 6e Avenue in Villeray, with the list of active worksites.",
+        "fr": "Une fiche d’entrave sur la carte, pour une fermeture complète sur la 6e Avenue à Villeray, avec la liste des chantiers actifs."
+      },
+      "caption": { "en": "A closure, and the list", "fr": "Une entrave, et la liste" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-potholes.jpeg",
+      "alt": {
+        "en": "The pothole section, separate from the driving map.",
+        "fr": "La section des nids-de-poule, à part de la carte de conduite."
+      },
+      "caption": { "en": "Potholes", "fr": "Nids-de-poule" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-faq.jpeg",
+      "alt": {
+        "en": "The frequently asked questions for the road-restriction map.",
+        "fr": "La foire aux questions de la carte des entraves."
+      },
+      "caption": { "en": "FAQ", "fr": "FAQ" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-mobile.jpeg",
+      "alt": {
+        "en": "The driving map on a phone, with the impact legend.",
+        "fr": "La carte de conduite sur un téléphone, avec la légende des impacts."
+      },
+      "caption": { "en": "On a phone", "fr": "Sur un téléphone" }
     }
   ],
   "tags": {

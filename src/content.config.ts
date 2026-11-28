@@ -24,6 +24,18 @@ const projects = defineCollection({
     license: z.string().optional(),
     repo: z.url().optional(),
     live: z.url().optional(),
+    /** Label for the live button. Defaults to "Visit site". Use this for a demo. */
+    liveLabel: z.object({ en: z.string(), fr: z.string() }).optional(),
+    /** One short line for the catalogue card. The longer summary stays on the project page. */
+    tagline: z.object({ en: z.string(), fr: z.string() }).optional(),
+    socials: z
+      .array(
+        z.object({
+          network: z.enum(["instagram", "facebook"]),
+          href: z.url(),
+        }),
+      )
+      .optional(),
     /**
      * Optional project mark. A path on this site, such as /projects/example.svg.
      * Never point this at the Shelsea's Lab flask. Leave it out and the card
@@ -65,6 +77,7 @@ const projects = defineCollection({
         z.object({
           src: z.string(),
           alt: z.object({ en: z.string(), fr: z.string() }),
+          caption: z.object({ en: z.string(), fr: z.string() }).optional(),
         }),
       )
       .optional(),

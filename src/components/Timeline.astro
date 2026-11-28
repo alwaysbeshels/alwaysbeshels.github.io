@@ -1,0 +1,70 @@
+---
+import { mentions, timelineCopy, visibleTimeline, type TimelineKind } from "../data/timeline";
+import { formatWhen } from "../lib/dates";
+import { useUI } from "../i18n/ui";
+import type { Lang } from "../i18n/paths";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useUI(lang);
+
+const kindLabel: Record<TimelineKind, string> = {
+  work: t.kindWork,
+  education: t.kindEducation,
+  certification: t.kindCertification,
+  volunteer: t.kindVolunteer,
+  project: t.kindProject,
+};
+
+function datesFor(entry: (typeof visibleTimeline)[number]): string {
+  if (entry.datesUnknown || !entry.start) return t.datesUnknown;
+  const start = formatWhen(entry.start, lang);
+  if (entry.current) return `${start} — ${t.present}`;
+  if (!entry.end) return start;
+  return `${start} — ${formatWhen(entry.end, lang)}`;
+}
+---
+
+<section class="life" id="timeline" aria-labelledby="timeline-heading">
+  <h2 id="timeline-heading">{t.timeline}</h2>
+  <ol class="life-list">
+    {
+      visibleTimeline.map((entry) => {
+        const copy = timelineCopy(entry, lang);
+        return (
+          <li id={entry.id}>
+            <p class="life-when">{datesFor(entry)}</p>
+            <article>
+              <p class="life-kind">{kindLabel[entry.kind]}</p>
+              <h3>{copy.title}</h3>
+              <p class="life-org">
+                {copy.org}
+                {copy.location && (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    {copy.location}
+                  </>
+                )}
+              </p>
+              <p>{copy.summary}</p>
+            </article>
+          </li>
+        );
+      })
+    }
+  </ol>
+  <h3 class="life-also">{t.also}</h3>
+  <ul class="mention-list">
+    {
+      mentions.map((mention) => (
+        <li>
+          <strong>{mention[lang].title}</strong>
+          <span>{mention[lang].summary}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

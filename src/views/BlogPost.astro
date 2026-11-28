@@ -49,8 +49,10 @@ const jsonLd = {
   ogType="article"
   published={post.data.date}
   jsonLd={jsonLd}
+  noindex={!site.showBlog}
+  pagefindIgnore={!site.showBlog}
 >
-  <main id="content" class="page wrap prose-page" data-pagefind-body>
+  <main id="content" class="page wrap prose-page" data-pagefind-body={site.showBlog ? true : undefined}>
     <p class="back"><a href={routes.blog[lang]}>{t.allNotes}</a></p>
     <header class="page-head">
       <p class="eyebrow">{t.blog}</p>

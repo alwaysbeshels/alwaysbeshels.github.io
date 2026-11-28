@@ -34,7 +34,7 @@ export const legal: Record<Lang, { privacy: LegalPage; terms: LegalPage }> = {
           heading: "What stays in your browser",
           paragraphs: [
             "Language is the address you open. English is at the root, French is under /fr/. Nothing about language is stored.",
-            "If you switch the colour theme, the choice is saved in localStorage on your device, under the key shelseas-lab-theme. The value is light or dark. It is not sent to me. If you never touch the toggle, nothing is written, and the site follows your system setting. Clearing site data for this domain removes the key. The site still works if storage is blocked.",
+            "Colour follows the device setting (light or dark). The site does not store a theme choice.",
           ],
         },
         {
@@ -124,7 +124,7 @@ export const legal: Record<Lang, { privacy: LegalPage; terms: LegalPage }> = {
           heading: "Ce qui reste dans votre navigateur",
           paragraphs: [
             "La langue, c’est l’adresse que vous ouvrez. L’anglais est à la racine, le français est sous /fr/. Rien n’est enregistré à ce sujet.",
-            "Si vous changez le thème de couleur, le choix est conservé dans le localStorage de votre appareil, sous la clé shelseas-lab-theme. La valeur est light ou dark. Elle ne m’est pas envoyée. Si vous ne touchez pas au bouton, rien n’est écrit, et le site suit le réglage de votre système. Effacer les données du site pour ce domaine retire la clé. Le site fonctionne même si le stockage est bloqué.",
+            "La couleur suit le réglage de l’appareil (clair ou sombre). Le site ne conserve pas de choix de thème.",
           ],
         },
         {

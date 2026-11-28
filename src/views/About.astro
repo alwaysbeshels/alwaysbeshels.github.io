@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import SocialList from "../components/SocialList.astro";
+import Timeline from "../components/Timeline.astro";
 import { otherLang, routes, type Lang } from "../i18n/paths";
 import { useUI } from "../i18n/ui";
 
@@ -36,7 +37,6 @@ const description =
           <p>{t.aboutBody}</p>
           <p>{t.aboutContact}</p>
         </div>
-        <p class="more"><a href={routes.timeline[lang]}>{t.timeline}</a></p>
       </div>
       <div class="about-side">
         <img
@@ -48,5 +48,6 @@ const description =
         <SocialList variant="rows" label={t.social} />
       </div>
     </div>
+    <Timeline lang={lang} />
   </main>
 </Base>
