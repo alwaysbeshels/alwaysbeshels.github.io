@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import ProjectArticle from "../components/ProjectArticle.astro";
 import { loadProjects, toProjectView } from "../lib/content";
 import { otherLang, projectPath, routes, type Lang } from "../i18n/paths";
 import { useUI } from "../i18n/ui";
@@ -16,6 +15,13 @@ const projects = await loadProjects();
 const entry = projects.find((project) => project.id === slug);
 if (!entry) throw new Error(`Unknown project: ${slug}`);
 const project = toProjectView(entry, lang);
+const intro = project.longDescription || project.body[0];
+const rest = project.body.filter((paragraph) => paragraph !== intro);
+const facts = [
+  project.kind === "product" ? t.live : t.openSource,
+  project.license,
+  ...project.metrics.map((metric) => metric.value),
+].filter((fact): fact is string => Boolean(fact));
 ---
 
 <Base
@@ -26,8 +32,80 @@ const project = toProjectView(entry, lang);
   alternatePath={projectPath(otherLang(lang), slug)}
   section={t.sectionProject}
 >
-  <main id="content" class="page wrap" data-pagefind-body>
+  <main id="content" class="page wrap app-page" data-pagefind-body>
     <p class="back"><a href={routes.projects[lang]}>{t.allProjects}</a></p>
-    <ProjectArticle project={project} t={t} mode="study" />
+    <article>
+      <header class="app-hero">
+        <div class="detail-glow" aria-hidden="true"></div>
+        <span class="app-hero-icon">
+          {
+            project.image ? (
+              <img class="project-mark" src={project.image} alt={project.imageAlt ?? ""} width="176" height="176" />
+            ) : (
+              <span class="monogram" aria-hidden="true">{project.monogram}</span>
+            )
+          }
+        </span>
+        <h1 class="app-hero-title" translate="no">{project.title}</h1>
+        <p class="app-hero-subtitle">{project.summary}</p>
+        {intro && <p class="app-hero-introduction">{intro}</p>}
+        <div class="hero-actions">
+          {project.live && <a class="pill-btn" href={project.live}>{t.visitSite}</a>}
+          {!project.live && project.repo && <a class="pill-btn" href={project.repo}>{t.github}</a>}
+          {project.live && project.repo && <a class="pill-btn pill-btn-quiet" href={project.repo}>{t.github}</a>}
+        </div>
+        {
+          facts.length > 0 && (
+            <p class="app-hero-facts">
+              {facts.map((fact) => <span>{fact}</span>)}
+            </p>
+          )
+        }
+      </header>
+
+      {
+        project.screenshots.length > 0 && (
+          <section class="detail-section" aria-labelledby="shots-heading">
+            <h2 id="shots-heading">{t.screenshots}</h2>
+            <div class="shot-list">
+              {project.screenshots.map((shot) => (
+                <img src={shot.src} alt={shot.alt} />
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        project.features.length > 0 && (
+          <section class="detail-section" aria-labelledby="features-heading">
+            <h2 id="features-heading">{t.features}</h2>
+            <ul class="feature-list">
+              {project.features.map((feature) => <li>{feature}</li>)}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        project.stack.length > 0 && (
+          <section class="detail-section" aria-labelledby="stack-heading">
+            <h2 id="stack-heading">{t.stack}</h2>
+            <ul class="stack-list">
+              {project.stack.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        rest.length > 0 && (
+          <section class="detail-section prose" aria-labelledby="description-heading">
+            <h2 id="description-heading">{t.description}</h2>
+            {rest.map((paragraph) => <p>{paragraph}</p>)}
+          </section>
+        )
+      }
+    </article>
   </main>
 </Base>

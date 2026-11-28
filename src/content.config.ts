@@ -44,6 +44,30 @@ const projects = defineCollection({
       en: z.array(z.string()),
       fr: z.array(z.string()),
     }),
+    /** Short feature lines, both languages. Omit rather than invent. */
+    features: z
+      .object({
+        en: z.array(z.string()).min(1),
+        fr: z.array(z.string()).min(1),
+      })
+      .optional(),
+    /** Named technologies, both languages. Omit when the project does not publish them. */
+    stack: z
+      .object({
+        en: z.array(z.string()).min(1),
+        fr: z.array(z.string()).min(1),
+      })
+      .optional(),
+    /** Lead paragraph under the tagline. Omit to reuse the first body paragraph. */
+    longDescription: z.object({ en: z.string(), fr: z.string() }).optional(),
+    screenshots: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.object({ en: z.string(), fr: z.string() }),
+        }),
+      )
+      .optional(),
     metrics: z
       .array(
         z.object({
@@ -70,6 +94,15 @@ const projects = defineCollection({
         message: "Project images cannot use the Shelsea's Lab logo.",
       });
     }
+    project.screenshots?.forEach((shot, index) => {
+      if (shot.src.includes("/assets/brand/")) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["screenshots", index, "src"],
+          message: "Project screenshots cannot use the Shelsea's Lab logo.",
+        });
+      }
+    });
   }),
 });
 

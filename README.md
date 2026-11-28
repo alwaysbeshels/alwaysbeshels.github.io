@@ -38,9 +38,13 @@ Create one JSON file in `src/content/projects/`. Copy `morning-press.json` for a
 | `live` | Public URL. Omit if there is no public site. |
 | `repo` | Public GitHub URL. **Omit this for a private repository.** Never paste a private URL. |
 | `license` | SPDX id, when the project is public. |
-| `tags`, `metrics` | Short labels, with `en` and `fr`. Metrics render as tiles on the card. |
-| `image` | Optional. A file on this site, for example `/projects/your-slug.svg`. Use the project's own logo, favicon, or a screenshot. Omit it when there isn't one. **Never use the Shelsea's Lab flask.** |
+| `tags`, `metrics` | Short labels, with `en` and `fr`. Metric values sit on the project page, under the buttons. |
+| `image` | Optional. A file on this site, for example `/projects/your-slug.svg`. Use the project's own logo or favicon. Omit it when there isn't one. **Never use the Shelsea's Lab flask.** |
 | `imageAlt` | Required when `image` is set. `en` and `fr` descriptions of that image. |
+| `longDescription` | Optional. One lead paragraph per language, shown under the tagline. Omit it and the first `body` paragraph is used. |
+| `features` | Optional. `en` and `fr` lists of real capabilities. Omit the field rather than invent a line. |
+| `stack` | Optional. `en` and `fr` lists of technologies the project actually publishes. Leave it out otherwise. |
+| `screenshots` | Optional. `{ src, alt: { en, fr } }`. `src` is a file on this site, such as `/projects/your-slug-screen.jpeg`. Omit the list when there is no real capture. **Never use the Shelsea's Lab flask.** |
 | `theme` | Open source only. Projects that share `theme.id` are listed together. `theme.order` sorts the groups. Each language has a `title` and a `summary`. |
 | `en`, `fr` | `title`, `summary`, `body` (paragraphs), optional `points`. |
 

@@ -5,11 +5,59 @@
   "draft": false,
   "license": "MIT",
   "repo": "https://github.com/alwaysbeshels/morning-press",
+  "live": "https://alwaysbeshels.github.io/morning-press/",
   "image": "/projects/morning-press.png",
   "imageAlt": {
     "en": "Morning Press app icon: a purple angular mark.",
     "fr": "Icône de Morning Press : un signe anguleux violet."
   },
+  "longDescription": {
+    "en": "Morning Press (Mon Journal du Matin) prepares a morning newspaper on a schedule, or whenever you ask. The paper is a PDF in French or English. You can read it as a full page in the browser or download the file.",
+    "fr": "Morning Press (Mon Journal du Matin) prépare un journal du matin à l’heure choisie, ou quand on le demande. Le journal est un PDF, en français ou en anglais. On peut le lire en pleine page dans le navigateur, ou télécharger le fichier."
+  },
+  "features": {
+    "en": [
+      "Scheduled editions, plus generate-now",
+      "Read-only mail and calendars for Google, Outlook, and Apple",
+      "Weather, an optional watchlist, and keyword news",
+      "French and English, for the app and for the paper, independently",
+      "MIT license, self-hosted, no paid hosted product"
+    ],
+    "fr": [
+      "Éditions à l’heure choisie, et génération immédiate",
+      "Courriels et calendriers en lecture seule, pour Google, Outlook et Apple",
+      "Météo, liste de titres au choix, et nouvelles par mots-clés",
+      "Français et anglais, pour l’appli et pour le journal, séparément",
+      "Licence MIT, hébergé chez soi, aucun produit payant"
+    ]
+  },
+  "stack": {
+    "en": [
+      "Cloudflare Workers",
+      "React and Hono",
+      "Neon Postgres",
+      "Workers KV",
+      "Cloudflare Workflows",
+      "Browser Rendering"
+    ],
+    "fr": [
+      "Workers Cloudflare",
+      "React et Hono",
+      "Neon Postgres",
+      "Workers KV",
+      "Cloudflare Workflows",
+      "Browser Rendering"
+    ]
+  },
+  "screenshots": [
+    {
+      "src": "/projects/morning-press-demo.jpeg",
+      "alt": {
+        "en": "The Morning Press demo dashboard, with a ready edition and links to read it or download the PDF.",
+        "fr": "Le tableau de bord de la démo Morning Press, avec une édition prête et les liens pour la lire ou télécharger le PDF."
+      }
+    }
+  ],
   "theme": {
     "id": "morning",
     "order": 1,

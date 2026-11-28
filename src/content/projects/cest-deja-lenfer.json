@@ -9,6 +9,33 @@
     "en": "C’est déjà l’enfer icon: an orange traffic cone.",
     "fr": "Icône de C’est déjà l’enfer : un cône de chantier orange."
   },
+  "longDescription": {
+    "en": "C’est déjà l’enfer is a map I keep online for the way Montréal actually moves. It draws road restrictions across Greater Montréal — closed streets, removed lanes, construction, and corridors where you will probably be sent around — from official sources.",
+    "fr": "C’est déjà l’enfer est une carte que je laisse en ligne pour la façon dont Montréal se déplace vraiment. Elle trace les entraves du Grand Montréal — rues fermées, voies retirées, chantiers et axes où l’on va probablement vous faire contourner — à partir de sources officielles."
+  },
+  "features": {
+    "en": [
+      "Driving and walking maps for Greater Montréal",
+      "Restrictions, closures, and worksites from official sources",
+      "A statistics view next to the maps",
+      "Potholes from City of Montréal open data, with the limits of that data stated on the map"
+    ],
+    "fr": [
+      "Cartes auto et marche pour le Grand Montréal",
+      "Entraves, fermetures et chantiers, à partir de sources officielles",
+      "Une vue statistiques à côté des cartes",
+      "Nids-de-poule à partir des données ouvertes de la Ville, avec les limites indiquées sur la carte"
+    ]
+  },
+  "screenshots": [
+    {
+      "src": "/projects/cest-deja-lenfer-map.jpeg",
+      "alt": {
+        "en": "The C’est déjà l’enfer driving map of Greater Montréal, with worksite filters beside the map.",
+        "fr": "La carte de conduite de C’est déjà l’enfer pour le Grand Montréal, avec les filtres de chantiers à côté de la carte."
+      }
+    }
+  ],
   "tags": {
     "en": ["Map", "Greater Montréal", "Open data"],
     "fr": ["Carte", "Grand Montréal", "Données ouvertes"]

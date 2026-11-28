@@ -20,6 +20,10 @@ export type ProjectView = {
   image?: string;
   imageAlt?: string;
   monogram: string;
+  features: string[];
+  stack: string[];
+  longDescription?: string;
+  screenshots: { src: string; alt: string }[];
 };
 
 export type ThemeGroup = {
@@ -70,6 +74,13 @@ export function toProjectView(entry: ProjectEntry, lang: Lang): ProjectView {
     image: entry.data.image,
     imageAlt: entry.data.image ? entry.data.imageAlt?.[lang] : undefined,
     monogram: monogram(copy.title),
+    features: entry.data.features?.[lang] ?? copy.points ?? [],
+    stack: entry.data.stack?.[lang] ?? [],
+    longDescription: entry.data.longDescription?.[lang],
+    screenshots: (entry.data.screenshots ?? []).map((shot) => ({
+      src: shot.src,
+      alt: shot.alt[lang],
+    })),
   };
 }
 

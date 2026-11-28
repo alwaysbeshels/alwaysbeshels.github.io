@@ -1,8 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import CatalogueHero from "../components/CatalogueHero.astro";
-import ProjectArticle from "../components/ProjectArticle.astro";
-import { groupOpenSource, loadProjects, projectsByKind, toProjectView } from "../lib/content";
+import AppCard from "../components/AppCard.astro";
+import { loadProjects, toProjectView } from "../lib/content";
 import { otherLang, routes, type Lang } from "../i18n/paths";
 import { useUI } from "../i18n/ui";
 
@@ -12,14 +12,14 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useUI(lang);
-const projects = await loadProjects();
-const live = projectsByKind(projects, "product").map((entry) => toProjectView(entry, lang));
-const groups = groupOpenSource(projects, lang);
-const openCount = projects.length - live.length;
+const entries = await loadProjects();
+const projects = entries.map((entry) => toProjectView(entry, lang));
+const liveCount = entries.filter((entry) => entry.data.kind === "product").length;
+const openCount = projects.length - liveCount;
 const word = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 const stats = [
   word(projects.length, t.statProject, t.statProjects),
-  word(live.length, t.statLive, t.statLive),
+  word(liveCount, t.statLive, t.statLive),
   word(openCount, t.statOpen, t.statOpen),
 ];
 const description =
@@ -45,34 +45,11 @@ const description =
       </div>
     </CatalogueHero>
 
-    <section data-kind="product" aria-labelledby="live-heading">
-      <header class="section-head">
-        <h2 id="live-heading">{t.live}</h2>
-        <p>{t.liveIntro}</p>
-      </header>
-      <div class="cards">
-        {live.map((project) => <ProjectArticle project={project} t={t} mode="card" />)}
+    <section aria-labelledby="featured-heading">
+      <h2 id="featured-heading" class="section-title">{t.featured}</h2>
+      <div class="app-grid">
+        {projects.map((project) => <AppCard project={project} t={t} />)}
       </div>
-    </section>
-
-    <section data-kind="opensource" aria-labelledby="oss-heading">
-      <header class="section-head">
-        <h2 id="oss-heading">{t.openSource}</h2>
-        <p>{t.ossIntro}</p>
-      </header>
-      {
-        groups.map((group) => (
-          <div class="oss-group">
-            <h3>{group.title}</h3>
-            {group.summary && <p class="group-summary">{group.summary}</p>}
-            <ul class="cards">
-              {group.projects.map((project) => (
-                <li><ProjectArticle project={project} t={t} mode="card" /></li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
     </section>
   </main>
 </Base>
@@ -81,10 +58,10 @@ const description =
   const root = document.querySelector(".catalogue");
   if (root) {
     const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-filter]")];
-    const blocks = [...root.querySelectorAll<HTMLElement>("[data-kind]")];
+    const cards = [...root.querySelectorAll<HTMLElement>("[data-kind]")];
     const apply = (kind: string) => {
-      for (const block of blocks) {
-        block.hidden = kind !== "all" && block.dataset.kind !== kind;
+      for (const card of cards) {
+        card.hidden = kind !== "all" && card.dataset.kind !== kind;
       }
       for (const button of buttons) {
         button.setAttribute("aria-pressed", button.dataset.filter === kind ? "true" : "false");
