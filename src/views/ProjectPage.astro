@@ -22,8 +22,10 @@ const facts = [
     .filter((metric) => !/^licen[cs]e$/i.test(metric.label))
     .map((metric) => metric.value),
 ].filter((fact): fact is string => Boolean(fact));
-const desktopShots = project.screenshots.filter((shot) => shot.frame !== "phone");
-const phoneShots = project.screenshots.filter((shot) => shot.frame === "phone");
+const isPhoneShot = (shot: (typeof project.screenshots)[number]) =>
+  shot.frame === "phone" || /-mobile\./.test(shot.src);
+const desktopShots = project.screenshots.filter((shot) => !isPhoneShot(shot));
+const phoneShots = project.screenshots.filter((shot) => isPhoneShot(shot));
 ---
 
 <Base

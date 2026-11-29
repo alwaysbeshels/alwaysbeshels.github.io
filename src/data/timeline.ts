@@ -2,7 +2,7 @@ import type { Lang } from "../i18n/paths";
 
 /**
  * Career timeline on the About page.
- * `experience` is work and volunteering. `education` is degrees and certifications.
+ * `experience` is paid work. `volunteer` is unpaid. `education` is degrees and certifications.
  * Bullets and tags are only public facts. Do not invent an achievement.
  */
 export type TimelineKind = "work" | "education" | "certification" | "volunteer" | "project";
@@ -13,7 +13,7 @@ export type TimelineEntry = {
   hidden?: boolean;
   datesUnknown?: boolean;
   kind: TimelineKind;
-  group: "experience" | "education";
+  group: "experience" | "volunteer" | "education";
   start: string | null;
   end: string | null;
   current: boolean;
@@ -53,7 +53,7 @@ export const timeline: TimelineEntry[] = [
         org: "Snowflake",
         location: "",
         summary: "",
-        bullets: ["Issued June 2025. Expires June 2027.", "Credential ID 150520706."],
+        bullets: ["Credential ID 150520706."],
         tags: ["Snowflake"],
       },
       {
@@ -61,7 +61,7 @@ export const timeline: TimelineEntry[] = [
         org: "Snowflake",
         location: "",
         summary: "",
-        bullets: ["Émise en juin 2025. Expire en juin 2027.", "Identifiant 150520706."],
+        bullets: ["Identifiant 150520706."],
         tags: ["Snowflake"],
       },
     ),
@@ -80,14 +80,12 @@ export const timeline: TimelineEntry[] = [
         org: "McGill University",
         location: "Montréal",
         summary: "",
-        bullets: ["Issued October 2023."],
       },
       {
         title: "McGill Personal Finance Essentials",
         org: "Université McGill",
         location: "Montréal",
         summary: "",
-        bullets: ["Émise en octobre 2023."],
       },
     ),
   },
@@ -105,11 +103,7 @@ export const timeline: TimelineEntry[] = [
         org: "iA Financial Group",
         location: "Montréal",
         summary: "Specialization in data engineering for big data.",
-        bullets: [
-          "ETL pipelines.",
-          "SQL data warehouse modelling.",
-          "Cloud migration with Azure Data Factory, Snowflake, Power BI, and SSIS.",
-        ],
+        bullets: ["SQL data warehouse modelling."],
         tags: ["Azure Data Factory", "Snowflake", "Power BI", "SSIS", "SQL"],
       },
       {
@@ -117,11 +111,7 @@ export const timeline: TimelineEntry[] = [
         org: "iA Groupe financier",
         location: "Montréal",
         summary: "Spécialisation en data engineering pour le big data.",
-        bullets: [
-          "Pipelines ETL.",
-          "Modélisation d’un entrepôt de données SQL.",
-          "Migration infonuagique avec Azure Data Factory, Snowflake, Power BI et SSIS.",
-        ],
+        bullets: ["Modélisation d’un entrepôt de données SQL."],
         tags: ["Azure Data Factory", "Snowflake", "Power BI", "SSIS", "SQL"],
       },
     ),
@@ -130,7 +120,7 @@ export const timeline: TimelineEntry[] = [
     id: "bach-montreal",
     placeholder: false,
     kind: "volunteer",
-    group: "experience",
+    group: "volunteer",
     start: "2021-10",
     end: "2025-12",
     current: false,
@@ -140,14 +130,12 @@ export const timeline: TimelineEntry[] = [
         org: "Festival International Bach Montréal",
         location: "Montréal",
         summary: "",
-        bullets: ["Volunteer, October 2021 to December 2025."],
       },
       {
         title: "Responsable du bistro et des cocktails d’après-concert",
         org: "Festival International Bach Montréal",
         location: "Montréal",
         summary: "",
-        bullets: ["Bénévolat, d’octobre 2021 à décembre 2025."],
       },
     ),
   },
@@ -165,7 +153,6 @@ export const timeline: TimelineEntry[] = [
         org: "INGTECH",
         location: "Laval",
         summary: "",
-        bullets: ["MySQL and Flask."],
         tags: ["MySQL", "Flask"],
       },
       {
@@ -173,7 +160,6 @@ export const timeline: TimelineEntry[] = [
         org: "INGTECH",
         location: "Laval",
         summary: "",
-        bullets: ["MySQL et Flask."],
         tags: ["MySQL", "Flask"],
       },
     ),
@@ -215,7 +201,7 @@ export const timeline: TimelineEntry[] = [
         org: "Heyday by Hootsuite",
         location: "Montréal",
         summary: "Customer Success and Data Analytics team.",
-        bullets: ["AWS, NoSQL, Node.js, and Kibana."],
+        bullets: [],
         tags: ["AWS", "NoSQL", "Node.js", "Kibana"],
       },
       {
@@ -223,7 +209,7 @@ export const timeline: TimelineEntry[] = [
         org: "Heyday by Hootsuite",
         location: "Montréal",
         summary: "Équipe Customer Success and Data Analytics.",
-        bullets: ["AWS, NoSQL, Node.js et Kibana."],
+        bullets: [],
         tags: ["AWS", "NoSQL", "Node.js", "Kibana"],
       },
     ),
@@ -242,14 +228,12 @@ export const timeline: TimelineEntry[] = [
         org: "École de technologie supérieure (ÉTS)",
         location: "Montréal",
         summary: "",
-        bullets: ["2015 – 2020."],
       },
       {
         title: "B.Ing. en génie informatique",
         org: "École de technologie supérieure (ÉTS)",
         location: "Montréal",
         summary: "",
-        bullets: ["2015 – 2020."],
       },
     ),
   },
@@ -267,14 +251,12 @@ export const timeline: TimelineEntry[] = [
         org: "Collège Montmorency",
         location: "Laval",
         summary: "",
-        bullets: ["2012 – 2015."],
       },
       {
         title: "DEC en informatique",
         org: "Collège Montmorency",
         location: "Laval",
         summary: "",
-        bullets: ["2012 – 2015."],
       },
     ),
   },

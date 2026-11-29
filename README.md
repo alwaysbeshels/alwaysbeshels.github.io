@@ -88,13 +88,13 @@ Edit `src/data/timeline.ts`. The file comments are the full instructions. Short 
 1. Replace each `TODO` with the real fact. Do not guess an employer, a title, or a date.
 2. Set `start` to `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`. Use `end: null` and `current: true` when the role is ongoing.
 3. Set `hidden` to `false` and `placeholder` to `false` once the title, the organization, and the dates are real. A `hidden` entry is not rendered.
-4. Write both `en` and `fr`. The array order is the page order, newest first. An entry with `group: "experience"` goes under Professional experience. `group: "education"` goes under Education.
+4. Write both `en` and `fr`. The array order is the page order, newest first. `group: "experience"` is paid work. `group: "volunteer"` is Bénévolat. `group: "education"` is Formation, including certifications.
 
-The public timeline has two sections. Professional experience is the LinkedIn roles: iA Financial Group, the Festival International Bach Montréal volunteer role, INGTECH, Otomi AI, and Heyday by Hootsuite. Education is ÉTS, Collège Montmorency, the SnowPro credential, and the McGill certificate. Projects stay on the projects page, not on the timeline. Her title on the site is **B. Data Engineer** in both languages. Do not write “engineer” alone as her title. She has a bachelor’s in engineering and is not a member of the Ordre des ingénieurs du Québec. Bullets and pills only repeat facts already public. Do not invent an achievement.
+The public timeline has three sections. Professional experience is iA Financial Group, INGTECH, Otomi AI, and Heyday by Hootsuite. Volunteering is the Festival International Bach Montréal role. Education is the SnowPro credential, the McGill certificate, ÉTS, and Collège Montmorency. Projects stay on the projects page, not on the timeline. Her title on the site is **B. Data Engineer** in both languages. Do not write “engineer” alone as her title. She has a bachelor’s in engineering and is not a member of the Ordre des ingénieurs du Québec. Bullets and pills only repeat facts already public. Do not invent an achievement.
 
 ## How to say Shelsea
 
-A speaker button next to her name plays `public/audio/shelsea.mp3`. The clip says “Shell” then “sea” with en-US-JennyNeural, pauses, then “Saint-Fleur” with fr-CA-SylvieNeural. To replace it, put your own file at that same path. If the file cannot play, the button falls back to the browser speech API saying “Shell. Sea.”
+A speaker button next to her name plays `public/audio/shelsea.mp3`. The clip says “Shelsea” in one breath with en-US-JennyNeural, then “Saint-Fleur” with fr-CA-SylvieNeural, with a short gap between them. To replace it, put your own file at that same path. If the file cannot play, the button falls back to the browser speech API saying “Shell. Sea.”
 
 In French, open source and the source link both say **Logiciel libre**.
 

@@ -11,16 +11,9 @@ interface Props {
 const { lang } = Astro.props;
 const t = useUI(lang);
 
-const kindLabel: Record<TimelineKind, string> = {
-  work: t.kindWork,
-  education: t.kindEducation,
-  certification: t.kindCertification,
-  volunteer: t.kindVolunteer,
-  project: t.kindProject,
-};
-
 const sections = [
   { id: "experience", title: t.experience, entries: visibleTimeline.filter((entry) => entry.group === "experience") },
+  { id: "volunteer", title: t.volunteering, entries: visibleTimeline.filter((entry) => entry.group === "volunteer") },
   { id: "education", title: t.educationSection, entries: visibleTimeline.filter((entry) => entry.group === "education") },
 ];
 
@@ -31,45 +24,71 @@ function datesFor(entry: (typeof visibleTimeline)[number]): string {
   if (!entry.end) return start;
   return `${start} — ${formatWhen(entry.end, lang)}`;
 }
+
+const icon: Record<TimelineKind, string> = {
+  work: "M4 8h16v11H4zM8 8V6a4 4 0 0 1 8 0v2",
+  education: "M3 9l9-5 9 5-9 5-9-5zm3 3.2V16c1.6 1.2 3.7 2 6 2s4.4-.8 6-2v-3.8",
+  certification: "M7 3h10v14H7zM9 7h6M9 10h6M12 17l2 4 2-1.2",
+  volunteer: "M12 19s-6-3.6-6-8a3.2 3.2 0 0 1 6-1.2A3.2 3.2 0 0 1 18 11c0 4.4-6 8-6 8z",
+  project: "M4 8h16v11H4zM8 8V6a4 4 0 0 1 8 0v2",
+};
 ---
 
 <div class="life-sections" id="timeline">
   {
-    sections.map((section) => (
-      <section class="life" id={section.id} aria-labelledby={`${section.id}-heading`}>
-        <h2 id={`${section.id}-heading`}>{section.title}</h2>
-        <ol class="life-list">
-          {section.entries.map((entry) => {
-            const copy = timelineCopy(entry, lang);
-            return (
-              <li id={entry.id}>
-                <article class="life-card">
-                  <header>
-                    <div>
-                      <p class="life-when">{datesFor(entry)}</p>
-                      <p class="life-kind">{kindLabel[entry.kind]}</p>
-                      <h3>{copy.title}</h3>
-                      {copy.location && <p class="life-where">{copy.location}</p>}
-                    </div>
-                    <p class="life-org">{copy.org}</p>
-                  </header>
-                  {copy.summary && <p class="life-summary">{copy.summary}</p>}
-                  {copy.bullets.length > 0 && (
-                    <ul class="life-bullets">
-                      {copy.bullets.map((bullet) => <li>{bullet}</li>)}
-                    </ul>
-                  )}
-                  {copy.tags.length > 0 && (
-                    <ul class="life-tags">
-                      {copy.tags.map((tag) => <li>{tag}</li>)}
-                    </ul>
-                  )}
-                </article>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-    ))
+    sections
+      .filter((section) => section.entries.length > 0)
+      .map((section) => (
+        <section class="life" id={section.id} aria-labelledby={`${section.id}-heading`}>
+          <h2 id={`${section.id}-heading`}>{section.title}</h2>
+          <ol class="life-list">
+            {section.entries.map((entry) => {
+              const copy = timelineCopy(entry, lang);
+              return (
+                <li id={entry.id}>
+                  <span class="life-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14">
+                      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d={icon[entry.kind]} />
+                    </svg>
+                  </span>
+                  <article class="life-card">
+                    <header>
+                      <p class="life-when">
+                        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                          <rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+                          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 3.5v4M16 3.5v4M4 10h16" />
+                        </svg>
+                        {datesFor(entry)}
+                      </p>
+                      <p class="life-org">{copy.org}</p>
+                    </header>
+                    <h3>{copy.title}</h3>
+                    {copy.location && <p class="life-where">{copy.location}</p>}
+                    {copy.summary && <p class="life-summary">{copy.summary}</p>}
+                    {copy.bullets.length > 0 && (
+                      <ul class="life-bullets">
+                        {copy.bullets.map((bullet) => (
+                          <li>
+                            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                              <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 12.2l2.4 2.4L16 9.4" />
+                            </svg>
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {copy.tags.length > 0 && (
+                      <ul class="life-tags">
+                        {copy.tags.map((tag) => <li>{tag}</li>)}
+                      </ul>
+                    )}
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))
   }
 </div>

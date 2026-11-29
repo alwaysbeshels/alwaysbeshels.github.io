@@ -9,6 +9,7 @@ const alternates = loadAlternateMap();
 export default defineConfig({
   site,
   trailingSlash: "always",
+  devToolbar: { enabled: false },
   integrations: [
     sitemap({
       filter: (page) => {

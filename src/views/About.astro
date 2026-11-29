@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import SocialList from "../components/SocialList.astro";
 import Timeline from "../components/Timeline.astro";
 import { otherLang, routes, type Lang } from "../i18n/paths";
 import { useUI } from "../i18n/ui";
@@ -26,32 +25,19 @@ const description =
   section={t.sectionAbout}
 >
   <main id="content" class="page wrap about" data-pagefind-body>
-    <div class="about-grid">
-      <div>
-        <header class="page-head">
-          <p class="eyebrow">{t.about}</p>
-          <h1 class="name-line">
-            <span translate="no">Shelsea Saint-Fleur</span>
-            <button type="button" class="say-name" id="say-name" aria-label={t.sayName}>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path fill="currentColor" d="M4 9h3l4-4v14l-4-4H4zm11.5 3a3.5 3.5 0 0 0-1.5-2.9v5.8a3.5 3.5 0 0 0 1.5-2.9zm-1.5-6.2v2.1a6 6 0 0 1 0 8.2v2.1a8 8 0 0 0 0-12.4z" />
-              </svg>
-            </button>
-          </h1>
-          <p class="lede">{t.aboutLede}</p>
-          <audio id="name-audio" src="/audio/shelsea.mp3" preload="none"></audio>
-        </header>
-      </div>
-      <div class="about-side">
-        <img
-          src="/assets/brand/logo-full.svg"
-          width="781"
-          height="721"
-          alt={t.logoAlt}
-        />
-        <SocialList variant="rows" label={t.social} />
-      </div>
-    </div>
+    <header class="about-head">
+      <p class="eyebrow">{t.about}</p>
+      <h1 class="name-line">
+        <span translate="no">Shelsea Saint-Fleur</span>
+        <button type="button" class="say-name" id="say-name" aria-label={t.sayName}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M4 9h3l4-4v14l-4-4H4zm11.5 3a3.5 3.5 0 0 0-1.5-2.9v5.8a3.5 3.5 0 0 0 1.5-2.9zm-1.5-6.2v2.1a6 6 0 0 1 0 8.2v2.1a8 8 0 0 0 0-12.4z" />
+          </svg>
+        </button>
+      </h1>
+      <p class="lede">{t.aboutLede}</p>
+      <audio id="name-audio" src="/audio/shelsea.mp3" preload="none"></audio>
+    </header>
     <Timeline lang={lang} />
   </main>
 </Base>

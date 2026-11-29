@@ -807,25 +807,21 @@ p {
 .platforms {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  color: var(--ink);
-}
-
-.platform svg {
-  display: block;
-  width: 16px;
-  height: 16px;
+  gap: 0.35rem;
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
 }
 
 .platform {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 0.4rem;
-  background: color-mix(in srgb, var(--ink) 10%, transparent);
-  color: var(--ink);
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
+}
+
+.platform svg {
+  display: block;
+  width: 14px;
+  height: 14px;
 }
 
 .app-hero .platforms {
@@ -1039,22 +1035,20 @@ p {
   margin: 0;
 }
 
-.shot-grid img,
-.shot-phones img {
+.shot-grid img {
   width: 100%;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
   border-radius: 0.75rem;
   box-shadow: 0 12px 24px -18px rgb(0 0 0 / 45%);
 }
 
-.shot-grid img {
-  aspect-ratio: 16 / 10;
-}
-
 .shot-phones {
-  grid-template-columns: repeat(auto-fill, 220px);
-  justify-content: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  justify-content: flex-start;
 }
 
 .phone-frame {
@@ -1073,18 +1067,24 @@ p {
   background: #000;
 }
 
-.phone-frame img {
+.phone-frame img,
+.shot-phones .phone-frame img {
   display: block;
   width: 100%;
   height: auto;
+  max-height: none;
   aspect-ratio: auto;
   object-fit: contain;
+  object-position: center top;
   border-radius: 1.05rem;
   background: #fff;
+  box-shadow: none;
 }
 
 .shot-phones figure {
   width: 220px;
+  flex: 0 0 220px;
+  max-width: 220px;
 }
 
 .shot-grid figcaption,
@@ -1132,109 +1132,165 @@ p {
   color: var(--link);
 }
 
+.about-head {
+  margin-bottom: 2.5rem;
+}
+
+.about-head h1 {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.about-head .lede {
+  max-width: 46rem;
+  margin-top: 0.9rem;
+  font-size: 1.0625rem;
+}
+
 .life-sections {
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .life + .life {
-  margin-top: 1.75rem;
+  margin-top: 2.25rem;
 }
 
 .life-list {
   position: relative;
-  margin: 0.85rem 0 0;
-  padding: 0 0 0 1.35rem;
+  margin: 1rem 0 0;
+  padding: 0 0 0 2.4rem;
   list-style: none;
-  border-left: 2px solid color-mix(in srgb, var(--crimson) 70%, var(--line));
+}
+
+.life-list::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 2px;
+  background: color-mix(in srgb, var(--crimson) 55%, var(--line));
 }
 
 .life-list > li {
   position: relative;
-  margin: 0 0 0.8rem;
+  margin: 0 0 1rem;
 }
 
-.life-list > li::before {
-  content: "";
+.life-badge {
   position: absolute;
-  left: -1.58rem;
-  top: 1.05rem;
-  width: 0.7rem;
-  height: 0.7rem;
+  left: 0;
+  top: 1.15rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: var(--crimson);
-  box-shadow: 0 0 0 3px var(--paper);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--paper);
 }
 
 .life-card {
-  padding: 0.8rem 0.95rem;
-  border-radius: 0.9rem;
-  background: var(--card);
-  box-shadow: inset 0 0 0 1px var(--card-ring);
+  padding: 1.05rem 1.15rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.life-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--crimson);
+  box-shadow: 0 12px 28px -16px color-mix(in srgb, var(--crimson) 70%, transparent);
 }
 
 .life-card header {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1rem;
 }
 
-.life-when,
-.life-where,
-.life-summary {
+.life-when {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   margin: 0;
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
-.life-kind {
-  margin: 0.15rem 0 0;
   color: var(--teal-ink);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.life-card h3 {
-  margin-top: 0.1rem;
-  font-size: 1rem;
-  font-weight: 650;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .life-org {
   margin: 0;
-  color: var(--raspberry);
-  font-size: 0.8125rem;
-  font-weight: 650;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-align: right;
+  text-transform: uppercase;
 }
 
-.life-bullets {
-  margin: 0.45rem 0 0;
-  padding-left: 1.05rem;
+.life-card h3 {
+  margin-top: 0.55rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.life-where,
+.life-summary {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
   font-size: 0.875rem;
 }
 
+.life-bullets {
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.life-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.9375rem;
+}
+
 .life-bullets li + li {
+  margin-top: 0.35rem;
+}
+
+.life-bullets svg {
+  flex: none;
   margin-top: 0.2rem;
+  color: var(--teal-ink);
 }
 
 .life-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
-  margin: 0.55rem 0 0;
+  gap: 0.35rem;
+  margin: 0.8rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .life-tags li {
-  padding: 0.1rem 0.45rem;
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--teal) 18%, transparent);
+  background: transparent;
   color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.75rem;
-  font-weight: 600;
 }
 
 .tech-grid {
@@ -1254,15 +1310,8 @@ p {
 }
 
 .tech-card h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
   font-size: 0.95rem;
-}
-
-.tech-icon {
-  flex: none;
-  color: var(--crimson);
+  font-weight: 650;
 }
 
 .tech-card ul {
@@ -2027,7 +2076,8 @@ p {
 
   .shot-phones figure {
     width: 200px;
-    flex: none;
+    flex: 0 0 200px;
+    max-width: 200px;
   }
 
   .hero {
