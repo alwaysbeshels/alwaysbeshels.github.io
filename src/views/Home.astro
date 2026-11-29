@@ -78,25 +78,39 @@ const jsonLd = {
       </div>
       <SocialList variant="icons" label={t.social} />
     </section>
-    <section class="band" aria-labelledby="stack-heading">
+    <section class="tech-stack" aria-labelledby="stack-heading">
       <div class="wrap">
         <h2 id="stack-heading">{t.techStack}</h2>
         <ul class="tech-grid">
           {
-            stack.map((card) => {
-              const copy = stackCopy(card, lang);
-              return (
-                <li class="tech-card">
-                  <h3><StackIcon id={card.id} />{copy.title}</h3>
-                  <ul>
-                    {copy.tags.map((tag) => <li>{tag}</li>)}
-                  </ul>
-                </li>
-              );
-            })
+            stack.map((card) => (
+              <li class="tech-card">
+                <StackIcon id={card.id} />
+                <span>{stackCopy(card, lang)}</span>
+              </li>
+            ))
           }
         </ul>
       </div>
     </section>
+    <script>
+      const cards = document.querySelectorAll(".tech-card");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        cards.forEach((card) => card.classList.add("is-in"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("is-in");
+              observer.unobserve(entry.target);
+            }
+          },
+          { threshold: 0.2 },
+        );
+        cards.forEach((card) => observer.observe(card));
+      }
+    </script>
   </main>
 </Base>

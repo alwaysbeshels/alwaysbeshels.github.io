@@ -14,13 +14,6 @@ const label: Record<Props["platforms"][number], { en: string; fr: string }> = {
   watch: { en: "Watch", fr: "Montre" },
   pdf: { en: "PDF", fr: "PDF" },
 };
-
-const glyph: Record<Props["platforms"][number], string> = {
-  desktop: "M4 5h16v10H4zM3 18h18",
-  phone: "M9 3h6v18H9zM11 17.5h2",
-  watch: "M9 7h6v10H9zM10 4h4M10 20h4",
-  pdf: "M7 3h7l5 5v13H7zM14 3v5h5",
-};
 ---
 
 {
@@ -28,8 +21,34 @@ const glyph: Record<Props["platforms"][number], string> = {
     <span class="platforms">
       {platforms.map((id) => (
         <span class="platform" title={label[id][lang]} aria-label={label[id][lang]}>
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-            <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" d={glyph[id]} />
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            {id === "desktop" && (
+              <>
+                <path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" />
+                <path d="M20.054 15.987H3.946" />
+              </>
+            )}
+            {id === "phone" && (
+              <>
+                <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+                <path d="M12 18h.01" />
+              </>
+            )}
+            {id === "watch" && (
+              <>
+                <rect x="6" y="6" width="12" height="12" rx="3" />
+                <path d="M9 6V4h6v2M9 18v2h6v-2" />
+              </>
+            )}
+            {id === "pdf" && (
+              <>
+                <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+                <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                <path d="M10 9H8" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" />
+              </>
+            )}
           </svg>
         </span>
       ))}

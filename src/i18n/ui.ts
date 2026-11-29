@@ -45,7 +45,7 @@ export const ui = {
     volunteering: "Volunteering",
     educationSection: "Education",
     requirements: "What you need",
-    techStack: "Tech stack",
+    techStack: "Tech Stack",
     kindWork: "Work",
     kindEducation: "Education",
     kindCertification: "Certification",
