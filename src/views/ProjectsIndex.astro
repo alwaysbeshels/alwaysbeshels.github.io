@@ -31,6 +31,7 @@ const description =
 <Base
   lang={lang}
   title={t.projects}
+  pagefindTitle={`${t.catalogueKicker} ${t.catalogueTitle}`}
   description={description}
   path={routes.projects[lang]}
   alternatePath={routes.projects[otherLang(lang)]}
@@ -38,7 +39,7 @@ const description =
 >
   <main id="content" class="page wrap catalogue" data-pagefind-body>
     <CatalogueHero kicker={t.catalogueKicker} title={t.catalogueTitle} stats={stats}>
-      <div class="filters" role="group" aria-label={t.filterLabel}>
+      <div class="filters" data-pagefind-ignore="all" role="group" aria-label={t.filterLabel}>
         <button type="button" data-filter="all" aria-pressed="true">{t.filterAll}</button>
         <button type="button" data-filter="product" aria-pressed="false">{t.live}</button>
         <button type="button" data-filter="opensource" aria-pressed="false">{t.openSource}</button>

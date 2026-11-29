@@ -13,6 +13,8 @@ interface Props {
   path: string;
   alternatePath: string;
   section: string;
+  /** Search result title. Defaults to `title`. */
+  pagefindTitle?: string;
   /** When false, the page is a one-off (the 404) and does not claim a translation. */
   paired?: boolean;
   noindex?: boolean;
@@ -29,6 +31,7 @@ const {
   path,
   alternatePath,
   section,
+  pagefindTitle = title,
   paired = true,
   noindex = false,
   pagefindIgnore = false,
@@ -46,9 +49,17 @@ const image = absolute(site.ogImage);
 ---
 
 <!doctype html>
-<html lang={htmlLang[lang]} data-pagefind-meta={pagefindIgnore ? undefined : `section:${section}`}>
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
+    {
+      !pagefindIgnore && (
+        <>
+          <meta data-pagefind-meta="title" content={pagefindTitle} />
+          <meta data-pagefind-meta="section" content={section} />
+        </>
+      )
+    }
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{documentTitle}</title>
     <meta name="description" content={description} />

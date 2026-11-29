@@ -82,7 +82,7 @@ const phoneShots = project.screenshots.filter((shot) => isPhoneShot(shot));
         }
         {
           facts.length > 0 && (
-            <p class="app-hero-facts">
+            <p class="app-hero-facts" data-pagefind-ignore="all">
               {facts.map((fact) => <span>{fact}</span>)}
             </p>
           )
@@ -99,7 +99,7 @@ const phoneShots = project.screenshots.filter((shot) => isPhoneShot(shot));
                 {desktopShots.map((shot) => (
                   <figure>
                     <img src={shot.src} alt={shot.alt} />
-                    {shot.caption && <figcaption>{shot.caption}</figcaption>}
+                    {shot.caption && <figcaption data-pagefind-ignore="all">{shot.caption}</figcaption>}
                   </figure>
                 ))}
               </div>
@@ -112,7 +112,7 @@ const phoneShots = project.screenshots.filter((shot) => isPhoneShot(shot));
                       <span class="phone-island" aria-hidden="true"></span>
                       <img src={shot.src} alt={shot.alt} />
                     </div>
-                    {shot.caption && <figcaption>{shot.caption}</figcaption>}
+                    {shot.caption && <figcaption data-pagefind-ignore="all">{shot.caption}</figcaption>}
                   </figure>
                 ))}
               </div>
