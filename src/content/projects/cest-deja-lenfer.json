@@ -1,0 +1,180 @@
+{
+  "kind": "product",
+  "order": 1,
+  "featured": true,
+  "draft": false,
+  "live": "https://cestdejalenfer.ca/",
+  "tagline": {
+    "en": "Road restrictions in Greater Montréal",
+    "fr": "Entraves routières dans le Grand Montréal"
+  },
+  "platforms": ["desktop", "phone"],
+  "socials": [
+    { "network": "instagram", "href": "https://www.instagram.com/cestdejalenfer.ca/" },
+    { "network": "facebook", "href": "https://www.facebook.com/share/19VNe7RUkS/" }
+  ],
+  "image": "/projects/cest-deja-lenfer.svg",
+  "imageAlt": {
+    "en": "C’est déjà l’enfer icon: an orange traffic cone.",
+    "fr": "Icône de C’est déjà l’enfer : un cône de chantier orange."
+  },
+  "longDescription": {
+    "en": "C’est déjà l’enfer gathers public road restrictions for Greater Montréal on one map: a driving map and a pedestrian map.",
+    "fr": "C’est déjà l’enfer rassemble les entraves routières publiques du Grand Montréal sur une carte : une carte auto et une carte piétonne."
+  },
+  "featureGroups": [
+    {
+      "title": { "en": "Road restrictions", "fr": "Entraves routières" },
+      "items": {
+        "en": [
+          "Driving map of car restrictions.",
+          "Pedestrian map for walking and cycling.",
+          "Filters by date, time, and impact.",
+          "Statistics on their own page.",
+          "Screen reader mode on the mobile map.",
+          "Add the site to a phone’s home screen."
+        ],
+        "fr": [
+          "Carte auto des entraves routières.",
+          "Carte piétonne pour la marche et le vélo.",
+          "Filtres par date, moment et impact.",
+          "Statistiques sur leur propre page.",
+          "Mode lecteur d’écran sur la carte mobile.",
+          "Ajout du site à l’écran d’accueil."
+        ]
+      }
+    },
+    {
+      "title": { "en": "Potholes and patching", "fr": "Nids-de-poule et colmatages" },
+      "items": {
+        "en": [
+          "Separate maps for potholes and patching.",
+          "Potholes come from City of Montréal 311 requests.",
+          "Patching comes from the city’s yearly records.",
+          "Points are approximate. Colours are estimates.",
+          "Statistics include a view by borough."
+        ],
+        "fr": [
+          "Cartes séparées pour nids-de-poule et colmatages.",
+          "Les nids-de-poule viennent des demandes 311.",
+          "Les colmatages viennent des registres annuels.",
+          "Les points sont approximatifs. Les couleurs aussi.",
+          "Les statistiques incluent une vue par arrondissement."
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/projects/cest-deja-lenfer-map.jpeg",
+      "frame": "desktop",
+      "alt": {
+        "en": "The driving map of road restrictions in Greater Montréal.",
+        "fr": "La carte de conduite des entraves dans le Grand Montréal."
+      },
+      "caption": { "en": "Driving map", "fr": "Carte de conduite" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-potholes.jpeg",
+      "frame": "desktop",
+      "alt": {
+        "en": "The pothole map for Montréal.",
+        "fr": "La carte des nids-de-poule à Montréal."
+      },
+      "caption": { "en": "Potholes", "fr": "Nids-de-poule" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-repairs.jpeg",
+      "frame": "desktop",
+      "alt": {
+        "en": "The patching map, mechanical repairs by year.",
+        "fr": "La carte des colmatages, les réparations mécanisées par année."
+      },
+      "caption": { "en": "Patching", "fr": "Colmatages" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-map-mobile.jpeg",
+      "frame": "phone",
+      "alt": {
+        "en": "The driving map on a phone.",
+        "fr": "La carte de conduite sur un téléphone."
+      },
+      "caption": { "en": "Driving map", "fr": "Carte de conduite" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-potholes-mobile.jpeg",
+      "frame": "phone",
+      "alt": {
+        "en": "The pothole map on a phone.",
+        "fr": "La carte des nids-de-poule sur un téléphone."
+      },
+      "caption": { "en": "Potholes", "fr": "Nids-de-poule" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-repairs-mobile.jpeg",
+      "frame": "phone",
+      "alt": {
+        "en": "The patching map on a phone.",
+        "fr": "La carte des colmatages sur un téléphone."
+      },
+      "caption": { "en": "Patching", "fr": "Colmatages" }
+    },
+    {
+      "src": "/projects/cest-deja-lenfer-reader-mobile.jpeg",
+      "frame": "phone",
+      "alt": {
+        "en": "The pedestrian map in screen reader mode on a phone: the map on top, and the list of restrictions always visible below.",
+        "fr": "La carte piétonne en mode lecteur d’écran sur un téléphone : la carte en haut, et la liste des entraves routières toujours visible en bas."
+      },
+      "caption": { "en": "Screen reader mode", "fr": "Mode lecteur d’écran" }
+    }
+  ],
+  "tags": {
+    "en": ["Map", "Greater Montréal", "Open data"],
+    "fr": ["Carte", "Grand Montréal", "Données ouvertes"]
+  },
+  "metrics": [
+    {
+      "value": { "en": "Greater Montréal", "fr": "Grand Montréal" },
+      "label": { "en": "Coverage", "fr": "Couverture" }
+    },
+    {
+      "value": { "en": "Driving and pedestrian", "fr": "Auto et piétonne" },
+      "label": { "en": "Maps", "fr": "Cartes" }
+    },
+    {
+      "value": { "en": "City open data", "fr": "Données ouvertes" },
+      "label": { "en": "Potholes", "fr": "Nids-de-poule" }
+    }
+  ],
+  "en": {
+    "title": "C’est déjà l’enfer",
+    "summary": "A live map of road restrictions in Greater Montréal, with a driving map, a pedestrian map, and a separate look at potholes.",
+    "body": [
+      "The driving map and the pedestrian map are not the same network. A street closed to cars can keep its sidewalks open.",
+      "Potholes and mechanical patching are a separate section, from City of Montréal open data. This page only links the live site."
+    ],
+    "points": [
+      "Driving map and pedestrian map for Greater Montréal",
+      "Road restrictions from official notices, refreshed by a nightly extraction",
+      "Statistics for road restrictions on their own view",
+      "Screen reader mode on the pedestrian map, phone and tablet only",
+      "Potholes and mechanical patching from City of Montréal open data, with the limits stated on the page"
+    ]
+  },
+  "fr": {
+    "title": "C’est déjà l’enfer",
+    "summary": "Une carte en ligne des entraves routières dans le Grand Montréal, avec une carte auto, une carte piétonne, et un regard à part sur les nids-de-poule.",
+    "body": [
+      "La carte auto et la carte piétonne ne sont pas le même réseau. Une rue fermée aux voitures peut garder ses trottoirs ouverts.",
+      "Les nids-de-poule et les colmatages sont une section à part, à partir des données ouvertes de la Ville de Montréal. Cette fiche ne pointe que vers le site en ligne."
+    ],
+    "points": [
+      "Carte auto et carte piétonne pour le Grand Montréal",
+      "Entraves routières à partir d’avis officiels, avec une extraction chaque nuit",
+      "Statistiques des entraves routières dans une vue à part",
+      "Mode lecteur d’écran sur la carte piétonne, téléphone et tablette seulement",
+      "Nids-de-poule et colmatage mécanisé à partir des données ouvertes de la Ville, avec les limites indiquées sur la page"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+---
+import Platforms from "./Platforms.astro";
+import type { ProjectView } from "../lib/content";
+import type { UI } from "../i18n/ui";
+import type { Lang } from "../i18n/paths";
+
+interface Props {
+  project: ProjectView;
+  t: UI;
+  lang: Lang;
+}
+
+const { project, t, lang } = Astro.props;
+---
+
+<a class="app-card" href={project.href} data-kind={project.kind}>
+  <span class="app-card-icon">
+    {
+      project.image ? (
+        <img class="project-mark" src={project.image} alt="" width="104" height="104" />
+      ) : (
+        <span class="monogram" aria-hidden="true">{project.monogram}</span>
+      )
+    }
+  </span>
+  <span class="app-card-text">
+    <h3 class="app-card-title" translate="no">{project.title}</h3>
+    <p class="app-card-subtitle">{project.tagline}</p>
+    <span class="app-card-details" data-pagefind-ignore="all">
+      <span class="app-badge">{project.kind === "product" ? t.live : t.openSource}</span>
+      <Platforms platforms={project.platforms} lang={lang} />
+    </span>
+  </span>
+</a>

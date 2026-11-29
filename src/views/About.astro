@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import Timeline from "../components/Timeline.astro";
+import { otherLang, routes, type Lang } from "../i18n/paths";
+import { useUI } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useUI(lang);
+const description =
+  lang === "en"
+    ? "About Shelsea Saint-Fleur, a B. Data Engineer in Greater Montréal."
+    : "À propos de Shelsea Saint-Fleur, B. Ingénieure de Données dans le Grand Montréal.";
+---
+
+<Base
+  lang={lang}
+  title={t.about}
+  description={description}
+  path={routes.about[lang]}
+  alternatePath={routes.about[otherLang(lang)]}
+  section={t.sectionAbout}
+>
+  <main id="content" class="page wrap about" data-pagefind-body>
+    <header class="about-head">
+      <p class="eyebrow">{t.about}</p>
+      <h1 class="name-line">
+        <span translate="no">Shelsea Saint-Fleur</span>
+        <button type="button" class="say-name" id="say-name" aria-label={t.sayName}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M4 9h3l4-4v14l-4-4H4zm11.5 3a3.5 3.5 0 0 0-1.5-2.9v5.8a3.5 3.5 0 0 0 1.5-2.9zm-1.5-6.2v2.1a6 6 0 0 1 0 8.2v2.1a8 8 0 0 0 0-12.4z" />
+          </svg>
+        </button>
+      </h1>
+      <p class="lede">{t.aboutLede}</p>
+      <audio id="name-audio" src="/audio/shelsea.mp3" preload="none"></audio>
+    </header>
+    <Timeline lang={lang} />
+  </main>
+</Base>
+
+<script>
+  const button = document.getElementById("say-name");
+  const audio = document.getElementById("name-audio");
+  button?.addEventListener("click", async () => {
+    if (audio instanceof HTMLAudioElement) {
+      try {
+        audio.currentTime = 0;
+        await audio.play();
+        return;
+      } catch {
+        /* fall through to the speech API */
+      }
+    }
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance("Shell. Sea.");
+    utterance.lang = "en-US";
+    utterance.rate = 0.85;
+    window.speechSynthesis.speak(utterance);
+  });
+</script>

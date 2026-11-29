@@ -1,0 +1,190 @@
+{
+  "kind": "opensource",
+  "order": 2,
+  "featured": true,
+  "draft": false,
+  "license": "MIT",
+  "repo": "https://github.com/alwaysbeshels/morning-press",
+  "live": "https://alwaysbeshels.github.io/morning-press/",
+  "liveLabel": {
+    "en": "Live Demo",
+    "fr": "Site démo"
+  },
+  "tagline": {
+    "en": "Your morning paper, as a PDF",
+    "fr": "Ton journal du matin, en PDF"
+  },
+  "platforms": ["desktop", "phone", "pdf"],
+  "image": "/projects/morning-press.png",
+  "imageAlt": {
+    "en": "Morning Press app icon: a purple angular mark.",
+    "fr": "Icône de Morning Press : un signe anguleux violet."
+  },
+  "longDescription": {
+    "en": "Morning Press (Mon Journal du Matin) prepares a morning newspaper on a schedule, or whenever you ask. The paper is a PDF in French or English. You can read it as a full page in the browser or download the file.",
+    "fr": "Morning Press (Mon Journal du Matin) prépare un journal du matin à l’heure choisie, ou quand on le demande. Le journal est un PDF, en français ou en anglais. On peut le lire en pleine page dans le navigateur, ou télécharger le fichier."
+  },
+  "features": {
+    "en": [
+      "A daily edition at the local time you choose.",
+      "Generate now: a separate button that starts an edition right away.",
+      "You pick the news topics. Up to ten personal topics, plus places, from Google News and Bing News RSS.",
+      "It runs on your own Cloudflare account. It is not a program sitting on a computer at home.",
+      "Mail and calendars are read-only, through Nylas, for Google, Outlook, and Apple. Connecting them means creating a Nylas account.",
+      "Weather from Open-Meteo. An optional stock watchlist. An optional puzzle, recipe, or light exercise.",
+      "The site language and the paper language are separate. You can install it on a phone’s home screen."
+    ],
+    "fr": [
+      "Une édition par jour, à l’heure locale que tu choisis.",
+      "Générer maintenant : un bouton à part, qui lance une édition tout de suite.",
+      "Tu choisis les sujets d’actualité. Jusqu’à dix sujets personnels, plus des lieux, via les flux de Google News et de Bing News.",
+      "Ça tourne sur ton compte Cloudflare. Ce n’est pas un programme installé sur un ordinateur à la maison.",
+      "Les courriels et les calendriers sont en lecture seule, via Nylas, pour Google, Outlook et Apple. Pour les brancher, il faut un compte Nylas.",
+      "La météo vient d’Open-Meteo. Une liste de titres boursiers, si tu veux. Un jeu, une recette ou un exercice léger, aussi en option.",
+      "La langue du site et la langue du journal sont séparées. On peut l’installer sur l’écran d’accueil du téléphone."
+    ]
+  },
+  "requirements": {
+    "en": [
+      "A Cloudflare account: the Worker, KV, Workflows, Browser Rendering, a cron trigger, and Access so only the emails you allow can open the site.",
+      "A Neon Postgres database for accounts, preferences, and edition history.",
+      "A Nylas account. Nylas is what connects Google, Outlook, and Apple, read-only. The free sandbox allows five connected accounts. Apple needs an app-specific password, not the main Apple ID password."
+    ],
+    "fr": [
+      "Un compte Cloudflare : le Worker, KV, Workflows, Browser Rendering, un déclencheur cron, et Access pour que seules les adresses que tu autorises entrent.",
+      "Une base Neon Postgres pour les comptes, les préférences et l’historique des éditions.",
+      "Un compte Nylas. C’est Nylas qui branche Google, Outlook et Apple, en lecture seule. Le bac à sable gratuit permet cinq comptes connectés. Pour Apple, il faut un mot de passe d’application, pas le mot de passe principal."
+    ]
+  },
+  "stack": {
+    "en": [
+      "Cloudflare Workers",
+      "React and Hono",
+      "Neon Postgres",
+      "Workers KV",
+      "Cloudflare Workflows",
+      "Browser Rendering",
+      "Nylas"
+    ],
+    "fr": [
+      "Workers Cloudflare",
+      "React et Hono",
+      "Neon Postgres",
+      "Workers KV",
+      "Cloudflare Workflows",
+      "Browser Rendering",
+      "Nylas"
+    ]
+  },
+  "screenshots": [
+    {
+      "src": "/projects/morning-dashboard-desktop.png",
+      "frame": "desktop",
+      "alt": {
+        "en": "Morning Press dashboard, from the project README.",
+        "fr": "Tableau de bord de Morning Press, tiré du README du projet."
+      },
+      "caption": { "en": "Dashboard", "fr": "Tableau de bord" }
+    },
+    {
+      "src": "/projects/morning-reader-desktop.png",
+      "frame": "desktop",
+      "alt": {
+        "en": "An edition open in the Morning Press reader, from the project README.",
+        "fr": "Une édition ouverte dans le lecteur Morning Press, tirée du README du projet."
+      },
+      "caption": { "en": "Edition page", "fr": "Page d'édition" }
+    },
+    {
+      "src": "/projects/morning-preferences-desktop.png",
+      "frame": "desktop",
+      "alt": {
+        "en": "Morning Press preferences, from the project README.",
+        "fr": "Les préférences de Morning Press, tirées du README du projet."
+      },
+      "caption": { "en": "Preferences", "fr": "Préférences" }
+    },
+    {
+      "src": "/projects/morning-pdf-page-1.png",
+      "frame": "desktop",
+      "alt": {
+        "en": "Page 1 of a sample Morning Press PDF, from the project README.",
+        "fr": "Page 1 d'un PDF d'exemple de Morning Press, tirée du README du projet."
+      },
+      "caption": { "en": "PDF, page 1", "fr": "PDF, page 1" }
+    },
+    {
+      "src": "/projects/morning-pdf-page-2.png",
+      "frame": "desktop",
+      "alt": {
+        "en": "Page 2 of a sample Morning Press PDF, from the project README.",
+        "fr": "Page 2 d'un PDF d'exemple de Morning Press, tirée du README du projet."
+      },
+      "caption": { "en": "PDF, page 2", "fr": "PDF, page 2" }
+    }
+  ],
+  "theme": {
+    "id": "morning",
+    "order": 1,
+    "en": {
+      "title": "A paper for the morning",
+      "summary": "A newspaper you host yourself, in French or English."
+    },
+    "fr": {
+      "title": "Un journal pour le matin",
+      "summary": "Un journal en français ou en anglais, sur ton compte Cloudflare."
+    }
+  },
+  "tags": {
+    "en": ["Cloudflare", "Nylas"],
+    "fr": ["Cloudflare", "Nylas"]
+  },
+  "metrics": [
+    {
+      "value": { "en": "MIT", "fr": "MIT" },
+      "label": { "en": "License", "fr": "Licence" }
+    },
+    {
+      "value": { "en": "FR + EN", "fr": "FR + EN" },
+      "label": { "en": "Paper and app", "fr": "Journal et appli" }
+    }
+  ],
+  "en": {
+    "title": "Morning Press",
+    "summary": "An open-source morning newspaper, as a PDF, in French or English. Mail, calendars, weather, markets, and headlines, on your own Cloudflare account. There is no paid product.",
+    "body": [
+      "Morning Press (Mon Journal du Matin) prepares a morning newspaper on a schedule, or whenever you ask. The paper is a PDF in French or English. You can read it as a full page in the browser or download the file.",
+      "In the two-page layout, page one is a daily puzzle — sudoku, a crossword, or a codeword. Page two is headlines summarized by section, with the puzzle answers printed upside down at the bottom. A one-page layout is there too.",
+      "What goes in the paper comes from accounts you connect and from public feeds. Mail and calendars are read-only, through Nylas, for Google, Outlook, and Apple. Weather is Open-Meteo. An optional stock watchlist and keyword news, from Google News and Bing News RSS, fill out the rest. A recipe, a sourced fact, and a light exercise idea can be included. There is no paid Morning Press subscription, because there is no paid product.",
+      "You deploy it on your own Cloudflare account, with Neon for the database, and you invite the email addresses that should get in. The running site stays private behind Cloudflare Access. The software is public, and you are welcome to clone it.",
+      "The interface is an installable PWA. The app language and the paper language are separate, so the site can be in English while the newspaper is in French, or the other way around.",
+      "Under the hood: a Cloudflare Worker (React and Hono) for the UI and the API, Neon Postgres for accounts and edition history, Workers KV for the HTML and PDF, a cron trigger, Cloudflare Workflows for the generation steps, and Browser Rendering to turn the HTML into a letter-size PDF."
+    ],
+    "points": [
+      "Scheduled editions, plus generate-now",
+      "Read-only mail and calendars for Google, Outlook, and Apple",
+      "Weather, an optional watchlist, and keyword news",
+      "French and English, for the app and for the paper, independently",
+      "No paid product"
+    ]
+  },
+  "fr": {
+    "title": "Morning Press",
+    "summary": "Un journal du matin en logiciel libre, en PDF, en français ou en anglais. Courriels, calendriers, météo, marchés et manchettes, sur ton compte Cloudflare. Pas de produit payant.",
+    "body": [
+      "Morning Press (Mon Journal du Matin) prépare un journal du matin à l’heure choisie, ou quand on le demande. Le journal est un PDF, en français ou en anglais. On peut le lire en pleine page dans le navigateur, ou télécharger le fichier.",
+      "En mise en page deux pages, la première est un jeu du jour — sudoku, mots croisés ou codeword. La deuxième porte les manchettes résumées par section, et les solutions du jeu sont imprimées à l’envers au bas de la page. Une mise en page d’une page existe aussi.",
+      "Le contenu vient des comptes qu’on connecte et de flux publics. Les courriels et les calendriers sont lus en lecture seule, via Nylas, pour Google, Outlook et Apple. La météo vient d’Open-Meteo. Tu peux ajouter des titres boursiers, et tu choisis les sujets d’actualité (les flux de Google News et de Bing News). Une recette, un fait sourcé et une idée d’exercice léger peuvent s’ajouter. Il n’y a pas de produit payant.",
+      "Tu le déploies sur ton compte Cloudflare, avec Neon pour la base, et tu invites les adresses qui ont le droit d’entrer. Le site déployé reste privé, derrière Cloudflare Access. Le logiciel est public, et on peut le cloner.",
+      "L’interface est une PWA qu’on peut installer. La langue de l’application et la langue du journal sont indépendantes\u202F: le site peut être en anglais et le journal en français, ou l’inverse.",
+      "Côté technique\u202F: un Worker Cloudflare (React et Hono) pour l’interface et l’API, Neon Postgres pour les comptes et l’historique des éditions, Workers KV pour le HTML et le PDF, un déclencheur cron, Cloudflare Workflows pour les étapes de génération, et Browser Rendering pour transformer le HTML en PDF au format lettre."
+    ],
+    "points": [
+      "Éditions à l’heure choisie, et génération immédiate",
+      "Courriels et calendriers en lecture seule, pour Google, Outlook et Apple",
+      "Météo, liste de titres au choix, et nouvelles par mots-clés",
+      "Français et anglais, pour l’appli et pour le journal, séparément",
+      "Aucun produit payant"
+    ]
+  }
+}

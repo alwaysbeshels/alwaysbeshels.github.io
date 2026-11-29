@@ -1,0 +1,160 @@
+---
+import Base from "../layouts/Base.astro";
+import Platforms from "../components/Platforms.astro";
+import { loadProjects, toProjectView } from "../lib/content";
+import { otherLang, projectPath, routes, type Lang } from "../i18n/paths";
+import { useUI } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const t = useUI(lang);
+const projects = await loadProjects();
+const entry = projects.find((project) => project.id === slug);
+if (!entry) throw new Error(`Unknown project: ${slug}`);
+const project = toProjectView(entry, lang);
+const facts = [
+  project.kind === "product" ? t.live : t.openSource,
+  ...project.metrics
+    .filter((metric) => !/^licen[cs]e$/i.test(metric.label))
+    .map((metric) => metric.value),
+].filter((fact): fact is string => Boolean(fact));
+const isPhoneShot = (shot: (typeof project.screenshots)[number]) =>
+  shot.frame === "phone" || /-mobile\./.test(shot.src);
+const desktopShots = project.screenshots.filter((shot) => !isPhoneShot(shot));
+const phoneShots = project.screenshots.filter((shot) => isPhoneShot(shot));
+---
+
+<Base
+  lang={lang}
+  title={project.title}
+  description={project.summary}
+  path={project.href}
+  alternatePath={projectPath(otherLang(lang), slug)}
+  section={t.sectionProject}
+>
+  <main id="content" class="page wrap app-page" data-pagefind-body>
+    <p class="back"><a href={routes.projects[lang]}>{t.allProjects}</a></p>
+    <article>
+      <header class="app-hero">
+        <div class="detail-glow" aria-hidden="true"></div>
+        <span class="app-hero-icon">
+          {
+            project.image ? (
+              <img class="project-mark" src={project.image} alt={project.imageAlt ?? ""} width="176" height="176" />
+            ) : (
+              <span class="monogram" aria-hidden="true">{project.monogram}</span>
+            )
+          }
+        </span>
+        <h1 class="app-hero-title" translate="no">{project.title}</h1>
+        <p class="app-hero-subtitle">{project.tagline}</p>
+        {project.longDescription && <p class="app-hero-introduction">{project.longDescription}</p>}
+        <div class="hero-actions">
+          {project.live && <a class="pill-btn" href={project.live}>{project.liveLabel ?? t.visitSite}</a>}
+          {!project.live && project.repo && <a class="pill-btn" href={project.repo}>{t.github}</a>}
+          {project.live && project.repo && <a class="pill-btn pill-btn-quiet" href={project.repo}>{t.github}</a>}
+        </div>
+        {
+          facts.length > 0 && (
+            <p class="app-hero-facts" data-pagefind-ignore="all">
+              {facts.map((fact) => <span>{fact}</span>)}
+            </p>
+          )
+        }
+        <Platforms platforms={project.platforms} lang={lang} />
+      </header>
+
+      {
+        project.screenshots.length > 0 && (
+          <section class="detail-section" aria-labelledby="shots-heading">
+            <h2 id="shots-heading">{t.screenshots}</h2>
+            {desktopShots.length > 0 && (
+              <div class="shot-grid">
+                {desktopShots.map((shot) => (
+                  <figure>
+                    <img src={shot.src} alt={shot.alt} />
+                    {shot.caption && <figcaption data-pagefind-ignore="all">{shot.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
+            {phoneShots.length > 0 && (
+              <div class="shot-phones">
+                {phoneShots.map((shot) => (
+                  <figure>
+                    <div class="phone-frame">
+                      <span class="phone-island" aria-hidden="true"></span>
+                      <img src={shot.src} alt={shot.alt} />
+                    </div>
+                    {shot.caption && <figcaption data-pagefind-ignore="all">{shot.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
+          </section>
+        )
+      }
+
+      {
+        (project.featureGroups.length > 0 || project.features.length > 0) && (
+          <section class="detail-section" aria-labelledby="features-heading">
+            <h2 id="features-heading">{t.features}</h2>
+            {
+              project.featureGroups.length > 0 ? (
+                <div class="feature-groups">
+                  {project.featureGroups.map((group) => (
+                    <div>
+                      <h3>{group.title}</h3>
+                      <ul class="feature-list">
+                        {group.items.map((feature) => <li>{feature}</li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <ul class="feature-list">
+                  {project.features.map((feature) => <li>{feature}</li>)}
+                </ul>
+              )
+            }
+          </section>
+        )
+      }
+
+      {
+        project.requirements.length > 0 && (
+          <section class="detail-section" aria-labelledby="requirements-heading">
+            <h2 id="requirements-heading">{t.requirements}</h2>
+            <ul class="feature-list">
+              {project.requirements.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        project.stack.length > 0 && (
+          <section class="detail-section" aria-labelledby="stack-heading">
+            <h2 id="stack-heading">{t.stack}</h2>
+            <ul class="stack-list">
+              {project.stack.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        project.body.length > 0 && (
+          <section class="detail-section detail-copy" aria-labelledby="description-heading">
+            <h2 id="description-heading">{t.description}</h2>
+            {project.body.map((paragraph) => <p>{paragraph}</p>)}
+          </section>
+        )
+      }
+    </article>
+  </main>
+</Base>
