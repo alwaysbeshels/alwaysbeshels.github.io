@@ -105,7 +105,7 @@ The public timeline has three sections. Professional experience follows her CV: 
 
 ## How to say Shelsea
 
-A speaker button next to her name plays `public/audio/shelsea.mp3`. fr-CA-SylvieNeural says “Chelsi” in one breath, then the same voice’s “Saint-Fleur”, with about 120 ms between them. To replace it, put your own file at that same path. If the file cannot play, the button falls back to the browser speech API saying “Shell. Sea.”
+A speaker button next to her name plays `public/audio/shelsea.mp3`. fr-CA-SylvieNeural says “Chelsi Saint-Fleur” in one breath. To replace it, put your own file at that same path. If the file cannot play, the button falls back to the browser speech API saying “Shell. Sea.”
 
 In French, open source and the source link both say **Logiciel libre**.
 
