@@ -2,6 +2,8 @@
 import Base from "../layouts/Base.astro";
 import SocialList from "../components/SocialList.astro";
 import { site } from "../data/site";
+import StackIcon from "../components/StackIcon.astro";
+import { stack, stackCopy } from "../data/stack";
 import { otherLang, routes, type Lang } from "../i18n/paths";
 import { useUI } from "../i18n/ui";
 
@@ -15,7 +17,7 @@ const t = useUI(lang);
 const description =
   lang === "en"
     ? "Shelsea Saint-Fleur, B. Data Engineer in Greater Montréal. Live products and open source."
-    : "Shelsea Saint-Fleur, B. Data Engineer dans le Grand Montréal. Produits en ligne et code ouvert.";
+    : "Shelsea Saint-Fleur, B. Data Engineer dans le Grand Montréal. Produits en ligne et logiciel libre.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -75,6 +77,26 @@ const jsonLd = {
         <a class="pill-btn pill-btn-quiet" href={routes.about[lang]}>{t.about}</a>
       </div>
       <SocialList variant="icons" label={t.social} />
+    </section>
+    <section class="band" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <h2 id="stack-heading">{t.techStack}</h2>
+        <ul class="tech-grid">
+          {
+            stack.map((card) => {
+              const copy = stackCopy(card, lang);
+              return (
+                <li class="tech-card">
+                  <h3><StackIcon id={card.id} />{copy.title}</h3>
+                  <ul>
+                    {copy.tags.map((tag) => <li>{tag}</li>)}
+                  </ul>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
     </section>
   </main>
 </Base>

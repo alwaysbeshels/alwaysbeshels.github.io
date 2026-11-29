@@ -36,7 +36,7 @@ Create one JSON file in `src/content/projects/`. Copy `morning-press.json` for a
 | `featured` | `true` to show it on the home page. |
 | `draft` | `true` to hide it. |
 | `live` | Public URL. Omit if there is no public site. |
-| `liveLabel` | Optional `{ en, fr }` for the primary button. Morning Press uses "Live demo" / "Démo en direct". Omit it and the button says "Visit site". |
+| `liveLabel` | Optional `{ en, fr }` for the primary button. Morning Press uses "Live Demo" / "Site démo". Omit it and the button says "Visit site". |
 | `tagline` | Optional `{ en, fr }`. One short line for the projects card. It has to fit on one line. The longer `summary` stays on the project page. |
 | `platforms` | Optional list: `desktop`, `phone`, `watch`, `pdf`. Only include a platform the project actually runs on. |
 | `repo` | Public GitHub URL. **Omit this for a private repository.** Never paste a private URL. |
@@ -44,10 +44,12 @@ Create one JSON file in `src/content/projects/`. Copy `morning-press.json` for a
 | `tags`, `metrics` | Short labels, with `en` and `fr`. Metric values sit on the project page, under the buttons. |
 | `image` | Optional. A file on this site, for example `/projects/your-slug.svg`. Use the project's own logo or favicon. Omit it when there isn't one. **Never use the Shelsea's Lab flask.** |
 | `imageAlt` | Required when `image` is set. `en` and `fr` descriptions of that image. |
-| `longDescription` | Optional. One lead paragraph per language, shown under the tagline. Omit it and the first `body` paragraph is used. |
+| `longDescription` | Optional. One lead paragraph per language, shown under the tagline on the project page. |
 | `features` | Optional. `en` and `fr` lists of real capabilities. Omit the field rather than invent a line. |
-| `stack` | Optional. `en` and `fr` lists of technologies the project actually publishes. Leave it out otherwise. |
-| `screenshots` | Optional. `{ src, alt: { en, fr }, caption?: { en, fr } }`. `src` is a file on this site. Omit the list when there is no real capture. **Never use the Shelsea's Lab flask.** |
+| `featureGroups` | Optional. Use this instead of `features` when the list splits into titled parts. Each group has `title` and `items`, both `{ en, fr }`. |
+| `requirements` | Optional. `en` and `fr` lists of accounts or services the project’s own docs say you need. |
+| `stack` | Optional. `en` and `fr` lists of technologies the project actually publishes. Leave it out otherwise. The project page titles this block Technologies. |
+| `screenshots` | Optional. `{ src, alt: { en, fr }, caption?: { en, fr }, frame?: "desktop" \| "phone" }`. `src` is a file on this site. `phone` frames the shot as a phone. Omit the list when there is no real capture. **Never use the Shelsea's Lab flask.** |
 | `socials` | Optional. `{ network: "instagram" \| "facebook", href }` for a project's own profiles. Never a private repository. |
 | `theme` | Open source only. Projects that share `theme.id` are listed together. `theme.order` sorts the groups. Each language has a `title` and a `summary`. |
 | `en`, `fr` | `title`, `summary`, `body` (paragraphs), optional `points`. |
@@ -86,15 +88,15 @@ Edit `src/data/timeline.ts`. The file comments are the full instructions. Short 
 1. Replace each `TODO` with the real fact. Do not guess an employer, a title, or a date.
 2. Set `start` to `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`. Use `end: null` and `current: true` when the role is ongoing.
 3. Set `hidden` to `false` and `placeholder` to `false` once the title, the organization, and the dates are real. A `hidden` entry is not rendered.
-4. Write both `en` and `fr`. The array order is the page order, newest first.
+4. Write both `en` and `fr`. The array order is the page order, newest first. An entry with `group: "experience"` goes under Professional experience. `group: "education"` goes under Education.
 
-Three work entries (`work-unpublished-1`, `work-unpublished-2`, `work-unpublished-3`) stay hidden. The public LinkedIn profile masks those employers, titles, and dates. Fill one only when the fact is real, then set `hidden` to `false`.
-
-The public timeline is filled from the LinkedIn profile: iA Financial Group, INGTECH, Otomi AI, Heyday by Hootsuite, ÉTS, and Collège Montmorency, plus the SnowPro credential, the McGill certificate, the Bach Montréal volunteer role, and C’est déjà l’enfer. Her title on the site is **B. Data Engineer** in both languages. Do not write “engineer” alone as her title. She has a bachelor’s in engineering and is not a member of the Ordre des ingénieurs du Québec.
+The public timeline has two sections. Professional experience is the LinkedIn roles: iA Financial Group, the Festival International Bach Montréal volunteer role, INGTECH, Otomi AI, and Heyday by Hootsuite. Education is ÉTS, Collège Montmorency, the SnowPro credential, and the McGill certificate. Projects stay on the projects page, not on the timeline. Her title on the site is **B. Data Engineer** in both languages. Do not write “engineer” alone as her title. She has a bachelor’s in engineering and is not a member of the Ordre des ingénieurs du Québec. Bullets and pills only repeat facts already public. Do not invent an achievement.
 
 ## How to say Shelsea
 
-A speaker button next to her name plays `public/audio/shelsea.mp3`. The recording says “Shell-Sea” (shell, then sea), not “Chelsea”. To replace it, put your own file at that same path. If the file cannot play, the button falls back to the browser speech API saying “Shell. Sea.”
+A speaker button next to her name plays `public/audio/shelsea.mp3`. The clip says “Shell” then “sea” with en-US-JennyNeural, pauses, then “Saint-Fleur” with fr-CA-SylvieNeural. To replace it, put your own file at that same path. If the file cannot play, the button falls back to the browser speech API saying “Shell. Sea.”
+
+In French, open source and the source link both say **Logiciel libre**.
 
 ## Brand files
 
@@ -102,6 +104,6 @@ Icons and the web manifest that the browser loads live in `public/` (`/favicon.i
 
 ## Français — ajouter du contenu
 
-- **Projet** : un fichier JSON dans `src/content/projects/`, avec les textes `en` et `fr`. Pas de champ `repo` si le dépôt est privé. Pour le code ouvert, un `theme` (`id`, `order`, `title`, `summary`) regroupe les projets qui partagent le même `id`. `image` est facultatif : le logo du projet, ou rien. Sans image, la carte montre les initiales. Jamais la fiole du Shelsea's Lab.
+- **Projet** : un fichier JSON dans `src/content/projects/`, avec les textes `en` et `fr`. Pas de champ `repo` si le dépôt est privé. Pour le logiciel libre, un `theme` (`id`, `order`, `title`, `summary`) regroupe les projets qui partagent le même `id`. `image` est facultatif : le logo du projet, ou rien. Sans image, la carte montre les initiales. Jamais la fiole du Shelsea's Lab. `platforms` (`desktop`, `phone`, `watch`, `pdf`) affiche les petites icônes sur la carte et sur la fiche.
 - **Billet** : deux fichiers Markdown, même `translationKey`, dans `src/content/blog/en/` et `src/content/blog/fr/`.
 - **Parcours** : `src/data/timeline.ts`. Remplacer les `TODO`, puis mettre `placeholder` à `false`. Ne pas inventer d'employeur, de titre ou de date.

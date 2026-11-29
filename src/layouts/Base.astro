@@ -59,6 +59,18 @@ const image = absolute(site.ogImage);
     <meta name="apple-mobile-web-app-title" content={site.name} />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex" />}
+    <script is:inline define:vars={{ storageKey: site.themeStorageKey }}>
+      (function () {
+        try {
+          var stored = localStorage.getItem(storageKey);
+          if (stored === "light" || stored === "dark") {
+            document.documentElement.setAttribute("data-theme", stored);
+          }
+        } catch (error) {
+          /* storage blocked: follow the device setting */
+        }
+      })();
+    </script>
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />

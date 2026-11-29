@@ -1,5 +1,4 @@
 ---
-import SocialList from "./SocialList.astro";
 import { site } from "../data/site";
 import { routes, type Lang } from "../i18n/paths";
 import { useUI } from "../i18n/ui";
@@ -46,7 +45,6 @@ const legal = [
         ))}
       </ul>
     </nav>
-    <SocialList variant="rows" label={t.social} />
   </div>
   <div class="wrap footer-base">
     <p>

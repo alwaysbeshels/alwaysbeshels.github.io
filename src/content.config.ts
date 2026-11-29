@@ -65,6 +65,25 @@ const projects = defineCollection({
         fr: z.array(z.string()).min(1),
       })
       .optional(),
+    /** When a project has distinct parts, features are grouped under titles. */
+    featureGroups: z
+      .array(
+        z.object({
+          title: z.object({ en: z.string(), fr: z.string() }),
+          items: z.object({
+            en: z.array(z.string()).min(1),
+            fr: z.array(z.string()).min(1),
+          }),
+        }),
+      )
+      .optional(),
+    /** Services you need before the project runs. Only published requirements. */
+    requirements: z
+      .object({
+        en: z.array(z.string()).min(1),
+        fr: z.array(z.string()).min(1),
+      })
+      .optional(),
     /** Named technologies, both languages. Omit when the project does not publish them. */
     stack: z
       .object({

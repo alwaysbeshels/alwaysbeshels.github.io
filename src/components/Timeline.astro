@@ -19,6 +19,11 @@ const kindLabel: Record<TimelineKind, string> = {
   project: t.kindProject,
 };
 
+const sections = [
+  { id: "experience", title: t.experience, entries: visibleTimeline.filter((entry) => entry.group === "experience") },
+  { id: "education", title: t.educationSection, entries: visibleTimeline.filter((entry) => entry.group === "education") },
+];
+
 function datesFor(entry: (typeof visibleTimeline)[number]): string {
   if (entry.datesUnknown || !entry.start) return t.datesUnknown;
   const start = formatWhen(entry.start, lang);
@@ -28,32 +33,43 @@ function datesFor(entry: (typeof visibleTimeline)[number]): string {
 }
 ---
 
-<section class="life" id="timeline" aria-labelledby="timeline-heading">
-  <h2 id="timeline-heading">{t.timeline}</h2>
-  <ol class="life-list">
-    {
-      visibleTimeline.map((entry) => {
-        const copy = timelineCopy(entry, lang);
-        return (
-          <li id={entry.id}>
-            <p class="life-when">{datesFor(entry)}</p>
-            <article>
-              <p class="life-kind">{kindLabel[entry.kind]}</p>
-              <h3>{copy.title}</h3>
-              <p class="life-org">
-                {copy.org}
-                {copy.location && (
-                  <>
-                    <span aria-hidden="true"> · </span>
-                    {copy.location}
-                  </>
-                )}
-              </p>
-              {copy.summary && <p>{copy.summary}</p>}
-            </article>
-          </li>
-        );
-      })
-    }
-  </ol>
-</section>
+<div class="life-sections" id="timeline">
+  {
+    sections.map((section) => (
+      <section class="life" id={section.id} aria-labelledby={`${section.id}-heading`}>
+        <h2 id={`${section.id}-heading`}>{section.title}</h2>
+        <ol class="life-list">
+          {section.entries.map((entry) => {
+            const copy = timelineCopy(entry, lang);
+            return (
+              <li id={entry.id}>
+                <article class="life-card">
+                  <header>
+                    <div>
+                      <p class="life-when">{datesFor(entry)}</p>
+                      <p class="life-kind">{kindLabel[entry.kind]}</p>
+                      <h3>{copy.title}</h3>
+                      {copy.location && <p class="life-where">{copy.location}</p>}
+                    </div>
+                    <p class="life-org">{copy.org}</p>
+                  </header>
+                  {copy.summary && <p class="life-summary">{copy.summary}</p>}
+                  {copy.bullets.length > 0 && (
+                    <ul class="life-bullets">
+                      {copy.bullets.map((bullet) => <li>{bullet}</li>)}
+                    </ul>
+                  )}
+                  {copy.tags.length > 0 && (
+                    <ul class="life-tags">
+                      {copy.tags.map((tag) => <li>{tag}</li>)}
+                    </ul>
+                  )}
+                </article>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))
+  }
+</div>

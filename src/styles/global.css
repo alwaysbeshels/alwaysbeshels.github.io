@@ -403,9 +403,9 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: calc(100svh - var(--header));
+  min-height: auto;
   justify-content: center;
-  padding-block: 3rem 4rem;
+  padding-block: 2.5rem 1.5rem;
   text-align: center;
 }
 
@@ -807,12 +807,25 @@ p {
 .platforms {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  color: var(--muted);
+  gap: 0.45rem;
+  color: var(--ink);
+}
+
+.platform svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
 .platform {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
 }
 
 .app-hero .platforms {
@@ -976,10 +989,11 @@ p {
 }
 
 .app-hero-introduction {
-  max-width: 35.5em;
+  max-width: 40rem;
   margin: 1rem 0 0;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.55;
+  text-align: left;
   color: var(--muted);
 }
 
@@ -1039,13 +1053,38 @@ p {
 }
 
 .shot-phones {
-  grid-template-columns: repeat(3, 220px);
+  grid-template-columns: repeat(auto-fill, 220px);
   justify-content: start;
 }
 
-.shot-phones img {
-  aspect-ratio: 9 / 16;
-  border-radius: 1.1rem;
+.phone-frame {
+  padding: 0.55rem 0.4rem 0.65rem;
+  border-radius: 1.7rem;
+  background: #1c1917;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%);
+}
+
+.phone-island {
+  display: block;
+  width: 4.4rem;
+  height: 0.72rem;
+  margin: 0.1rem auto 0.4rem;
+  border-radius: 999px;
+  background: #000;
+}
+
+.phone-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 1.05rem;
+  background: #fff;
+}
+
+.shot-phones figure {
+  width: 220px;
 }
 
 .shot-grid figcaption,
@@ -1093,85 +1132,172 @@ p {
   color: var(--link);
 }
 
-.life {
-  margin-top: 1.25rem;
-  padding-top: 0;
+.life-sections {
+  margin-top: 0.5rem;
+}
+
+.life + .life {
+  margin-top: 1.75rem;
 }
 
 .life-list {
   position: relative;
-  margin: 1.25rem 0 0;
-  padding: 0;
+  margin: 0.85rem 0 0;
+  padding: 0 0 0 1.35rem;
   list-style: none;
+  border-left: 2px solid color-mix(in srgb, var(--crimson) 70%, var(--line));
 }
 
 .life-list > li {
-  display: grid;
-  grid-template-columns: 9.5rem 1fr;
-  gap: 0.35rem 1.25rem;
-  padding: 0 0 1.15rem 0;
+  position: relative;
+  margin: 0 0 0.8rem;
 }
 
-.life-when {
-  margin: 0.15rem 0 0;
+.life-list > li::before {
+  content: "";
+  position: absolute;
+  left: -1.58rem;
+  top: 1.05rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.life-card {
+  padding: 0.8rem 0.95rem;
+  border-radius: 0.9rem;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-ring);
+}
+
+.life-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.life-when,
+.life-where,
+.life-summary {
+  margin: 0;
   color: var(--muted);
   font-size: 0.8125rem;
-  line-height: 1.4;
 }
 
 .life-kind {
-  margin: 0 0 0.15rem;
-  color: var(--muted);
+  margin: 0.15rem 0 0;
+  color: var(--teal-ink);
   font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.life-list h3 {
+.life-card h3 {
+  margin-top: 0.1rem;
   font-size: 1rem;
   font-weight: 650;
-  letter-spacing: -0.01em;
 }
 
 .life-org {
-  margin-top: 0.1rem;
-  color: var(--muted);
+  margin: 0;
+  color: var(--raspberry);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  text-align: right;
+}
+
+.life-bullets {
+  margin: 0.45rem 0 0;
+  padding-left: 1.05rem;
   font-size: 0.875rem;
 }
 
-.life-list article > p:last-child {
-  margin-top: 0.25rem;
-  font-size: 0.9375rem;
+.life-bullets li + li {
+  margin-top: 0.2rem;
 }
 
-.life-also {
-  margin-top: 0.5rem;
-  font-size: 1rem;
-}
-
-.mention-list {
-  margin: 0.6rem 0 0;
+.life-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.55rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.mention-list li {
-  display: grid;
-  gap: 0.1rem;
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--line);
-  font-size: 0.9375rem;
+.life-tags li {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--teal) 18%, transparent);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
-.mention-list span {
-  color: var(--muted);
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech-card {
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.9rem;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-ring);
+}
+
+.tech-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+}
+
+.tech-icon {
+  flex: none;
+  color: var(--crimson);
+}
+
+.tech-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech-card li {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--teal) 18%, transparent);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.feature-groups {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 0.85rem;
+}
+
+.feature-groups h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
 }
 
 .feature-list {
   display: grid;
-  gap: 0.75rem 1.5rem;
-  margin: 1.25rem 0 0;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1251,8 +1377,9 @@ p {
     content: " · ";
   }
 
-  .feature-list {
+  .feature-groups {
     grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 }
 
@@ -1706,7 +1833,7 @@ p {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 0.7fr 0.7fr 1.2fr;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
   gap: 1.5rem 2rem;
 }
 
@@ -1887,11 +2014,6 @@ p {
 @media (max-width: 720px) {
   .wrap {
     width: min(72rem, calc(100% - 1.5rem));
-  }
-
-  .life-list > li {
-    grid-template-columns: 1fr;
-    gap: 0.15rem;
   }
 
   .shot-grid {

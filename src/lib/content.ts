@@ -23,6 +23,8 @@ export type ProjectView = {
   imageAlt?: string;
   monogram: string;
   features: string[];
+  featureGroups: { title: string; items: string[] }[];
+  requirements: string[];
   stack: string[];
   longDescription?: string;
   screenshots: { src: string; alt: string; caption?: string; frame: "desktop" | "phone" }[];
@@ -81,6 +83,11 @@ export function toProjectView(entry: ProjectEntry, lang: Lang): ProjectView {
     imageAlt: entry.data.image ? entry.data.imageAlt?.[lang] : undefined,
     monogram: monogram(copy.title),
     features: entry.data.features?.[lang] ?? copy.points ?? [],
+    featureGroups: (entry.data.featureGroups ?? []).map((group) => ({
+      title: group.title[lang],
+      items: group.items[lang],
+    })),
+    requirements: entry.data.requirements?.[lang] ?? [],
     stack: entry.data.stack?.[lang] ?? [],
     longDescription: entry.data.longDescription?.[lang],
     screenshots: (entry.data.screenshots ?? []).map((shot) => ({
@@ -120,7 +127,7 @@ export function groupOpenSource(entries: ProjectEntry[], lang: Lang): ThemeGroup
     groups.set(id, {
       id,
       order: theme?.order ?? 100,
-      title: theme ? theme[lang].title : lang === "fr" ? "Code ouvert" : "Open source",
+      title: theme ? theme[lang].title : lang === "fr" ? "Logiciel libre" : "Open source",
       summary: theme ? theme[lang].summary : "",
       projects: [view],
     });

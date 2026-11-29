@@ -34,7 +34,7 @@ export const legal: Record<Lang, { privacy: LegalPage; terms: LegalPage }> = {
           heading: "What stays in your browser",
           paragraphs: [
             "Language is the address you open. English is at the root, French is under /fr/. Nothing about language is stored.",
-            "Colour follows the device setting (light or dark). The site does not store a theme choice.",
+            "Colour starts from the device setting. If you use the sun or moon button, that choice is saved in localStorage on your device, under the key shelseas-lab-theme. It is not sent anywhere.",
           ],
         },
         {
@@ -124,7 +124,7 @@ export const legal: Record<Lang, { privacy: LegalPage; terms: LegalPage }> = {
           heading: "Ce qui reste dans votre navigateur",
           paragraphs: [
             "La langue, c’est l’adresse que vous ouvrez. L’anglais est à la racine, le français est sous /fr/. Rien n’est enregistré à ce sujet.",
-            "La couleur suit le réglage de l’appareil (clair ou sombre). Le site ne conserve pas de choix de thème.",
+            "La couleur part du réglage de l’appareil. Si tu touches le bouton soleil ou lune, ce choix est gardé dans le localStorage de ton appareil, sous la clé shelseas-lab-theme. Il n’est envoyé nulle part.",
           ],
         },
         {

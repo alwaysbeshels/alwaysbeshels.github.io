@@ -117,18 +117,33 @@ if (!closures.includes("https://www.instagram.com/cestdejalenfer.ca/")) {
 if (!closures.includes("https://www.facebook.com/share/19VNe7RUkS/")) {
   problems.push("the closures page does not link its Facebook");
 }
+if (/sits beside the maps|carte marche|mode marche|Auto et marche|Driving \+ walking|same city on foot/.test(closures)) {
+  problems.push("the closures page still uses the old map wording");
+}
+const closuresFr = fs.readFileSync(path.join(dist, "fr/projets/cest-deja-lenfer/index.html"), "utf8");
+if (!closuresFr.includes("carte piétonne") || !closuresFr.includes("entraves routières")) {
+  problems.push("French closures page is missing carte piétonne or entraves routières");
+}
+if (/se trouve à côté des cartes|carte marche|mode marche|même ville à pied/.test(closuresFr)) {
+  problems.push("French closures page still uses the old map wording");
+}
 
 const press = fs.readFileSync(path.join(dist, "projects/morning-press/index.html"), "utf8");
 if (!press.includes("https://github.com/alwaysbeshels/morning-press")) {
   problems.push("Morning Press does not link its public repository");
 }
-if (!press.includes("Demo site") || !press.includes("https://alwaysbeshels.github.io/morning-press/")) {
-  problems.push("Morning Press does not link its demo site");
+if (!press.includes("Live Demo") || !press.includes("https://alwaysbeshels.github.io/morning-press/")) {
+  problems.push("Morning Press does not link its live demo");
 }
+if (/Chez soi|Self-host/.test(press)) problems.push("Morning Press still says self-host or Chez soi");
 const pressFacts = press.match(/class="app-hero-facts">([\s\S]*?)<\/p>/)?.[1] ?? "";
 if (pressFacts.includes(">MIT<")) problems.push("Morning Press still shows MIT in the facts line");
 const pressFr = fs.readFileSync(path.join(dist, "fr/projets/morning-press/index.html"), "utf8");
 if (!pressFr.includes("Site démo")) problems.push("French Morning Press does not say Site démo");
+if (!pressFr.includes("Logiciel libre")) problems.push("French Morning Press does not say Logiciel libre");
+if (pressFr.includes("Code ouvert") || pressFr.includes("Code source")) {
+  problems.push("French Morning Press still says Code ouvert or Code source");
+}
 
 const timeline = fs.readFileSync(path.join(dist, "timeline/index.html"), "utf8");
 if (!timeline.includes("/about/#timeline")) problems.push("English timeline does not redirect to About");

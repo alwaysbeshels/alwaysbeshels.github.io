@@ -50,6 +50,7 @@ const phoneShots = project.screenshots.filter((shot) => shot.frame === "phone");
         </span>
         <h1 class="app-hero-title" translate="no">{project.title}</h1>
         <p class="app-hero-subtitle">{project.tagline}</p>
+        {project.longDescription && <p class="app-hero-introduction">{project.longDescription}</p>}
         <div class="hero-actions">
           {project.live && <a class="pill-btn" href={project.live}>{project.liveLabel ?? t.visitSite}</a>}
           {!project.live && project.repo && <a class="pill-btn" href={project.repo}>{t.github}</a>}
@@ -105,7 +106,10 @@ const phoneShots = project.screenshots.filter((shot) => shot.frame === "phone");
               <div class="shot-phones">
                 {phoneShots.map((shot) => (
                   <figure>
-                    <img src={shot.src} alt={shot.alt} />
+                    <div class="phone-frame">
+                      <span class="phone-island" aria-hidden="true"></span>
+                      <img src={shot.src} alt={shot.alt} />
+                    </div>
                     {shot.caption && <figcaption>{shot.caption}</figcaption>}
                   </figure>
                 ))}
@@ -116,11 +120,37 @@ const phoneShots = project.screenshots.filter((shot) => shot.frame === "phone");
       }
 
       {
-        project.features.length > 0 && (
+        (project.featureGroups.length > 0 || project.features.length > 0) && (
           <section class="detail-section" aria-labelledby="features-heading">
             <h2 id="features-heading">{t.features}</h2>
+            {
+              project.featureGroups.length > 0 ? (
+                <div class="feature-groups">
+                  {project.featureGroups.map((group) => (
+                    <div>
+                      <h3>{group.title}</h3>
+                      <ul class="feature-list">
+                        {group.items.map((feature) => <li>{feature}</li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <ul class="feature-list">
+                  {project.features.map((feature) => <li>{feature}</li>)}
+                </ul>
+              )
+            }
+          </section>
+        )
+      }
+
+      {
+        project.requirements.length > 0 && (
+          <section class="detail-section" aria-labelledby="requirements-heading">
+            <h2 id="requirements-heading">{t.requirements}</h2>
             <ul class="feature-list">
-              {project.features.map((feature) => <li>{feature}</li>)}
+              {project.requirements.map((item) => <li>{item}</li>)}
             </ul>
           </section>
         )
@@ -141,7 +171,6 @@ const phoneShots = project.screenshots.filter((shot) => shot.frame === "phone");
         project.body.length > 0 && (
           <section class="detail-section detail-copy" aria-labelledby="description-heading">
             <h2 id="description-heading">{t.description}</h2>
-            {project.summary !== project.tagline && <p>{project.summary}</p>}
             {project.body.map((paragraph) => <p>{paragraph}</p>)}
           </section>
         )

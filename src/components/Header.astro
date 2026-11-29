@@ -78,13 +78,21 @@ const links = [
             FR
           </a>
         </nav>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label={t.theme}>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v1.1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17.9a1 1 0 0 1 1 1V22a1 1 0 1 1-2 0v-1.1a1 1 0 0 1 1-1zM4.2 5.6a1 1 0 0 1 1.4 0l.8.8a1 1 0 1 1-1.4 1.4l-.8-.8a1 1 0 0 1 0-1.4zm12.6 12.6a1 1 0 0 1 1.4 0l.8.8a1 1 0 0 1-1.4 1.4l-.8-.8a1 1 0 0 1 0-1.4zM2 12a1 1 0 0 1 1-1h1.1a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm17.9 0a1 1 0 0 1 1-1H22a1 1 0 1 1 0 2h-1.1a1 1 0 0 1-1-1zM4.2 18.4a1 1 0 0 1 0-1.4l.8-.8a1 1 0 1 1 1.4 1.4l-.8.8a1 1 0 0 1-1.4 0zm12.6-12.6a1 1 0 0 1 0-1.4l.8-.8a1 1 0 1 1 1.4 1.4l-.8.8a1 1 0 0 1-1.4 0z"></path>
+          </svg>
+        </button>
         <SocialList label={t.social} />
       </div>
     </div>
   </div>
 </header>
 
-<script define:vars={{ openLabel: t.menuOpen, closeLabel: t.menuClose }}>
+<script define:vars={{ openLabel: t.menuOpen, closeLabel: t.menuClose, toDark: t.themeToDark, toLight: t.themeToLight, storageKey: site.themeStorageKey }}>
   const toggle = document.getElementById("nav-toggle");
   const panel = document.getElementById("site-nav");
   if (toggle && panel) {
@@ -105,6 +113,30 @@ const links = [
       if (event.key === "Escape") setOpen(false);
     });
   }
+
+  const themeButton = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+  const currentTheme = () => {
+    const stored = root.dataset.theme;
+    if (stored === "light" || stored === "dark") return stored;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  };
+  const paintTheme = () => {
+    if (!themeButton) return;
+    const theme = currentTheme();
+    themeButton.setAttribute("aria-label", theme === "dark" ? toLight : toDark);
+  };
+  themeButton?.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem(storageKey, next);
+    } catch {
+      /* the choice still applies for this view */
+    }
+    paintTheme();
+  });
+  paintTheme();
 </script>
 
 <dialog id="search-dialog" class="search-dialog" aria-label={t.search}>

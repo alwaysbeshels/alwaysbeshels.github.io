@@ -10,9 +10,9 @@ Shelsea's Lab is the shelf I keep my public work on. I'm Shelsea Saint-Fleur, a 
 
 Two things are up so far.
 
-**[C’est déjà l’enfer](/projects/cest-deja-lenfer/)** is the live map. It shows road restrictions across Greater Montréal — closed streets, lane removals, worksites, and places where a detour is likely — with driving and walking views. A separate section looks at pothole reports from City of Montréal open data, and it is careful about what those records can and cannot say.
+**[C’est déjà l’enfer](/projects/cest-deja-lenfer/)** is the live map of road restrictions in Greater Montréal. It has a driving map and a pedestrian map. They are not the same network. A separate section looks at pothole reports and mechanical patching from City of Montréal open data, and it is careful about what those records can and cannot say.
 
-**[Morning Press](/projects/morning-press/)** (*Mon Journal du Matin*) is open source, under the MIT license. It builds a morning newspaper as a PDF, in French or English, from calendars and mail you connect, plus weather, markets, and headlines. You host it yourself. There is no paid product behind it.
+**[Morning Press](/projects/morning-press/)** (*Mon Journal du Matin*) is open source, under the MIT license. It builds a morning newspaper as a PDF, in French or English, from calendars and mail you connect, plus weather, markets, and headlines. You deploy it on your own Cloudflare account. There is no paid product behind it.
 
 This blog is for notes, when there is something worth writing down. The [experience page](/timeline/) is a timeline with the blanks left blank. I would rather show a TODO than invent a job.
 
