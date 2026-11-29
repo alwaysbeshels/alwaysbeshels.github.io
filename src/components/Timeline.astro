@@ -1,5 +1,5 @@
 ---
-import { timelineCopy, visibleTimeline, type TimelineKind } from "../data/timeline";
+import { timelineCopy, visibleTimeline } from "../data/timeline";
 import { formatWhen } from "../lib/dates";
 import { useUI } from "../i18n/ui";
 import type { Lang } from "../i18n/paths";
@@ -24,14 +24,6 @@ function datesFor(entry: (typeof visibleTimeline)[number]): string {
   if (!entry.end) return start;
   return `${start} — ${formatWhen(entry.end, lang)}`;
 }
-
-const icon: Record<TimelineKind, string> = {
-  work: "M4 8h16v11H4zM8 8V6a4 4 0 0 1 8 0v2",
-  education: "M3 9l9-5 9 5-9 5-9-5zm3 3.2V16c1.6 1.2 3.7 2 6 2s4.4-.8 6-2v-3.8",
-  certification: "M7 3h10v14H7zM9 7h6M9 10h6M12 17l2 4 2-1.2",
-  volunteer: "M12 19s-6-3.6-6-8a3.2 3.2 0 0 1 6-1.2A3.2 3.2 0 0 1 18 11c0 4.4-6 8-6 8z",
-  project: "M4 8h16v11H4zM8 8V6a4 4 0 0 1 8 0v2",
-};
 ---
 
 <div class="life-sections" id="timeline">
@@ -47,8 +39,28 @@ const icon: Record<TimelineKind, string> = {
               return (
                 <li id={entry.id}>
                   <span class="life-badge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="14" height="14">
-                      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d={icon[entry.kind]} />
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      {(entry.kind === "work" || entry.kind === "project") && (
+                        <>
+                          <rect x="2" y="7" width="20" height="14" rx="2" />
+                          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                        </>
+                      )}
+                      {entry.kind === "education" && (
+                        <>
+                          <path d="M22 10 12 5 2 10l10 5 10-5z" />
+                          <path d="M6 12v5c1.7 1.3 3.7 2 6 2s4.3-.7 6-2v-5" />
+                        </>
+                      )}
+                      {entry.kind === "certification" && (
+                        <>
+                          <circle cx="12" cy="8" r="5" />
+                          <path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" />
+                        </>
+                      )}
+                      {entry.kind === "volunteer" && (
+                        <path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z" fill="currentColor" stroke="none" />
+                      )}
                     </svg>
                   </span>
                   <article class="life-card">

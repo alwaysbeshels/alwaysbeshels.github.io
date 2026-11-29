@@ -807,21 +807,38 @@ p {
 .platforms {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  color: color-mix(in srgb, var(--ink) 62%, transparent);
+  gap: 6px;
+  color: #6b7280;
 }
 
 .platform {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: color-mix(in srgb, var(--ink) 62%, transparent);
+  color: #6b7280;
 }
 
 .platform svg {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .platforms,
+  :root:not([data-theme="light"]) .platform {
+    color: #a1a1aa;
+  }
+}
+
+:root[data-theme="dark"] .platforms,
+:root[data-theme="dark"] .platform {
+  color: #a1a1aa;
+}
+
+:root[data-theme="light"] .platforms,
+:root[data-theme="light"] .platform {
+  color: #6b7280;
 }
 
 .app-hero .platforms {
@@ -1136,13 +1153,40 @@ p {
   margin-bottom: 2.5rem;
 }
 
+.about-head .eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--crimson);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .about-head h1 {
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-size: clamp(2.4rem, 4.4vw, 3.4rem);
+  line-height: 1;
+}
+
+.about-head .name-line {
+  align-items: flex-start;
+}
+
+.about-head .say-name {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-top: 0.28rem;
+  background: var(--crimson);
+  color: #fff;
+}
+
+.about-head .say-name:hover {
+  background: var(--raspberry);
 }
 
 .about-head .lede {
-  max-width: 46rem;
-  margin-top: 0.9rem;
+  max-width: none;
+  width: 100%;
+  margin-top: 1rem;
   font-size: 1.0625rem;
 }
 
@@ -1157,7 +1201,7 @@ p {
 .life-list {
   position: relative;
   margin: 1rem 0 0;
-  padding: 0 0 0 2.4rem;
+  padding: 0;
   list-style: none;
 }
 
@@ -1165,8 +1209,8 @@ p {
   content: "";
   position: absolute;
   left: 11px;
-  top: 0.2rem;
-  bottom: 0.2rem;
+  top: 0.35rem;
+  bottom: 0.35rem;
   width: 2px;
   background: color-mix(in srgb, var(--crimson) 55%, var(--line));
 }
@@ -1174,6 +1218,7 @@ p {
 .life-list > li {
   position: relative;
   margin: 0 0 1rem;
+  padding-left: 48px;
 }
 
 .life-badge {
@@ -1189,6 +1234,12 @@ p {
   background: var(--crimson);
   color: #fff;
   box-shadow: 0 0 0 4px var(--paper);
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.life-list > li:hover .life-badge {
+  background: var(--raspberry);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 14px rgb(216 52 92 / 55%);
 }
 
 .life-card {
@@ -1196,13 +1247,13 @@ p {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .life-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--crimson);
-  box-shadow: 0 12px 28px -16px color-mix(in srgb, var(--crimson) 70%, transparent);
+  transform: translateY(-2px);
+  border-color: var(--raspberry);
+  box-shadow: 0 10px 28px rgb(216 52 92 / 25%);
 }
 
 .life-card header {
@@ -1310,8 +1361,16 @@ p {
 }
 
 .tech-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.95rem;
   font-weight: 650;
+}
+
+.tech-icon {
+  flex: none;
+  color: var(--crimson);
 }
 
 .tech-card ul {

@@ -28,8 +28,8 @@ const glyph: Record<Props["platforms"][number], string> = {
     <span class="platforms">
       {platforms.map((id) => (
         <span class="platform" title={label[id][lang]} aria-label={label[id][lang]}>
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-            <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d={glyph[id]} />
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" d={glyph[id]} />
           </svg>
         </span>
       ))}

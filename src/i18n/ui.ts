@@ -223,8 +223,8 @@ export const ui = {
       "Le parcours est en ligne, avec des blancs là où les faits ne sont pas encore inscrits.",
     projectsIntro:
       "Les produits en ligne et le logiciel libre restent dans deux piles. Les uns s'ouvrent dans le navigateur. Les autres se clonent.",
-    catalogueKicker: "Faits au labo",
-    catalogueTitle: "Projets",
+    catalogueKicker: "Projets",
+    catalogueTitle: "faits au labo",
     filterLabel: "Afficher",
     filterAll: "Tout",
     featured: "En vedette",
