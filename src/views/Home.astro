@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import SocialList from "../components/SocialList.astro";
 import { site } from "../data/site";
 import StackIcon from "../components/StackIcon.astro";
 import { stack, stackCopy } from "../data/stack";
@@ -76,7 +75,6 @@ const jsonLd = {
         <a class="pill-btn" href={routes.projects[lang]}>{t.seeWork}</a>
         <a class="pill-btn pill-btn-quiet" href={routes.about[lang]}>{t.about}</a>
       </div>
-      <SocialList variant="icons" label={t.social} />
     </section>
     <section class="tech-stack" aria-labelledby="stack-heading">
       <div class="wrap">

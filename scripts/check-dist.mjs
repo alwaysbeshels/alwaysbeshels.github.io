@@ -111,12 +111,6 @@ if (!closures.includes("https://cestdejalenfer.ca/")) {
 if (/github\.com\/alwaysbeshels\/(?!morning-press|alwaysbeshels\.github\.io)/.test(closures)) {
   problems.push("the closures page links a GitHub repo other than the public site or Morning Press");
 }
-if (!closures.includes("https://www.instagram.com/cestdejalenfer.ca/")) {
-  problems.push("the closures page does not link its Instagram");
-}
-if (!closures.includes("https://www.facebook.com/share/19VNe7RUkS/")) {
-  problems.push("the closures page does not link its Facebook");
-}
 if (/sits beside the maps|carte marche|mode marche|Auto et marche|Driving \+ walking|same city on foot/.test(closures)) {
   problems.push("the closures page still uses the old map wording");
 }
