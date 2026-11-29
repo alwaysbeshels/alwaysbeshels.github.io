@@ -19,28 +19,28 @@
     "fr": "Icône de C’est déjà l’enfer : un cône de chantier orange."
   },
   "longDescription": {
-    "en": "C’est déjà l’enfer gathers public road restrictions for Greater Montréal in one map, because the notices were scattered. There is a driving map and a pedestrian map. They do not show the same things: a street closed to cars can keep its sidewalks open.",
-    "fr": "C’est déjà l’enfer rassemble au même endroit les entraves routières publiques du Grand Montréal, parce que les avis étaient éparpillés. Il y a une carte auto et une carte piétonne. Ce n’est pas la même chose : une rue fermée aux voitures peut garder ses trottoirs ouverts."
+    "en": "C’est déjà l’enfer gathers public road restrictions for Greater Montréal on one map: a driving map and a pedestrian map.",
+    "fr": "C’est déjà l’enfer rassemble les entraves routières publiques du Grand Montréal sur une carte : une carte auto et une carte piétonne."
   },
   "featureGroups": [
     {
       "title": { "en": "Road restrictions", "fr": "Entraves routières" },
       "items": {
         "en": [
-          "Driving map: restrictions that affect cars in Greater Montréal — closed streets or bridges, removed lanes, limited access, and parking impacts. The colours are the impact for drivers, from the daily extraction.",
-          "Pedestrian map (the site labels this Walking): restrictions for walking or cycling, on sidewalks, in parks, and on paths or bike lanes. Red is a closure the source confirms. Orange is announced work or a temporary layout. A street closed to cars can keep its sidewalks open, and a closed bike lane is not shown as a driving restriction. Coverage is partial: no marker does not mean a route is clear.",
-          "Filters for dates, day or night (night is 10 p.m. to 5 a.m.), and impact type. On the pedestrian map, Affected areas chooses sidewalks, parks, or paths and bike lanes. The active list follows the map frame.",
-          "Statistics for road restrictions are a page of their own, not a panel beside the maps.",
-          "You can add the site to a phone’s home screen. There is nothing to install from an app store.",
-          "Screen reader mode, on the pedestrian map only, and only on a phone or tablet. It is for people who use a screen reader such as VoiceOver: the map fills the top half, the list of restrictions stays visible in the bottom half, and VoiceOver moves through the restriction cards without having to roam the map."
+          "Driving map of car restrictions.",
+          "Pedestrian map for walking and cycling.",
+          "Filters by date, time, and impact.",
+          "Statistics on their own page.",
+          "Screen reader mode on the mobile map.",
+          "Add the site to a phone’s home screen."
         ],
         "fr": [
-          "Carte auto : les entraves routières qui touchent les voitures dans le Grand Montréal — rues ou ponts fermés, voies retranchées, accès limités, stationnement touché. Les couleurs, c’est l’impact pour les automobilistes, à partir de l’extraction quotidienne.",
-          "Carte piétonne : les déplacements à pied ou à vélo, sur les trottoirs, dans les parcs, sur les sentiers et les pistes cyclables. Le rouge, c’est une fermeture confirmée par la source. L’orange, c’est un aménagement ou des travaux annoncés. Une rue fermée aux voitures peut garder ses trottoirs ouverts, et une piste cyclable fermée n’est pas montrée comme une entrave automobile. La couverture est partielle : l’absence d’un point ne veut pas dire que le passage est libre.",
-          "Filtres pour les dates, le jour ou la nuit (la nuit, c’est de 22 h à 5 h) et le type d’impact. Sur la carte piétonne, « Zones touchées » choisit les trottoirs, les parcs, ou les sentiers et pistes cyclables. La liste des entraves actives suit le cadrage de la carte.",
-          "Les statistiques des entraves routières sont une page à part, pas un panneau à côté des cartes.",
-          "On peut ajouter le site à l’écran d’accueil du téléphone. Rien à installer depuis une boutique d’applis.",
-          "Mode lecteur d’écran, seulement sur la carte piétonne, et seulement sur téléphone ou tablette. C’est pour les personnes qui naviguent avec un lecteur d’écran comme VoiceOver : la carte occupe la moitié du haut, la liste des entraves reste visible dans la moitié du bas, et VoiceOver passe d’une fiche à l’autre sans devoir parcourir la carte."
+          "Carte auto des entraves routières.",
+          "Carte piétonne pour la marche et le vélo.",
+          "Filtres par date, moment et impact.",
+          "Statistiques sur leur propre page.",
+          "Mode lecteur d’écran sur la carte mobile.",
+          "Ajout du site à l’écran d’accueil."
         ]
       }
     },
@@ -48,16 +48,18 @@
       "title": { "en": "Potholes and patching", "fr": "Nids-de-poule et colmatages" },
       "items": {
         "en": [
-          "A separate section, not another layer on the driving map.",
-          "Potholes read City of Montréal 311 requests. Patching reads the mechanical patching records, by year.",
-          "Locations are the points the city publishes, so they are approximate. The colours are an estimate from the dates, not proof that a hole was fixed.",
-          "Potholes and patching have their own statistics: charts, and a view by borough."
+          "Separate maps for potholes and patching.",
+          "Potholes come from City of Montréal 311 requests.",
+          "Patching comes from the city’s yearly records.",
+          "Points are approximate. Colours are estimates.",
+          "Statistics include a view by borough."
         ],
         "fr": [
-          "Une section à part, pas une couche de plus sur la carte auto.",
-          "Les nids-de-poule lisent les demandes 311 de la Ville de Montréal. Les colmatages lisent les enregistrements de colmatage mécanisé, par année.",
-          "Les points sont ceux que la Ville publie, donc approximatifs. Les couleurs sont une estimation à partir des dates, pas une preuve qu’un trou a été réparé.",
-          "Les nids-de-poule et les colmatages ont leurs propres statistiques : des graphiques, et une vue par arrondissement."
+          "Cartes séparées pour nids-de-poule et colmatages.",
+          "Les nids-de-poule viennent des demandes 311.",
+          "Les colmatages viennent des registres annuels.",
+          "Les points sont approximatifs. Les couleurs aussi.",
+          "Les statistiques incluent une vue par arrondissement."
         ]
       }
     }
@@ -147,14 +149,10 @@
   ],
   "en": {
     "title": "C’est déjà l’enfer",
-    "summary": "A live map of road restrictions in Greater Montréal: a driving map and a pedestrian map, plus potholes and mechanical patching from City of Montréal open data.",
+    "summary": "A live map of road restrictions in Greater Montréal, with a driving map, a pedestrian map, and a separate look at potholes.",
     "body": [
-      "C’est déjà l’enfer brings public road restrictions for Greater Montréal onto one map. The notices used to sit on separate municipal and regional pages. The site is bilingual. This page only links the live site.",
-      "Two maps, and they are not the same network. The driving map is car traffic: closed streets or bridges, removed lanes, limited access, and parking that is affected. The colours are the impact for drivers, from the nightly CORE extraction. The pedestrian map is what the site labels Walking: restrictions for walking or cycling, on sidewalks, in parks, and on paths or bike lanes. Red is a closure the source confirms. Orange is announced work or a temporary layout. A street closed to cars can keep its sidewalks open, and a closed bike lane is not shown as a driving restriction. Coverage of that map is partial: no marker does not mean a route is clear.",
-      "Dates, day or night (night is 10 p.m. to 5 a.m.), and impact type filter both maps. On the pedestrian map, Affected areas chooses sidewalks, parks, or paths and bike lanes. The active list only includes restrictions inside the current map frame. Statistics for road restrictions are their own view, not a panel beside the maps.",
-      "On a phone or tablet, the pedestrian map has a screen reader mode for people who use VoiceOver or another screen reader. The map fills the top half. The list of restrictions stays visible in the bottom half. VoiceOver moves through the restriction cards without having to roam the map. That mode is not on the desktop site.",
-      "Potholes and patching are a separate section for the City of Montréal, not another layer on the driving map, and not a map of the whole region. Potholes read 311 requests in the pothole category. Patching reads the mechanical patching records, by year. The points are the locations the city publishes, so they are approximate. The colours are an estimate from the dates, not proof that a hole was fixed, and not a live inspection. Manual repairs are not in that data. Potholes and patching have their own statistics: charts, and a view by borough.",
-      "You can add the site to a phone’s home screen. There is nothing to install from an app store."
+      "The driving map and the pedestrian map are not the same network. A street closed to cars can keep its sidewalks open.",
+      "Potholes and mechanical patching are a separate section, from City of Montréal open data. This page only links the live site."
     ],
     "points": [
       "Driving map and pedestrian map for Greater Montréal",
@@ -166,14 +164,10 @@
   },
   "fr": {
     "title": "C’est déjà l’enfer",
-    "summary": "Une carte en ligne des entraves routières dans le Grand Montréal : une carte auto et une carte piétonne, plus les nids-de-poule et le colmatage mécanisé des données ouvertes de la Ville de Montréal.",
+    "summary": "Une carte en ligne des entraves routières dans le Grand Montréal, avec une carte auto, une carte piétonne, et un regard à part sur les nids-de-poule.",
     "body": [
-      "C’est déjà l’enfer rassemble les entraves routières publiques du Grand Montréal sur une seule carte. Les avis étaient éparpillés sur les pages municipales et régionales. Le site est bilingue. Cette fiche ne pointe que vers le site en ligne.",
-      "Deux cartes, et ce n’est pas le même réseau. La carte auto, c’est la circulation automobile : rues ou ponts fermés, voies retranchées, accès limités, stationnement touché. Les couleurs, c’est l’impact pour les automobilistes, à partir de l’extraction CORE de chaque nuit. La carte piétonne, celle que le site appelle Piétons, couvre les déplacements à pied ou à vélo, sur les trottoirs, dans les parcs, sur les sentiers et les pistes cyclables. Le rouge, c’est une fermeture confirmée par la source. L’orange, c’est un aménagement ou des travaux annoncés. Une rue fermée aux voitures peut garder ses trottoirs ouverts, et une piste cyclable fermée n’est pas montrée comme une entrave automobile. La couverture de cette carte est partielle : l’absence d’un point ne veut pas dire que le passage est libre.",
-      "Les dates, le jour ou la nuit (la nuit, c’est de 22 h à 5 h) et le type d’impact filtrent les deux cartes. Sur la carte piétonne, « Zones touchées » choisit les trottoirs, les parcs, ou les sentiers et pistes cyclables. La liste des entraves actives ne garde que ce qui entre dans le cadrage de la carte. Les statistiques des entraves routières sont une vue à part, pas un panneau à côté des cartes.",
-      "Sur un téléphone ou une tablette, la carte piétonne a un mode lecteur d’écran pour les personnes qui naviguent avec VoiceOver ou un autre lecteur d’écran. La carte occupe la moitié du haut. La liste des entraves reste visible dans la moitié du bas. VoiceOver passe d’une fiche à l’autre sans devoir parcourir la carte. Ce mode n’est pas offert sur la version ordinateur.",
-      "Les nids-de-poule et les colmatages sont une section à part, pour la Ville de Montréal, pas une couche de plus sur la carte auto, et pas une carte de toute la région. Les nids-de-poule lisent les demandes 311 de la catégorie nid-de-poule. Les colmatages lisent les enregistrements de colmatage mécanisé, par année. Les points sont ceux que la Ville publie, donc approximatifs. Les couleurs sont une estimation à partir des dates, pas une preuve qu’un trou a été réparé, et pas une inspection en direct. Les réparations manuelles ne sont pas dans ces données. Les nids-de-poule et les colmatages ont leurs propres statistiques : des graphiques, et une vue par arrondissement.",
-      "On peut ajouter le site à l’écran d’accueil du téléphone. Rien à installer depuis une boutique d’applis."
+      "La carte auto et la carte piétonne ne sont pas le même réseau. Une rue fermée aux voitures peut garder ses trottoirs ouverts.",
+      "Les nids-de-poule et les colmatages sont une section à part, à partir des données ouvertes de la Ville de Montréal. Cette fiche ne pointe que vers le site en ligne."
     ],
     "points": [
       "Carte auto et carte piétonne pour le Grand Montréal",

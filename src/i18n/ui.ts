@@ -63,8 +63,7 @@ export const ui = {
     searchHint: "Searches this language only. Try a project name, or a word from a note.",
     searchNeedsJs:
       "Search runs in the browser and needs JavaScript. Projects, the blog, and the timeline are still linked below.",
-    searchUnavailable:
-      "The search index is produced with the production build. Run npm run build, then preview, to use it locally.",
+    searchUnavailable: "run `npm run build` then `npm run preview`.",
     noResults: "Nothing matched.",
     emptyQuery: "Type a few letters.",
     resultOne: "1 result",
@@ -194,8 +193,7 @@ export const ui = {
       "La recherche reste dans cette langue. Essayez un nom de projet, ou un mot d'une note.",
     searchNeedsJs:
       "La recherche s'exécute dans le navigateur et a besoin de JavaScript. Les projets, le blogue et le parcours restent liés plus bas.",
-    searchUnavailable:
-      "L'index de recherche est produit avec la compilation de production. Lancez npm run build, puis l'aperçu, pour l'utiliser en local.",
+    searchUnavailable: "Lancez `npm run build` puis `npm run preview`.",
     noResults: "Aucun résultat.",
     emptyQuery: "Tapez quelques lettres.",
     resultOne: "1 résultat",

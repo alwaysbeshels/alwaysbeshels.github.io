@@ -216,7 +216,6 @@ p {
 
 .lede {
   margin-top: 0.85rem;
-  max-width: 38rem;
   font-size: 1rem;
   line-height: 1.5;
   color: var(--ink);
@@ -459,8 +458,7 @@ p {
 }
 
 .tagline {
-  max-width: 40rem;
-  margin: 1rem auto 0;
+  margin: 1rem 0 0;
   font-size: clamp(1.125rem, 1.4vw, 1.5rem);
   font-weight: 400;
   line-height: 1.35;
@@ -526,7 +524,6 @@ p {
 }
 
 .page-head {
-  max-width: 40rem;
   margin-bottom: 3.25rem;
 }
 
@@ -622,8 +619,7 @@ p {
 }
 
 .catalogue-intro {
-  max-width: 40rem;
-  margin: -1.5rem auto 2rem;
+  margin: -1.5rem 0 2rem;
 }
 
 .catalogue-more {
@@ -651,7 +647,6 @@ p {
 }
 
 .section-head {
-  max-width: 38rem;
   margin-bottom: 1.35rem;
 }
 
@@ -659,7 +654,6 @@ p {
 .group-summary {
   margin-top: 0.4rem;
   color: var(--muted);
-  max-width: 38rem;
 }
 
 .page section + section {
@@ -976,7 +970,6 @@ p {
 }
 
 .app-hero-subtitle {
-  max-width: 32em;
   margin: 0;
   font-size: clamp(1.25rem, 3vw, 1.5rem);
   font-weight: 500;
@@ -985,7 +978,8 @@ p {
 }
 
 .app-hero-introduction {
-  max-width: 40rem;
+  align-self: stretch;
+  width: 100%;
   margin: 1rem 0 0;
   font-size: 1.0625rem;
   line-height: 1.55;
@@ -1665,7 +1659,6 @@ p {
 
 .summary {
   margin-top: 0.85rem;
-  max-width: 68ch;
 }
 
 .metrics {
@@ -1765,7 +1758,6 @@ p {
 
 .study .lede {
   margin-top: 1rem;
-  max-width: 42rem;
 }
 
 .study .prose {
@@ -1778,7 +1770,6 @@ p {
 }
 
 .prose {
-  max-width: 65ch;
   font-size: 1rem;
 }
 
@@ -2075,7 +2066,7 @@ p {
 }
 
 .search-form {
-  max-width: 36rem;
+  width: 100%;
 }
 
 .search-form label {
@@ -2142,7 +2133,6 @@ p {
 .not-found {
   display: grid;
   gap: 1.15rem;
-  max-width: 36rem;
 }
 
 .not-found h1 {

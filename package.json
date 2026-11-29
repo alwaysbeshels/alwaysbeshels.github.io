@@ -5,6 +5,7 @@
   "description": "Shelsea's Lab — personal site of Shelsea Saint-Fleur.",
   "type": "module",
   "scripts": {
+    "predev": "npm run build && node scripts/copy-pagefind.mjs",
     "dev": "astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && pagefind --site dist && node scripts/check-dist.mjs",
     "preview": "astro preview",

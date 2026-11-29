@@ -21,7 +21,18 @@ npm run build    # dist/, including the Pagefind index
 npm run preview  # serve dist/
 ```
 
-Search is client-side [Pagefind](https://pagefind.app). The index is created during `npm run build`, so it is empty in `npm run dev`. Use `npm run build` and `npm run preview` to try it. English search only sees English pages. French search only sees French pages.
+Search is client-side [Pagefind](https://pagefind.app). English search only sees English pages. French search only sees French pages.
+
+## Local testing
+
+`npm run dev` runs a build first, then copies the Pagefind index into `public/pagefind/` (gitignored) so the search dialog works in the dev server.
+
+To review the production build instead:
+
+```sh
+npm run build
+npm run preview
+```
 
 There is no analytics, no cookie, and no third-party font or script. A theme choice is kept in `localStorage` under `shelseas-lab-theme` on the device. See the privacy page.
 
