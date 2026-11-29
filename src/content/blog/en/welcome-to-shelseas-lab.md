@@ -6,7 +6,7 @@ lang: en
 translationKey: welcome
 ---
 
-Shelsea's Lab is the shelf I keep my public work on. I'm Shelsea Saint-Fleur, a B. Data Engineer in Greater Montréal, with a B.Eng. in computer engineering.
+Shelsea's Lab is the shelf I keep my public work on. I'm Shelsea Saint-Fleur, a B. Data Engineer in Greater Montréal, with a B.Eng. in software engineering.
 
 Two things are up so far.
 

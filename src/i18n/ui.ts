@@ -27,8 +27,8 @@ export const ui = {
     noTrackers: "No analytics, no cookies, no trackers.",
     role: "B. Data Engineer",
     place: "Greater Montréal",
-    degree: "B.Eng. in computer engineering",
-    degreeShort: "B.Eng., computer engineering",
+    degree: "B.Eng. in software engineering",
+    degreeShort: "B.Eng., software engineering",
     live: "Live",
     openSource: "Open source",
     caseStudy: "Case study",
@@ -119,7 +119,7 @@ export const ui = {
     timelineIntro:
       "A career timeline. Employers, dates, and the school are not invented: the cards below are blanks until the real facts are filled in. What is already known sits above them.",
     aboutLede:
-      "I’m Shelsea, a B. Data Engineer in Greater Montréal. I have a bachelor’s in computer engineering from ÉTS, and I work in data at iA Financial Group. On the side I build projects for fun, hoping they help someone.",
+      "I’m Shelsea, a B. Data Engineer in Greater Montréal. I have a bachelor’s in software engineering from ÉTS, and I work in data at iA Groupe Financier. On the side I build projects for fun, hoping they help someone.",
     aboutBody: "",
     aboutContact: "",
     phonetic: "Shelsea (SHELL-see) — like shell + sea",
@@ -156,8 +156,8 @@ export const ui = {
     noTrackers: "Aucun analytique, aucun cookie, aucun traceur.",
     role: "B. Ingénieure de Données",
     place: "Grand Montréal",
-    degree: "B.Ing. en génie informatique",
-    degreeShort: "B.Ing., génie informatique",
+    degree: "B.Ing. en génie logiciel",
+    degreeShort: "B.Ing., génie logiciel",
     live: "En ligne",
     openSource: "Logiciel libre",
     caseStudy: "Étude de cas",
@@ -249,7 +249,7 @@ export const ui = {
     timelineIntro:
       "Une ligne du temps. Les employeurs, les dates et l'établissement ne sont pas inventés\u202F: les cartes plus bas sont des blancs, en attendant les vrais faits. Ce qui est déjà connu est au-dessus.",
     aboutLede:
-      "Je suis Shelsea, B. Ingénieure de Données dans le Grand Montréal. J’ai un baccalauréat en génie informatique de l’ÉTS, et je travaille en données chez iA Groupe financier. À côté, je fais des projets pour le plaisir, en espérant que ça aide quelqu’un.",
+      "Je suis Shelsea, B. Ingénieure de Données dans le Grand Montréal. J’ai un baccalauréat en génie logiciel de l’ÉTS, et je travaille en données chez iA Groupe Financier. À côté, je fais des projets pour le plaisir, en espérant que ça aide quelqu’un.",
     aboutBody: "",
     aboutContact: "",
     phonetic: "Shelsea (SHELL-see) — se prononce Shell-Sea, pas « Chelsea »",

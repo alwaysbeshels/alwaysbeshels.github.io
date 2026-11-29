@@ -146,7 +146,7 @@ const parcours = fs.readFileSync(path.join(dist, "fr/parcours/index.html"), "utf
 if (!parcours.includes("/fr/a-propos/#timeline")) problems.push("French timeline does not redirect to About");
 
 const about = fs.readFileSync(path.join(dist, "about/index.html"), "utf8");
-for (const token of ["B. Data Engineer", "iA Financial Group", "INGTECH", "Otomi AI", "Heyday", "Collège Montmorency", "École de technologie supérieure", "SnowPro", "150520706", "Festival International Bach"]) {
+for (const token of ["B. Data Engineer", "software engineering", "iA Groupe Financier", "INGtech", "Otomi AI", "Heyday AI", "Bamboo Soft", "Bombardier", "Collège Montmorency", "École de technologie supérieure", "Festival International Bach"]) {
   if (!about.includes(token)) problems.push(`About is missing ${token}`);
 }
 if (about.includes("ETSClass") || about.includes("TODO: company")) {
@@ -157,7 +157,7 @@ if (/>Data engineer</.test(about) || about.includes(">Data engineer<")) {
 }
 
 const aPropos = fs.readFileSync(path.join(dist, "fr/a-propos/index.html"), "utf8");
-for (const token of ["B. Ingénieure de Données", "iA Groupe financier", "Collège Montmorency", "École de technologie supérieure", "SnowPro", "Bach"]) {
+for (const token of ["B. Ingénieure de Données", "génie logiciel", "iA Groupe Financier", "INGtech", "Bamboo Soft", "Bombardier", "Collège Montmorency", "École de technologie supérieure", "Bach"]) {
   if (!aPropos.includes(token)) problems.push(`French About is missing ${token}`);
 }
 

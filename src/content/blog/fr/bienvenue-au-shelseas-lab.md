@@ -6,7 +6,7 @@ lang: fr
 translationKey: welcome
 ---
 
-Le Shelsea's Lab, c’est l’étagère où je range ce que je rends public. Je suis Shelsea Saint-Fleur, B. Ingénieure de Données dans le Grand Montréal, et je détiens un baccalauréat en génie informatique (B.Ing.).
+Le Shelsea's Lab, c’est l’étagère où je range ce que je rends public. Je suis Shelsea Saint-Fleur, B. Ingénieure de Données dans le Grand Montréal, et je détiens un baccalauréat en génie logiciel (B.Ing.).
 
 Deux projets y sont déjà.
 
