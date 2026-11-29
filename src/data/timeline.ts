@@ -99,7 +99,7 @@ export const timeline: TimelineEntry[] = [
     current: true,
     ...copy(
       {
-        title: "Data Analyst",
+        title: "B. Data Engineer",
         org: "iA Financial Group",
         location: "Montréal",
         summary: "Specialization in data engineering for big data.",
@@ -107,7 +107,7 @@ export const timeline: TimelineEntry[] = [
         tags: ["Azure Data Factory", "Snowflake", "Power BI", "SSIS", "SQL"],
       },
       {
-        title: "Analyste de données",
+        title: "B. Ingénieure de Données",
         org: "iA Groupe financier",
         location: "Montréal",
         summary: "Spécialisation en data engineering pour le big data.",
