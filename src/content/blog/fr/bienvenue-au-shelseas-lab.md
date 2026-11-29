@@ -1,12 +1,12 @@
 ---
 title: Bienvenue au Shelsea's Lab
-description: À quoi sert ce site — projets en ligne et logiciel libre, d’une B. Data Engineer du Grand Montréal.
+description: À quoi sert ce site — projets en ligne et logiciel libre, d’une B. Ingénieure de Données du Grand Montréal.
 date: 2026-11-26
 lang: fr
 translationKey: welcome
 ---
 
-Le Shelsea's Lab, c’est l’étagère où je range ce que je rends public. Je suis Shelsea Saint-Fleur, B. Data Engineer dans le Grand Montréal, et je détiens un baccalauréat en génie informatique (B.Ing.).
+Le Shelsea's Lab, c’est l’étagère où je range ce que je rends public. Je suis Shelsea Saint-Fleur, B. Ingénieure de Données dans le Grand Montréal, et je détiens un baccalauréat en génie informatique (B.Ing.).
 
 Deux projets y sont déjà.
 

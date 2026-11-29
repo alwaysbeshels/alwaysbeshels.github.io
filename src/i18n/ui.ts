@@ -154,7 +154,7 @@ export const ui = {
     source: "Logiciel libre",
     rights: "© 2026 Shelsea Saint-Fleur",
     noTrackers: "Aucun analytique, aucun cookie, aucun traceur.",
-    role: "B. Data Engineer",
+    role: "B. Ingénieure de Données",
     place: "Grand Montréal",
     degree: "B.Ing. en génie informatique",
     degreeShort: "B.Ing., génie informatique",
@@ -213,7 +213,7 @@ export const ui = {
     ogAlt:
       "Logo de Shelsea's Lab\u202F: une fiole en forme de S, liquide framboise et bulles turquoise.",
     heroLede:
-      "B. Data Engineer dans le Grand Montréal. Du travail en ligne, et du logiciel libre.",
+      "B. Ingénieure de Données dans le Grand Montréal. Du travail en ligne, et du logiciel libre.",
     seeWork: "Voir les projets",
     liveIntro: "En ligne, sur le web public.",
     ossIntro: "Code public. On peut le cloner, l'héberger, le lire.",
@@ -249,7 +249,7 @@ export const ui = {
     timelineIntro:
       "Une ligne du temps. Les employeurs, les dates et l'établissement ne sont pas inventés\u202F: les cartes plus bas sont des blancs, en attendant les vrais faits. Ce qui est déjà connu est au-dessus.",
     aboutLede:
-      "Je suis Shelsea, B. Data Engineer dans le Grand Montréal. J’ai un baccalauréat en génie informatique de l’ÉTS, et je travaille en données chez iA Groupe financier. À côté, je fais des projets pour le plaisir, en espérant que ça aide quelqu’un.",
+      "Je suis Shelsea, B. Ingénieure de Données dans le Grand Montréal. J’ai un baccalauréat en génie informatique de l’ÉTS, et je travaille en données chez iA Groupe financier. À côté, je fais des projets pour le plaisir, en espérant que ça aide quelqu’un.",
     aboutBody: "",
     aboutContact: "",
     phonetic: "Shelsea (SHELL-see) — se prononce Shell-Sea, pas « Chelsea »",

@@ -163,7 +163,7 @@ if (/>Data engineer</.test(about) || about.includes(">Data engineer<")) {
 }
 
 const aPropos = fs.readFileSync(path.join(dist, "fr/a-propos/index.html"), "utf8");
-for (const token of ["B. Data Engineer", "iA Groupe financier", "Collège Montmorency", "École de technologie supérieure", "SnowPro", "Bach"]) {
+for (const token of ["B. Ingénieure de Données", "iA Groupe financier", "Collège Montmorency", "École de technologie supérieure", "SnowPro", "Bach"]) {
   if (!aPropos.includes(token)) problems.push(`French About is missing ${token}`);
 }
 
