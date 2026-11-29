@@ -29,7 +29,7 @@
         "en": [
           "Driving map: restrictions that affect cars in Greater Montréal — closed streets or bridges, removed lanes, limited access, and parking impacts. The colours are the impact for drivers, from the daily extraction.",
           "Pedestrian map (the site labels this Walking): restrictions for walking or cycling, on sidewalks, in parks, and on paths or bike lanes. Red is a closure the source confirms. Orange is announced work or a temporary layout. A street closed to cars can keep its sidewalks open, and a closed bike lane is not shown as a driving restriction. Coverage is partial: no marker does not mean a route is clear.",
-          "Filters for dates, day or night (night is 10 p.m. to 5 a.m.), and impact type. On the pedestrian map, “affected areas” chooses sidewalks, parks, or trails and bike paths. The active list follows the map frame.",
+          "Filters for dates, day or night (night is 10 p.m. to 5 a.m.), and impact type. On the pedestrian map, Affected areas chooses sidewalks, parks, or paths and bike lanes. The active list follows the map frame.",
           "Statistics for road restrictions are a page of their own, not a panel beside the maps.",
           "You can add the site to a phone’s home screen. There is nothing to install from an app store.",
           "Screen reader mode, on the pedestrian map only, and only on a phone or tablet. It is for people who use a screen reader such as VoiceOver: the map fills the top half, the list of restrictions stays visible in the bottom half, and VoiceOver moves through the restriction cards without having to roam the map."
