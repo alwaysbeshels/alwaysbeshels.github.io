@@ -27,6 +27,7 @@ export type ProjectView = {
   requirements: string[];
   stack: string[];
   longDescription?: string;
+  demo?: { src: string; poster?: string; alt: string; caption?: string };
   screenshots: { src: string; alt: string; caption?: string; frame: "desktop" | "phone" }[];
   socials: { network: "instagram" | "facebook"; href: string }[];
   platforms: Array<"desktop" | "phone" | "watch" | "pdf">;
@@ -90,6 +91,14 @@ export function toProjectView(entry: ProjectEntry, lang: Lang): ProjectView {
     requirements: entry.data.requirements?.[lang] ?? [],
     stack: entry.data.stack?.[lang] ?? [],
     longDescription: entry.data.longDescription?.[lang],
+    demo: entry.data.demo
+      ? {
+          src: entry.data.demo.src[lang],
+          poster: entry.data.demo.poster?.[lang],
+          alt: entry.data.demo.alt[lang],
+          caption: entry.data.demo.caption?.[lang],
+        }
+      : undefined,
     screenshots: (entry.data.screenshots ?? []).map((shot) => ({
       src: shot.src,
       alt: shot.alt[lang],

@@ -60,6 +60,7 @@ Create one JSON file in `src/content/projects/`. Copy `morning-press.json` for a
 | `featureGroups` | Optional. Use this instead of `features` when the list splits into titled parts. Each group has `title` and `items`, both `{ en, fr }`. |
 | `requirements` | Optional. `en` and `fr` lists of accounts or services the project’s own docs say you need. |
 | `stack` | Optional. `en` and `fr` lists of technologies the project actually publishes. Leave it out otherwise. The project page titles this block Technologies. |
+| `demo` | Optional. `{ src: { en, fr }, poster?: { en, fr }, alt: { en, fr }, caption?: { en, fr } }`. One walkthrough video per Lab language (for example `/projects/reloquay-demo-en.mp4` and `…-fr.mp4`). Prefer this when a recorded pass of the product exists. |
 | `screenshots` | Optional. `{ src, alt: { en, fr }, caption?: { en, fr }, frame?: "desktop" \| "phone" }`. `src` is a file on this site. `phone` frames the shot as a phone. Omit the list when there is no real capture. **Never use the Shelsea's Lab flask.** |
 | `socials` | Optional. `{ network: "instagram" \| "facebook", href }` for a project's own profiles. Never a private repository. |
 | `theme` | Open source only. Projects that share `theme.id` are listed together. `theme.order` sorts the groups. Each language has a `title` and a `summary`. |
@@ -67,7 +68,7 @@ Create one JSON file in `src/content/projects/`. Copy `morning-press.json` for a
 
 The filename, without `.json`, is the URL slug in both languages: `/projects/your-slug/` and `/fr/projets/your-slug/`.
 
-`scripts/check-dist.mjs` fails the build if a page links a GitHub repo other than your profile, `morning-press`, or this site repo. When you publish another public repo, add its name to `allowedRepos` in that script.
+`scripts/check-dist.mjs` fails the build if a page links a GitHub repo other than your profile, `morning-press`, `ReloQuay`, or this site repo. When you publish another public repo, add its name to `allowedRepos` in that script.
 
 ## Add a post
 

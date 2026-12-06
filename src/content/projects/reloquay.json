@@ -1,0 +1,178 @@
+{
+  "kind": "opensource",
+  "order": 1,
+  "featured": true,
+  "draft": false,
+  "license": "MIT",
+  "repo": "https://github.com/alwaysbeshels/ReloQuay",
+  "live": "https://alwaysbeshels.github.io/ReloQuay/",
+  "liveLabel": {
+    "en": "Live Demo",
+    "fr": "Site démo"
+  },
+  "tagline": {
+    "en": "Two cities, before you move",
+    "fr": "Deux villes, avant de déménager"
+  },
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "image": "/projects/reloquay.png",
+  "imageAlt": {
+    "en": "ReloQuay app icon: a blue mark on a light field.",
+    "fr": "Icône de ReloQuay : un signe bleu sur un fond clair."
+  },
+  "longDescription": {
+    "en": "ReloQuay compares two cities before a move. You pick origin and destination at country → first-level division → city. The dashboard shows cost of living, take-home pay after tax, a move countdown, and a checklist that changes with the destination.",
+    "fr": "ReloQuay compare deux villes avant un déménagement. On choisit l’origine et la destination au découpage pays → division de premier niveau → ville. Le tableau montre le coût de la vie, le salaire net après impôt, un compte à rebours, et une liste de démarches adaptée au pays d’arrivée."
+  },
+  "features": {
+    "en": [
+      "Origin and destination at country, first-level division, and city.",
+      "Take-home pay after tax at every level that has rules, for a single filer with employment income.",
+      "Cost of living line by line, with quality badges when a figure is sample or secondary.",
+      "A paperwork checklist that changes with the destination country and division.",
+      "A move countdown from a season, a year, or a date.",
+      "French and English. Calculations run in the browser. No account and no API key."
+    ],
+    "fr": [
+      "Origine et destination au pays, à la division de premier niveau, et à la ville.",
+      "Salaire net après impôt à chaque échelon qui a des règles, pour une personne seule avec un revenu d’emploi.",
+      "Coût de la vie ligne par ligne, avec des badges quand un chiffre est un exemple ou une source secondaire.",
+      "Une liste de démarches qui change avec le pays et la division d’arrivée.",
+      "Un compte à rebours à partir d’une saison, d’une année ou d’une date.",
+      "Français et anglais. Les calculs tournent dans le navigateur. Aucun compte, aucune clé d’API."
+    ]
+  },
+  "stack": {
+    "en": [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "next-intl",
+      "Vitest"
+    ],
+    "fr": [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "next-intl",
+      "Vitest"
+    ]
+  },
+  "theme": {
+    "id": "relocation",
+    "order": 2,
+    "en": {
+      "title": "Before a move",
+      "summary": "Compare two cities: tax, cost of living, and paperwork."
+    },
+    "fr": {
+      "title": "Avant un déménagement",
+      "summary": "Comparer deux villes : impôt, coût de la vie et démarches."
+    }
+  },
+  "tags": {
+    "en": [
+      "Tax",
+      "Cost of living",
+      "Relocation"
+    ],
+    "fr": [
+      "Impôt",
+      "Coût de la vie",
+      "Déménagement"
+    ]
+  },
+  "metrics": [
+    {
+      "value": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "label": {
+        "en": "License",
+        "fr": "Licence"
+      }
+    },
+    {
+      "value": {
+        "en": "FR + EN",
+        "fr": "FR + EN"
+      },
+      "label": {
+        "en": "Interface",
+        "fr": "Interface"
+      }
+    },
+    {
+      "value": {
+        "en": "In the browser",
+        "fr": "Dans le navigateur"
+      },
+      "label": {
+        "en": "Calculations",
+        "fr": "Calculs"
+      }
+    }
+  ],
+  "en": {
+    "title": "ReloQuay",
+    "summary": "An open-source relocation dashboard. Compare two cities on take-home pay, cost of living, and paperwork, in the browser, with no account.",
+    "body": [
+      "ReloQuay compares two cities before a move. You pick origin and destination at the level that matters: country → first-level division (province, state, emirate, canton — whatever that country uses) → city. The dashboard shows cost of living, take-home pay after tax at every level that has rules, a move countdown, and a checklist that changes with the destination.",
+      "The seed includes two moves: Montreal, Quebec, Canada → Dubai, Dubai emirate, United Arab Emirates; and Montreal → San Jose (Silicon Valley), California, United States. The interface is French and English.",
+      "Tax is not hardcoded per country. The engine applies what the JSON files declare: employee contributions, deductions, brackets, credits, abatement, décote, surtax, and health premiums when those rules exist. A country with no personal income tax, such as the UAE, says so in the file. A US state with no file is shown as a gap, not as a zero rate.",
+      "Cost-of-living lines carry a quality badge: official, rounded, secondary, or sample. A missing line stays missing. Exchange rates come from a public feed, with a dated fallback file if the feed does not answer. The current move stays in this browser under localStorage. Nothing is sent to a server.",
+      "This is a planning tool. It is not a tax return, and it is not tax, legal, or immigration advice. The software is MIT. You can run it locally or open the GitHub Pages demo."
+    ],
+    "points": [
+      "Take-home after tax at country and division level",
+      "Cost of living with sourced lines and gaps left visible",
+      "A paperwork list shaped by the destination",
+      "French and English, calculations in the browser",
+      "No account, no API key, no paid product"
+    ]
+  },
+  "fr": {
+    "title": "ReloQuay",
+    "summary": "Un tableau de déménagement en logiciel libre. Comparer deux villes sur le net, le coût de la vie et les démarches, dans le navigateur, sans compte.",
+    "body": [
+      "ReloQuay compare deux villes avant un déménagement. On choisit l’origine et la destination au découpage qui compte : pays → division de premier niveau (province, État, émirat, canton — ce que le pays utilise) → ville. Le tableau montre le coût de la vie, le salaire net après l’impôt de chaque échelon, un compte à rebours, et une liste de démarches qui change avec le pays d’arrivée.",
+      "Deux trajets sont dans le jeu de départ : Montréal, Québec, Canada → Dubaï, émirat de Dubaï, Émirats arabes unis ; et Montréal → San José (Silicon Valley), Californie, États-Unis. L’interface est en français et en anglais.",
+      "L’impôt n’est pas codé par pays. Le moteur applique ce que les fichiers JSON déclarent : cotisations salariales, déductions, barèmes, crédits, abattement, décote, surtaxe et contribution-santé quand ces règles existent. Un pays sans impôt sur le revenu, comme les Émirats, le dit dans le fichier. Un État américain sans fichier apparaît comme un trou, pas comme un taux à zéro.",
+      "Chaque ligne de coût de la vie porte un badge de qualité : officiel, arrondi, secondaire ou exemple. Une ligne absente reste absente. Les taux de change viennent d’un flux public, avec un fichier de secours daté s’il ne répond pas. Le trajet en cours reste dans ce navigateur, sous localStorage. Rien n’est envoyé à un serveur.",
+      "C’est un outil de planification. Ce n’est pas une déclaration de revenus, ni un avis fiscal, juridique ou d’immigration. Le logiciel est sous licence MIT. On peut le lancer en local ou ouvrir la démo GitHub Pages."
+    ],
+    "points": [
+      "Net après impôt au pays et à la division",
+      "Coût de la vie avec des lignes sourcées et des trous visibles",
+      "Une liste de démarches adaptée à la destination",
+      "Français et anglais, calculs dans le navigateur",
+      "Aucun compte, aucune clé d’API, aucun produit payant"
+    ]
+  },
+  "demo": {
+    "src": {
+      "en": "/projects/reloquay-demo-en.mp4",
+      "fr": "/projects/reloquay-demo-fr.mp4"
+    },
+    "poster": {
+      "en": "/projects/reloquay-demo-en-poster.jpg",
+      "fr": "/projects/reloquay-demo-fr-poster.jpg"
+    },
+    "alt": {
+      "en": "Screen recording of ReloQuay: loading the Montreal to Dubai example, then scrolling through take-home pay, cost of living, and paperwork.",
+      "fr": "Enregistrement de ReloQuay : chargement de l’exemple Montréal → Dubaï, puis défilement du net, du coût de la vie et des démarches."
+    },
+    "caption": {
+      "en": "A pass through the dashboard, with the Montreal → Dubai example.",
+      "fr": "Un passage dans le tableau, avec l’exemple Montréal → Dubaï."
+    }
+  }
+}

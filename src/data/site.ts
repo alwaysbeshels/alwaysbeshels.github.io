@@ -9,7 +9,7 @@ export const site = {
   ogWidth: 1200,
   ogHeight: 630,
   repo: "https://github.com/alwaysbeshels/alwaysbeshels.github.io",
-  updated: "2026-11-26",
+  updated: "2026-12-06",
   themeStorageKey: "shelseas-lab-theme",
   socials: [
     {

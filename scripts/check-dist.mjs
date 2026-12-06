@@ -7,6 +7,7 @@ const required = [
   "projects/index.html",
   "projects/cest-deja-lenfer/index.html",
   "projects/morning-press/index.html",
+  "projects/reloquay/index.html",
   "blog/index.html",
   "blog/welcome-to-shelseas-lab/index.html",
   "timeline/index.html",
@@ -19,6 +20,8 @@ const required = [
   "fr/projets/index.html",
   "fr/projets/cest-deja-lenfer/index.html",
   "fr/projets/morning-press/index.html",
+  "fr/projets/reloquay/index.html",
+
   "fr/blogue/index.html",
   "fr/blogue/bienvenue-au-shelseas-lab/index.html",
   "fr/parcours/index.html",
@@ -44,7 +47,7 @@ if (missing.length) {
   process.exit(1);
 }
 
-const allowedRepos = new Set(["morning-press", "alwaysbeshels.github.io"]);
+const allowedRepos = new Set(["morning-press", "ReloQuay", "alwaysbeshels.github.io"]);
 
 function walk(dir) {
   const files = [];
@@ -108,8 +111,8 @@ const closures = fs.readFileSync(path.join(dist, "projects/cest-deja-lenfer/inde
 if (!closures.includes("https://cestdejalenfer.ca/")) {
   problems.push("the closures page does not link the live site");
 }
-if (/github\.com\/alwaysbeshels\/(?!morning-press|alwaysbeshels\.github\.io)/.test(closures)) {
-  problems.push("the closures page links a GitHub repo other than the public site or Morning Press");
+if (/github\.com\/alwaysbeshels\/(?!morning-press|ReloQuay|alwaysbeshels\.github\.io)/.test(closures)) {
+  problems.push("the closures page links a GitHub repo other than the public site, Morning Press, or ReloQuay");
 }
 if (/sits beside the maps|carte marche|mode marche|Auto et marche|Driving \+ walking|same city on foot/.test(closures)) {
   problems.push("the closures page still uses the old map wording");
@@ -137,6 +140,36 @@ if (!pressFr.includes("Site démo")) problems.push("French Morning Press does no
 if (!pressFr.includes("Logiciel libre")) problems.push("French Morning Press does not say Logiciel libre");
 if (pressFr.includes("Code ouvert") || pressFr.includes("Code source")) {
   problems.push("French Morning Press still says Code ouvert or Code source");
+}
+
+const reloquay = fs.readFileSync(path.join(dist, "projects/reloquay/index.html"), "utf8");
+if (!reloquay.includes("https://github.com/alwaysbeshels/ReloQuay")) {
+  problems.push("ReloQuay does not link its public repository");
+}
+if (!reloquay.includes("Live Demo") || !reloquay.includes("https://alwaysbeshels.github.io/ReloQuay/")) {
+  problems.push("ReloQuay does not link its live demo");
+}
+if (!reloquay.includes("/projects/reloquay-demo-en.mp4") || !reloquay.includes("<video")) {
+  problems.push("English ReloQuay is missing its English walkthrough video");
+}
+if (reloquay.includes("/projects/reloquay-demo-fr.mp4")) {
+  problems.push("English ReloQuay still points at the French walkthrough video");
+}
+if (!fs.existsSync(path.join(dist, "projects/reloquay-demo-en.mp4"))) {
+  problems.push("ReloQuay English demo mp4 is missing from dist");
+}
+if (!fs.existsSync(path.join(dist, "projects/reloquay-demo-fr.mp4"))) {
+  problems.push("ReloQuay French demo mp4 is missing from dist");
+}
+const reloquayFr = fs.readFileSync(path.join(dist, "fr/projets/reloquay/index.html"), "utf8");
+if (!reloquayFr.includes("Site démo")) problems.push("French ReloQuay does not say Site démo");
+if (!reloquayFr.includes("Logiciel libre")) problems.push("French ReloQuay does not say Logiciel libre");
+if (!reloquayFr.includes("Démo")) problems.push("French ReloQuay does not say Démo");
+if (!reloquayFr.includes("/projects/reloquay-demo-fr.mp4") || !reloquayFr.includes("<video")) {
+  problems.push("French ReloQuay is missing its French walkthrough video");
+}
+if (reloquayFr.includes("/projects/reloquay-demo-en.mp4")) {
+  problems.push("French ReloQuay still points at the English walkthrough video");
 }
 
 const timeline = fs.readFileSync(path.join(dist, "timeline/index.html"), "utf8");

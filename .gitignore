@@ -3,4 +3,5 @@ dist/
 .astro/
 .pagefind/
 public/pagefind/
+tmp/
 *.log

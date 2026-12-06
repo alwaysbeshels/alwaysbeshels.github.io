@@ -93,6 +93,19 @@ const projects = defineCollection({
       .optional(),
     /** Lead paragraph under the tagline. Omit to reuse the first body paragraph. */
     longDescription: z.object({ en: z.string(), fr: z.string() }).optional(),
+    /**
+     * Optional walkthrough video. Paths on this site, one per Lab language
+     * (for example /projects/example-demo-en.mp4 and …-fr.mp4). Prefer this
+     * over a long screenshots list when a recorded pass of the product exists.
+     */
+    demo: z
+      .object({
+        src: z.object({ en: z.string(), fr: z.string() }),
+        poster: z.object({ en: z.string(), fr: z.string() }).optional(),
+        alt: z.object({ en: z.string(), fr: z.string() }),
+        caption: z.object({ en: z.string(), fr: z.string() }).optional(),
+      })
+      .optional(),
     screenshots: z
       .array(
         z.object({
@@ -128,6 +141,18 @@ const projects = defineCollection({
         code: "custom",
         path: ["image"],
         message: "Project images cannot use the Shelsea's Lab logo.",
+      });
+    }
+    if (
+      project.demo?.src.en.includes("/assets/brand/") ||
+      project.demo?.src.fr.includes("/assets/brand/") ||
+      project.demo?.poster?.en.includes("/assets/brand/") ||
+      project.demo?.poster?.fr.includes("/assets/brand/")
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["demo"],
+        message: "Project demos cannot use the Shelsea's Lab logo.",
       });
     }
     project.screenshots?.forEach((shot, index) => {

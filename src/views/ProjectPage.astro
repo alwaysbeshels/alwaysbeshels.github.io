@@ -69,6 +69,26 @@ const phoneShots = project.screenshots.filter((shot) => isPhoneShot(shot));
       </header>
 
       {
+        project.demo && (
+          <section class="detail-section" aria-labelledby="demo-heading">
+            <h2 id="demo-heading">{t.demo}</h2>
+            <figure class="demo-frame">
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster={project.demo.poster}
+                aria-label={project.demo.alt}
+              >
+                <source src={project.demo.src} type="video/mp4" />
+              </video>
+              {project.demo.caption && <figcaption data-pagefind-ignore="all">{project.demo.caption}</figcaption>}
+            </figure>
+          </section>
+        )
+      }
+
+      {
         project.screenshots.length > 0 && (
           <section class="detail-section" aria-labelledby="shots-heading">
             <h2 id="shots-heading">{t.screenshots}</h2>
