@@ -110,6 +110,8 @@ const projects = defineCollection({
       .array(
         z.object({
           src: z.string(),
+          /** Optional capture of the French interface, shown on the French page instead of `src`. */
+          srcFr: z.string().optional(),
           alt: z.object({ en: z.string(), fr: z.string() }),
           caption: z.object({ en: z.string(), fr: z.string() }).optional(),
           /** Phone captures render in a smaller row. */
@@ -156,7 +158,7 @@ const projects = defineCollection({
       });
     }
     project.screenshots?.forEach((shot, index) => {
-      if (shot.src.includes("/assets/brand/")) {
+      if (shot.src.includes("/assets/brand/") || shot.srcFr?.includes("/assets/brand/")) {
         ctx.addIssue({
           code: "custom",
           path: ["screenshots", index, "src"],

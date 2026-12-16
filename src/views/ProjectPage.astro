@@ -26,6 +26,8 @@ const isPhoneShot = (shot: (typeof project.screenshots)[number]) =>
   shot.frame === "phone" || /-mobile\./.test(shot.src);
 const desktopShots = project.screenshots.filter((shot) => !isPhoneShot(shot));
 const phoneShots = project.screenshots.filter((shot) => isPhoneShot(shot));
+// A walkthrough video plus phone captures only: show them side by side, video on the left.
+const showcase = Boolean(project.demo) && phoneShots.length > 0 && desktopShots.length === 0;
 ---
 
 <Base
@@ -70,26 +72,41 @@ const phoneShots = project.screenshots.filter((shot) => isPhoneShot(shot));
 
       {
         project.demo && (
-          <section class="detail-section" aria-labelledby="demo-heading">
+          <section class:list={["detail-section", { "demo-showcase": showcase }]} aria-labelledby="demo-heading">
             <h2 id="demo-heading">{t.demo}</h2>
-            <figure class="demo-frame">
-              <video
-                controls
-                playsinline
-                preload="metadata"
-                poster={project.demo.poster}
-                aria-label={project.demo.alt}
-              >
-                <source src={project.demo.src} type="video/mp4" />
-              </video>
-              {project.demo.caption && <figcaption data-pagefind-ignore="all">{project.demo.caption}</figcaption>}
-            </figure>
+            <div class:list={{ "demo-showcase-grid": showcase }}>
+              <figure class="demo-frame">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster={project.demo.poster}
+                  aria-label={project.demo.alt}
+                >
+                  <source src={project.demo.src} type="video/mp4" />
+                </video>
+                {project.demo.caption && <figcaption data-pagefind-ignore="all">{project.demo.caption}</figcaption>}
+              </figure>
+              {showcase && (
+                <div class="shot-phones shot-phones-compact">
+                  {phoneShots.map((shot) => (
+                    <figure>
+                      <div class="phone-frame">
+                        <span class="phone-island" aria-hidden="true"></span>
+                        <img src={shot.src} alt={shot.alt} loading="lazy" />
+                      </div>
+                      {shot.caption && <figcaption data-pagefind-ignore="all">{shot.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </div>
           </section>
         )
       }
 
       {
-        project.screenshots.length > 0 && (
+        project.screenshots.length > 0 && !showcase && (
           <section class="detail-section" aria-labelledby="shots-heading">
             <h2 id="shots-heading">{t.screenshots}</h2>
             {desktopShots.length > 0 && (

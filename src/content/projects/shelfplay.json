@@ -1,49 +1,44 @@
 {
   "kind": "product",
-  "order": 0,
+  "order": 2,
   "featured": true,
   "draft": false,
   "live": "https://shelfplay.ca",
   "tagline": {
-    "en": "Plan your board game nights around the mood.",
-    "fr": "Organise tes soirées jeux de société selon l'ambiance."
+    "en": "Your games, the right night",
+    "fr": "Tes jeux, la bonne soirée"
   },
-  "platforms": ["desktop", "phone"],
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
   "image": "/projects/shelfplay.svg",
   "imageAlt": {
     "en": "ShelfPlay icon: a crowned twenty-sided die, drawn in a burgundy line.",
     "fr": "Icône de ShelfPlay : un dé à vingt faces couronné, tracé en bordeaux."
   },
   "longDescription": {
-    "en": "ShelfPlay is a web app where each person builds the library of board games they own at home, then plans game nights by mood. The app recommends matching games from that collection, ranked with a short explanation, and keeps the history of the nights.",
-    "fr": "ShelfPlay est une appli web où chacun construit la ludothèque des jeux de société qu’il a à la maison, puis organise ses soirées selon l’ambiance. L’appli propose des jeux de cette collection, classés avec une courte explication, et elle garde l’historique des soirées."
+    "en": "ShelfPlay is a web app for the board games you own. You stack them on a 3D shelf drawn at the real size of the boxes, then pick the vibe of the night. It works in a guest mode in the browser, or with an account.",
+    "fr": "ShelfPlay est une appli web pour les jeux de société que tu as chez toi. Tu les ranges sur une étagère 3D à la vraie taille des boîtes, puis tu choisis l’ambiance de la soirée. Elle marche en mode invité dans le navigateur, ou avec un compte."
   },
   "features": {
     "en": [
-      "Accounts with email and Google sign-in, and a guest mode stored in the browser.",
-      "A game library with players, duration, age, publisher, language, and style tags in four groups: Interaction, Mood, Mechanics, and Practical.",
-      "CSV import and export.",
-      "BoardGameGeek: autocomplete when adding a game, real box covers and dimensions, and a link to a public username to import a collection, ratings, and plays.",
-      "A realistic 3D bookshelf, My shelf, drawn to scale from real box dimensions, with drag-and-drop, box orientations, and auto-placement.",
-      "A shared catalog filled by all users. Player proposals are approved in an Admin mode.",
-      "Automatic online photo search for box backs and sides, using classic image matching plus a Cloudflare Workers AI vision model (Gemma), and respecting robots.txt.",
-      "An hourly search for official rules links.",
-      "Owner and admin roles.",
-      "Soft delete and metadata audit columns on every table.",
-      "English and French, with automatic light and dark mode."
+      "A 3D bookcase at the real scale of the boxes, with a cube, classic oak, or wall-shelf look.",
+      "Auto-placement: one button puts every game on the shelf. Bookcase, stack, and table views.",
+      "BoardGameGeek autocomplete, covers, and box sizes when adding a game.",
+      "A shared catalog with filters and a sheet for each game.",
+      "CSV import and export of the collection.",
+      "A guest mode kept in the browser, with a sample collection of 74 games.",
+      "English and French, in light and dark mode."
     ],
     "fr": [
-      "Comptes par courriel et connexion Google, et un mode invité gardé dans le navigateur.",
-      "Une ludothèque avec le nombre de joueurs, la durée, l’âge, l’éditeur, la langue, et des étiquettes de style en quatre groupes : Interaction, Ambiance, Mécaniques et Pratique.",
-      "Import et export CSV.",
-      "BoardGameGeek : autocomplétion à l’ajout d’un jeu, vraies couvertures et dimensions de boîte, et le lien d’un nom d’utilisateur public pour importer la collection, les notes et les parties.",
-      "Une bibliothèque 3D réaliste, Mon étagère, à l’échelle des vraies boîtes, avec glisser-déposer, orientation des boîtes et placement automatique.",
-      "Un catalogue partagé, rempli par tout le monde. Les propositions des joueurs sont approuvées dans un mode Admin.",
-      "Recherche automatique de photos du dos et des côtés, par correspondance d’image classique et un modèle de vision Workers AI (Gemma), dans le respect de robots.txt.",
-      "Une recherche chaque heure de liens vers les règles officielles.",
-      "Rôles propriétaire et admin.",
-      "Suppression logique et colonnes d’audit des métadonnées sur chaque table.",
-      "Français et anglais, avec le mode clair et le mode sombre automatiques."
+      "Une bibliothèque 3D à l’échelle réelle des boîtes, en cubes, en chêne classique ou en étagères murales.",
+      "Placement automatique : un bouton range tous les jeux. Vues bibliothèque, pile et tableau.",
+      "Autocomplétion BoardGameGeek, couvertures et dimensions de boîte à l’ajout d’un jeu.",
+      "Un catalogue partagé avec des filtres et une fiche pour chaque jeu.",
+      "Import et export CSV de la collection.",
+      "Un mode invité gardé dans le navigateur, avec une collection d’exemple de 74 jeux.",
+      "Français et anglais, en mode clair et en mode sombre."
     ]
   },
   "stack": {
@@ -52,72 +47,164 @@
       "Vite",
       "TypeScript",
       "Hono",
-      "SQLite (libSQL and Cloudflare D1)",
-      "Cloudflare Workers",
-      "Workers AI",
-      "Workers Builds"
+      "SQLite",
+      "Cloudflare Workers"
     ],
     "fr": [
       "React 19",
       "Vite",
       "TypeScript",
       "Hono",
-      "SQLite (libSQL et Cloudflare D1)",
-      "Cloudflare Workers",
-      "Workers AI",
-      "Workers Builds"
+      "SQLite",
+      "Cloudflare Workers"
     ]
   },
   "tags": {
-    "en": ["React", "TypeScript", "Hono", "Cloudflare Workers", "Cloudflare D1", "Workers AI"],
-    "fr": ["React", "TypeScript", "Hono", "Cloudflare Workers", "Cloudflare D1", "Workers AI"]
+    "en": [
+      "Board games",
+      "Game nights",
+      "BoardGameGeek"
+    ],
+    "fr": [
+      "Jeux de société",
+      "Soirées jeux",
+      "BoardGameGeek"
+    ]
   },
   "metrics": [
     {
-      "value": { "en": "In active development", "fr": "En développement actif" },
-      "label": { "en": "Status", "fr": "Statut" }
+      "value": {
+        "en": "FR + EN",
+        "fr": "FR + EN"
+      },
+      "label": {
+        "en": "Interface",
+        "fr": "Interface"
+      }
     },
     {
-      "value": { "en": "2026", "fr": "2026" },
-      "label": { "en": "Year", "fr": "Année" }
+      "value": {
+        "en": "3D, real scale",
+        "fr": "3D, à l’échelle"
+      },
+      "label": {
+        "en": "Shelf",
+        "fr": "Étagère"
+      }
     },
     {
-      "value": { "en": "EN + FR", "fr": "FR + EN" },
-      "label": { "en": "Interface", "fr": "Interface" }
+      "value": {
+        "en": "No account needed",
+        "fr": "Sans compte"
+      },
+      "label": {
+        "en": "Guest mode",
+        "fr": "Mode invité"
+      }
     }
   ],
   "en": {
     "title": "ShelfPlay",
-    "summary": "A live web app for the board games you own. Plan a game night by mood, and ShelfPlay ranks matches from your own collection.",
+    "summary": "A web app for the board games you own. Stack them on a 3D shelf at the real size of the boxes, then pick the vibe of the night.",
     "body": [
-      "Each person builds the library of board games they own at home. A game night starts by picking emotions, moods, and a play style: co-op, teams, traitor, laughs, brainy, chill, and the rest of the style tags. ShelfPlay recommends matching games from that collection, ranked, with a short explanation, and it keeps the history of the nights.",
-      "The shelf is a realistic 3D bookshelf, drawn to scale from real box dimensions. Boxes can be dragged, turned, and placed automatically. Covers, dimensions, and a public BoardGameGeek collection can come from BoardGameGeek. Photos of box backs and sides are searched online, with classic image matching and a Cloudflare Workers AI vision model (Gemma), while respecting robots.txt. Official rules links are searched every hour.",
-      "Accounts use email and Google sign-in. A guest mode stays in the browser. The shared catalog is filled by everyone who uses the app, and player proposals are approved in an Admin mode. There are owner and admin roles. Every table has soft delete and metadata audit columns.",
-      "The interface is React 19 and Vite, in TypeScript, with motion animations. The API is Hono, also in TypeScript. Data is SQLite: libSQL on a local machine, Cloudflare D1 in production. One Cloudflare Worker serves the site and /api. Workers AI runs the vision model. Workers Builds deploys on its own: the develop branch to dev, and main to production. A shared TypeScript package holds the tags, the CSV import and export, and the recommendation engine. The site is in English and French, and it follows light or dark mode on its own."
+      "ShelfPlay starts with your collection. You add the board games you own, by hand, by CSV, or with BoardGameGeek autocomplete, which brings covers and box dimensions. The shelf is a 3D bookcase drawn at the real scale of the boxes, so a big box looks big and a small one looks small.",
+      "One button, Place these games for me, fills the shelf on its own. You can switch the look between cubes, classic oak, and wall shelves, and see the same games as a bookcase, a stack, or a table. A shared catalog lists every game with filters and a game sheet.",
+      "You can try it without an account. The guest mode stays in the browser and comes with a sample collection of 74 games. With an account, the collection follows you. The interface is in English and French, in light and dark mode."
     ],
     "points": [
-      "A home library, then a night planned by mood",
-      "Recommendations from the games you own, with a short explanation",
       "A 3D shelf at the real size of the boxes",
-      "BoardGameGeek covers, dimensions, and a public collection import",
+      "One button places the whole collection",
+      "BoardGameGeek covers, dimensions, and autocomplete",
+      "Try it without an account",
       "English and French, live at shelfplay.ca"
     ]
   },
   "fr": {
     "title": "ShelfPlay",
-    "summary": "Une appli web en ligne pour les jeux de société que tu as chez toi. Tu prépares une soirée selon l’ambiance, et ShelfPlay classe les jeux de ta collection.",
+    "summary": "Une appli web pour les jeux de société que tu as chez toi. Range-les sur une étagère 3D à la vraie taille des boîtes, puis choisis l’ambiance de la soirée.",
     "body": [
-      "Chacun construit la ludothèque des jeux de société qu’il a à la maison. Une soirée commence par des émotions, des ambiances et un style de jeu : coop, équipes, traître, fous rires, cérébral, tranquille, et le reste des étiquettes. ShelfPlay recommande des jeux de cette collection, classés, avec une courte explication, et elle conserve l’historique des soirées.",
-      "L’étagère est une bibliothèque 3D réaliste, dessinée à l’échelle des vraies boîtes. On peut glisser les boîtes, les tourner, et les laisser se placer toutes seules. Les couvertures, les dimensions et une collection BoardGameGeek publique peuvent venir de BoardGameGeek. Les photos du dos et des côtés sont cherchées en ligne, par correspondance d’image classique et un modèle de vision Workers AI (Gemma), dans le respect de robots.txt. Les liens vers les règles officielles sont cherchés chaque heure.",
-      "Les comptes passent par le courriel et la connexion Google. Un mode invité reste dans le navigateur. Le catalogue partagé est rempli par toutes les personnes qui utilisent l’appli, et les propositions des joueurs sont approuvées dans un mode Admin. Il y a des rôles propriétaire et admin. Chaque table a une suppression logique et des colonnes d’audit des métadonnées.",
-      "L’interface est en React 19 et Vite, en TypeScript, avec des animations motion. L’API est Hono, aussi en TypeScript. Les données sont en SQLite : libSQL en local, Cloudflare D1 en production. Un seul Worker Cloudflare sert le site et /api. Workers AI fait tourner le modèle de vision. Workers Builds déploie tout seul : la branche develop vers le dev, et main vers la production. Un paquet TypeScript partagé porte les étiquettes, l’import et l’export CSV, et le moteur de recommandation. Le site est en français et en anglais, et il suit tout seul le mode clair ou sombre."
+      "ShelfPlay commence par ta collection. Tu ajoutes les jeux que tu possèdes, à la main, par CSV ou avec l’autocomplétion BoardGameGeek, qui apporte les couvertures et les dimensions de boîte. L’étagère est une bibliothèque 3D dessinée à l’échelle réelle des boîtes : une grande boîte paraît grande, une petite paraît petite.",
+      "Un seul bouton, Placer ces jeux automatiquement, remplit l’étagère tout seul. Tu peux changer le décor entre cubes, chêne classique et étagères murales, et voir les mêmes jeux en bibliothèque, en pile ou en tableau. Un catalogue partagé liste tous les jeux avec des filtres et une fiche pour chacun.",
+      "On peut l’essayer sans compte. Le mode invité reste dans le navigateur et vient avec une collection d’exemple de 74 jeux. Avec un compte, la collection te suit. L’interface est en français et en anglais, en mode clair et en mode sombre."
     ],
     "points": [
-      "Une ludothèque à la maison, puis une soirée selon l’ambiance",
-      "Des recommandations parmi tes jeux, avec une courte explication",
       "Une étagère 3D à la vraie taille des boîtes",
-      "Couvertures, dimensions et import d’une collection BoardGameGeek publique",
+      "Un bouton place toute la collection",
+      "Couvertures, dimensions et autocomplétion BoardGameGeek",
+      "À essayer sans compte",
       "Français et anglais, en ligne sur shelfplay.ca"
     ]
-  }
+  },
+  "demo": {
+    "src": {
+      "en": "/projects/shelfplay-demo-en.mp4",
+      "fr": "/projects/shelfplay-demo-fr.mp4"
+    },
+    "poster": {
+      "en": "/projects/shelfplay-demo-en-poster.jpg",
+      "fr": "/projects/shelfplay-demo-fr-poster.jpg"
+    },
+    "alt": {
+      "en": "Screen recording of ShelfPlay in guest mode: auto-placing 74 games on the 3D bookcase, opening boxes and a game sheet, taking games off the shelf, dragging games to a new spot, changing how they sit, then switching shelf styles and browsing the catalog.",
+      "fr": "Enregistrement de ShelfPlay en mode invité : placement automatique de 74 jeux sur la bibliothèque 3D, ouverture de boîtes et d’une fiche de jeu, retrait de jeux, glisser-déposer vers un autre endroit, changement de la position des boîtes, puis changement de décor et catalogue."
+    },
+    "caption": {
+      "en": "A pass through the app in guest mode, with the sample collection.",
+      "fr": "Un passage dans l’appli en mode invité, avec la collection d’exemple."
+    }
+  },
+  "screenshots": [
+    {
+      "src": "/projects/shelfplay-shelf-mobile-en.jpeg",
+      "srcFr": "/projects/shelfplay-shelf-mobile-fr.jpeg",
+      "frame": "phone",
+      "alt": {
+        "en": "The ShelfPlay shelf on a phone: the 3D bookcase filled with board game boxes.",
+        "fr": "L’étagère de ShelfPlay sur téléphone : la bibliothèque 3D remplie de boîtes de jeux."
+      },
+      "caption": {
+        "en": "Shelf",
+        "fr": "Étagère"
+      }
+    },
+    {
+      "src": "/projects/shelfplay-box-mobile-en.jpeg",
+      "srcFr": "/projects/shelfplay-box-mobile-fr.jpeg",
+      "frame": "phone",
+      "alt": {
+        "en": "A game box opened on the shelf page, showing its front and back and how it sits on the shelf.",
+        "fr": "Une boîte de jeu ouverte sur la page Étagère, avec son devant, son dos et sa position sur l’étagère."
+      },
+      "caption": {
+        "en": "Open box",
+        "fr": "Boîte ouverte"
+      }
+    },
+    {
+      "src": "/projects/shelfplay-sheet-mobile-en.jpeg",
+      "srcFr": "/projects/shelfplay-sheet-mobile-fr.jpeg",
+      "frame": "phone",
+      "alt": {
+        "en": "The detail sheet of a game, opened from the shelf page.",
+        "fr": "La fiche de détail d’un jeu, ouverte depuis la page Étagère."
+      },
+      "caption": {
+        "en": "Game sheet",
+        "fr": "Fiche du jeu"
+      }
+    },
+    {
+      "src": "/projects/shelfplay-games-mobile-en.jpeg",
+      "srcFr": "/projects/shelfplay-games-mobile-fr.jpeg",
+      "frame": "phone",
+      "alt": {
+        "en": "The Games page: the shared catalog with filters and a card for each game.",
+        "fr": "La page Jeux : le catalogue partagé, avec des filtres et une carte pour chaque jeu."
+      },
+      "caption": {
+        "en": "Games",
+        "fr": "Jeux"
+      }
+    }
+  ]
 }

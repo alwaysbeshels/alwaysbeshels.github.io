@@ -100,7 +100,7 @@ export function toProjectView(entry: ProjectEntry, lang: Lang): ProjectView {
         }
       : undefined,
     screenshots: (entry.data.screenshots ?? []).map((shot) => ({
-      src: shot.src,
+      src: (lang === "fr" && shot.srcFr) || shot.src,
       alt: shot.alt[lang],
       caption: shot.caption?.[lang],
       frame: shot.frame,

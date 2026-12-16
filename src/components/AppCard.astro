@@ -30,12 +30,5 @@ const { project, t, lang } = Astro.props;
       <span class="app-badge">{project.kind === "product" ? t.live : t.openSource}</span>
       <Platforms platforms={project.platforms} lang={lang} />
     </span>
-    {
-      project.tags.length > 0 && (
-        <ul class="app-card-tags" data-pagefind-ignore="all">
-          {project.tags.map((tag) => <li>{tag}</li>)}
-        </ul>
-      )
-    }
   </span>
 </a>

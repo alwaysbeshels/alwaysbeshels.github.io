@@ -163,24 +163,6 @@ if (!fs.existsSync(path.join(dist, "projects/reloquay-demo-en.mp4"))) {
 if (!fs.existsSync(path.join(dist, "projects/reloquay-demo-fr.mp4"))) {
   problems.push("ReloQuay French demo mp4 is missing from dist");
 }
-const shelfplay = fs.readFileSync(path.join(dist, "projects/shelfplay/index.html"), "utf8");
-if (!shelfplay.includes("https://shelfplay.ca")) {
-  problems.push("ShelfPlay does not link https://shelfplay.ca");
-}
-if (/github\.com\/alwaysbeshels\/shelfplay/i.test(shelfplay)) {
-  problems.push("ShelfPlay links its private GitHub repository");
-}
-const shelfplayFr = fs.readFileSync(path.join(dist, "fr/projets/shelfplay/index.html"), "utf8");
-if (!shelfplayFr.includes("https://shelfplay.ca")) {
-  problems.push("French ShelfPlay does not link https://shelfplay.ca");
-}
-if (/github\.com\/alwaysbeshels\/shelfplay/i.test(shelfplayFr)) {
-  problems.push("French ShelfPlay links its private GitHub repository");
-}
-if (!shelfplayFr.includes("Voir le site")) {
-  problems.push("French ShelfPlay does not say Voir le site");
-}
-
 const reloquayFr = fs.readFileSync(path.join(dist, "fr/projets/reloquay/index.html"), "utf8");
 if (!reloquayFr.includes("Site démo")) problems.push("French ReloQuay does not say Site démo");
 if (!reloquayFr.includes("Logiciel libre")) problems.push("French ReloQuay does not say Logiciel libre");
@@ -190,6 +172,29 @@ if (!reloquayFr.includes("/projects/reloquay-demo-fr.mp4") || !reloquayFr.includ
 }
 if (reloquayFr.includes("/projects/reloquay-demo-en.mp4")) {
   problems.push("French ReloQuay still points at the English walkthrough video");
+}
+
+const shelfplay = fs.readFileSync(path.join(dist, "projects/shelfplay/index.html"), "utf8");
+if (!shelfplay.includes("https://shelfplay.ca")) problems.push("ShelfPlay does not link its live site");
+if (/github\.com\/alwaysbeshels\/shelfplay/i.test(shelfplay)) {
+  problems.push("ShelfPlay links a repository, but the repository is private");
+}
+if (!shelfplay.includes("/projects/shelfplay-demo-en.mp4") || !shelfplay.includes("<video")) {
+  problems.push("English ShelfPlay is missing its English walkthrough video");
+}
+if (shelfplay.includes("/projects/shelfplay-demo-fr.mp4")) {
+  problems.push("English ShelfPlay still points at the French walkthrough video");
+}
+for (const file of ["shelfplay-demo-en.mp4", "shelfplay-demo-fr.mp4"]) {
+  if (!fs.existsSync(path.join(dist, "projects", file))) problems.push(`ShelfPlay ${file} is missing from dist`);
+}
+const shelfplayFr = fs.readFileSync(path.join(dist, "fr/projets/shelfplay/index.html"), "utf8");
+if (!shelfplayFr.includes("https://shelfplay.ca")) problems.push("French ShelfPlay does not link its live site");
+if (!shelfplayFr.includes("/projects/shelfplay-demo-fr.mp4") || !shelfplayFr.includes("<video")) {
+  problems.push("French ShelfPlay is missing its French walkthrough video");
+}
+if (shelfplayFr.includes("/projects/shelfplay-demo-en.mp4")) {
+  problems.push("French ShelfPlay still points at the English walkthrough video");
 }
 
 const timeline = fs.readFileSync(path.join(dist, "timeline/index.html"), "utf8");
