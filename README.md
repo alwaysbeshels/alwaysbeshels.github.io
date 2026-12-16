@@ -112,7 +112,7 @@ In French, open source and the source link both say **Logiciel libre**.
 
 ## Brand files
 
-Icons and the web manifest that the browser loads live in `public/` (`/favicon.ico`, `/site.webmanifest`, and the rest). The logo, icon, Open Graph image, and a copy of the manifest live in `public/assets/brand/`. Theme colour is `#AC152B`.
+Icons that the browser loads live in `public/` (`/favicon.ico` and the rest). The logo, icon, and Open Graph image live in `public/assets/brand/`. Theme colour is `#AC152B`.
 
 ## Français — ajouter du contenu
 

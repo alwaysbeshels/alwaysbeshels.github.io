@@ -35,7 +35,6 @@ const required = [
   "fr/rss.xml",
   "sitemap-index.xml",
   "robots.txt",
-  "site.webmanifest",
   "favicon.svg",
   "assets/brand/logo-full.svg",
   "assets/brand/icon.svg",
@@ -73,6 +72,9 @@ for (const file of walk(dist)) {
     if (!html.includes(`lang="${expected}"`)) {
       problems.push(`${rel} is missing lang="${expected}"`);
     }
+  }
+  if (rel.endsWith(".html") && /rel=["']manifest["']/i.test(html)) {
+    problems.push(`${rel} still links a web app manifest`);
   }
   const isRedirect = html.includes('http-equiv="refresh"');
   if (rel.endsWith(".html") && rel !== "404.html" && !isRedirect && !rel.endsWith(`${path.sep}search${path.sep}index.html`) && rel !== "search/index.html" && !rel.endsWith(`${path.sep}recherche${path.sep}index.html`.replaceAll("/", path.sep)) && !rel.includes(`${path.sep}recherche${path.sep}`) && !html.includes('data-pagefind-ignore="all"')) {
@@ -219,8 +221,21 @@ for (const token of ["B. Ingénieure de Données", "génie logiciel", "iA Groupe
   if (!aPropos.includes(token)) problems.push(`French About is missing ${token}`);
 }
 
-const manifest = JSON.parse(fs.readFileSync(path.join(dist, "site.webmanifest"), "utf8"));
-if (manifest.theme_color !== "#AC152B") problems.push("webmanifest theme_color is not #AC152B");
+function findWebAppManifests(dir) {
+  const found = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...findWebAppManifests(full));
+    else if (entry.name.endsWith(".webmanifest") || entry.name === "manifest.json") {
+      found.push(path.relative(dist, full));
+    }
+  }
+  return found;
+}
+const webAppManifests = findWebAppManifests(dist);
+if (webAppManifests.length) {
+  problems.push("dist still contains a web app manifest: " + webAppManifests.join(", "));
+}
 
 if (!fs.existsSync(path.join(dist, "pagefind"))) {
   problems.push("pagefind output is missing");

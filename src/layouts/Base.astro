@@ -67,7 +67,6 @@ const image = absolute(site.ogImage);
     <meta name="theme-color" content={site.themeColor} />
     <meta name="color-scheme" content="light dark" />
     <meta name="application-name" content={site.name} />
-    <meta name="apple-mobile-web-app-title" content={site.name} />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex" />}
     <script is:inline define:vars={{ storageKey: site.themeStorageKey }}>
@@ -90,7 +89,6 @@ const image = absolute(site.ogImage);
     <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <link rel="manifest" href="/site.webmanifest" />
     <meta name="msapplication-TileColor" content={site.themeColor} />
     <meta name="msapplication-TileImage" content="/android-chrome-maskable-512x512.png" />
 
