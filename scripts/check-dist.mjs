@@ -8,6 +8,7 @@ const required = [
   "projects/cest-deja-lenfer/index.html",
   "projects/morning-press/index.html",
   "projects/reloquay/index.html",
+  "projects/shelfplay/index.html",
   "blog/index.html",
   "blog/welcome-to-shelseas-lab/index.html",
   "timeline/index.html",
@@ -21,6 +22,7 @@ const required = [
   "fr/projets/cest-deja-lenfer/index.html",
   "fr/projets/morning-press/index.html",
   "fr/projets/reloquay/index.html",
+  "fr/projets/shelfplay/index.html",
 
   "fr/blogue/index.html",
   "fr/blogue/bienvenue-au-shelseas-lab/index.html",
@@ -161,6 +163,24 @@ if (!fs.existsSync(path.join(dist, "projects/reloquay-demo-en.mp4"))) {
 if (!fs.existsSync(path.join(dist, "projects/reloquay-demo-fr.mp4"))) {
   problems.push("ReloQuay French demo mp4 is missing from dist");
 }
+const shelfplay = fs.readFileSync(path.join(dist, "projects/shelfplay/index.html"), "utf8");
+if (!shelfplay.includes("https://shelfplay.ca")) {
+  problems.push("ShelfPlay does not link https://shelfplay.ca");
+}
+if (/github\.com\/alwaysbeshels\/shelfplay/i.test(shelfplay)) {
+  problems.push("ShelfPlay links its private GitHub repository");
+}
+const shelfplayFr = fs.readFileSync(path.join(dist, "fr/projets/shelfplay/index.html"), "utf8");
+if (!shelfplayFr.includes("https://shelfplay.ca")) {
+  problems.push("French ShelfPlay does not link https://shelfplay.ca");
+}
+if (/github\.com\/alwaysbeshels\/shelfplay/i.test(shelfplayFr)) {
+  problems.push("French ShelfPlay links its private GitHub repository");
+}
+if (!shelfplayFr.includes("Voir le site")) {
+  problems.push("French ShelfPlay does not say Voir le site");
+}
+
 const reloquayFr = fs.readFileSync(path.join(dist, "fr/projets/reloquay/index.html"), "utf8");
 if (!reloquayFr.includes("Site démo")) problems.push("French ReloQuay does not say Site démo");
 if (!reloquayFr.includes("Logiciel libre")) problems.push("French ReloQuay does not say Logiciel libre");
