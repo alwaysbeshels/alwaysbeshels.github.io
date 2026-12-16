@@ -1,0 +1,123 @@
+{
+  "kind": "product",
+  "order": 0,
+  "featured": true,
+  "draft": false,
+  "live": "https://shelfplay.ca",
+  "tagline": {
+    "en": "Plan your board game nights around the mood.",
+    "fr": "Organise tes soirées jeux de société selon l'ambiance."
+  },
+  "platforms": ["desktop", "phone"],
+  "image": "/projects/shelfplay.svg",
+  "imageAlt": {
+    "en": "ShelfPlay icon: a crowned twenty-sided die, drawn in a burgundy line.",
+    "fr": "Icône de ShelfPlay : un dé à vingt faces couronné, tracé en bordeaux."
+  },
+  "longDescription": {
+    "en": "ShelfPlay is a web app where each person builds the library of board games they own at home, then plans game nights by mood. The app recommends matching games from that collection, ranked with a short explanation, and keeps the history of the nights.",
+    "fr": "ShelfPlay est une appli web où chacun construit la ludothèque des jeux de société qu’il a à la maison, puis organise ses soirées selon l’ambiance. L’appli propose des jeux de cette collection, classés avec une courte explication, et elle garde l’historique des soirées."
+  },
+  "features": {
+    "en": [
+      "Accounts with email and Google sign-in, and a guest mode stored in the browser.",
+      "A game library with players, duration, age, publisher, language, and style tags in four groups: Interaction, Mood, Mechanics, and Practical.",
+      "CSV import and export.",
+      "BoardGameGeek: autocomplete when adding a game, real box covers and dimensions, and a link to a public username to import a collection, ratings, and plays.",
+      "A realistic 3D bookshelf, My shelf, drawn to scale from real box dimensions, with drag-and-drop, box orientations, and auto-placement.",
+      "A shared catalog filled by all users. Player proposals are approved in an Admin mode.",
+      "Automatic online photo search for box backs and sides, using classic image matching plus a Cloudflare Workers AI vision model (Gemma), and respecting robots.txt.",
+      "An hourly search for official rules links.",
+      "Owner and admin roles.",
+      "Soft delete and metadata audit columns on every table.",
+      "English and French, with automatic light and dark mode."
+    ],
+    "fr": [
+      "Comptes par courriel et connexion Google, et un mode invité gardé dans le navigateur.",
+      "Une ludothèque avec le nombre de joueurs, la durée, l’âge, l’éditeur, la langue, et des étiquettes de style en quatre groupes : Interaction, Ambiance, Mécaniques et Pratique.",
+      "Import et export CSV.",
+      "BoardGameGeek : autocomplétion à l’ajout d’un jeu, vraies couvertures et dimensions de boîte, et le lien d’un nom d’utilisateur public pour importer la collection, les notes et les parties.",
+      "Une bibliothèque 3D réaliste, Mon étagère, à l’échelle des vraies boîtes, avec glisser-déposer, orientation des boîtes et placement automatique.",
+      "Un catalogue partagé, rempli par tout le monde. Les propositions des joueurs sont approuvées dans un mode Admin.",
+      "Recherche automatique de photos du dos et des côtés, par correspondance d’image classique et un modèle de vision Workers AI (Gemma), dans le respect de robots.txt.",
+      "Une recherche chaque heure de liens vers les règles officielles.",
+      "Rôles propriétaire et admin.",
+      "Suppression logique et colonnes d’audit des métadonnées sur chaque table.",
+      "Français et anglais, avec le mode clair et le mode sombre automatiques."
+    ]
+  },
+  "stack": {
+    "en": [
+      "React 19",
+      "Vite",
+      "TypeScript",
+      "Hono",
+      "SQLite (libSQL and Cloudflare D1)",
+      "Cloudflare Workers",
+      "Workers AI",
+      "Workers Builds"
+    ],
+    "fr": [
+      "React 19",
+      "Vite",
+      "TypeScript",
+      "Hono",
+      "SQLite (libSQL et Cloudflare D1)",
+      "Cloudflare Workers",
+      "Workers AI",
+      "Workers Builds"
+    ]
+  },
+  "tags": {
+    "en": ["React", "TypeScript", "Hono", "Cloudflare Workers", "Cloudflare D1", "Workers AI"],
+    "fr": ["React", "TypeScript", "Hono", "Cloudflare Workers", "Cloudflare D1", "Workers AI"]
+  },
+  "metrics": [
+    {
+      "value": { "en": "In active development", "fr": "En développement actif" },
+      "label": { "en": "Status", "fr": "Statut" }
+    },
+    {
+      "value": { "en": "2026", "fr": "2026" },
+      "label": { "en": "Year", "fr": "Année" }
+    },
+    {
+      "value": { "en": "EN + FR", "fr": "FR + EN" },
+      "label": { "en": "Interface", "fr": "Interface" }
+    }
+  ],
+  "en": {
+    "title": "ShelfPlay",
+    "summary": "A live web app for the board games you own. Plan a game night by mood, and ShelfPlay ranks matches from your own collection.",
+    "body": [
+      "Each person builds the library of board games they own at home. A game night starts by picking emotions, moods, and a play style: co-op, teams, traitor, laughs, brainy, chill, and the rest of the style tags. ShelfPlay recommends matching games from that collection, ranked, with a short explanation, and it keeps the history of the nights.",
+      "The shelf is a realistic 3D bookshelf, drawn to scale from real box dimensions. Boxes can be dragged, turned, and placed automatically. Covers, dimensions, and a public BoardGameGeek collection can come from BoardGameGeek. Photos of box backs and sides are searched online, with classic image matching and a Cloudflare Workers AI vision model (Gemma), while respecting robots.txt. Official rules links are searched every hour.",
+      "Accounts use email and Google sign-in. A guest mode stays in the browser. The shared catalog is filled by everyone who uses the app, and player proposals are approved in an Admin mode. There are owner and admin roles. Every table has soft delete and metadata audit columns.",
+      "The interface is React 19 and Vite, in TypeScript, with motion animations. The API is Hono, also in TypeScript. Data is SQLite: libSQL on a local machine, Cloudflare D1 in production. One Cloudflare Worker serves the site and /api. Workers AI runs the vision model. Workers Builds deploys on its own: the develop branch to dev, and main to production. A shared TypeScript package holds the tags, the CSV import and export, and the recommendation engine. The site is in English and French, and it follows light or dark mode on its own."
+    ],
+    "points": [
+      "A home library, then a night planned by mood",
+      "Recommendations from the games you own, with a short explanation",
+      "A 3D shelf at the real size of the boxes",
+      "BoardGameGeek covers, dimensions, and a public collection import",
+      "English and French, live at shelfplay.ca"
+    ]
+  },
+  "fr": {
+    "title": "ShelfPlay",
+    "summary": "Une appli web en ligne pour les jeux de société que tu as chez toi. Tu prépares une soirée selon l’ambiance, et ShelfPlay classe les jeux de ta collection.",
+    "body": [
+      "Chacun construit la ludothèque des jeux de société qu’il a à la maison. Une soirée commence par des émotions, des ambiances et un style de jeu : coop, équipes, traître, fous rires, cérébral, tranquille, et le reste des étiquettes. ShelfPlay recommande des jeux de cette collection, classés, avec une courte explication, et elle conserve l’historique des soirées.",
+      "L’étagère est une bibliothèque 3D réaliste, dessinée à l’échelle des vraies boîtes. On peut glisser les boîtes, les tourner, et les laisser se placer toutes seules. Les couvertures, les dimensions et une collection BoardGameGeek publique peuvent venir de BoardGameGeek. Les photos du dos et des côtés sont cherchées en ligne, par correspondance d’image classique et un modèle de vision Workers AI (Gemma), dans le respect de robots.txt. Les liens vers les règles officielles sont cherchés chaque heure.",
+      "Les comptes passent par le courriel et la connexion Google. Un mode invité reste dans le navigateur. Le catalogue partagé est rempli par toutes les personnes qui utilisent l’appli, et les propositions des joueurs sont approuvées dans un mode Admin. Il y a des rôles propriétaire et admin. Chaque table a une suppression logique et des colonnes d’audit des métadonnées.",
+      "L’interface est en React 19 et Vite, en TypeScript, avec des animations motion. L’API est Hono, aussi en TypeScript. Les données sont en SQLite : libSQL en local, Cloudflare D1 en production. Un seul Worker Cloudflare sert le site et /api. Workers AI fait tourner le modèle de vision. Workers Builds déploie tout seul : la branche develop vers le dev, et main vers la production. Un paquet TypeScript partagé porte les étiquettes, l’import et l’export CSV, et le moteur de recommandation. Le site est en français et en anglais, et il suit tout seul le mode clair ou sombre."
+    ],
+    "points": [
+      "Une ludothèque à la maison, puis une soirée selon l’ambiance",
+      "Des recommandations parmi tes jeux, avec une courte explication",
+      "Une étagère 3D à la vraie taille des boîtes",
+      "Couvertures, dimensions et import d’une collection BoardGameGeek publique",
+      "Français et anglais, en ligne sur shelfplay.ca"
+    ]
+  }
+}
